@@ -1,0 +1,45 @@
+{
+    "translation-revision-date": "2026-11-17 00:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/main.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Plan Regulador": [
+                "Regulatory Plan"
+            ],
+            "Oficina virtual": [
+                "Online office"
+            ],
+            "Direcciones municipales": [
+                "Municipal departments"
+            ],
+            "Noticias municipales": [
+                "Municipal news"
+            ],
+            "Avisos municipales": [
+                "Municipal notices"
+            ],
+            "Permiso de circulacion": [
+                "Vehicle permit"
+            ],
+            "Pago de patentes": [
+                "Business licence payments"
+            ],
+            "Categoria noticias": [
+                "News category"
+            ],
+            "Eventos en Concepcion": [
+                "Events in Concepcion"
+            ],
+            "Transparencia municipal": [
+                "Municipal transparency"
+            ]
+        }
+    }
+}

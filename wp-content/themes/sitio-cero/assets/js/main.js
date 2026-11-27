@@ -1,4 +1,97 @@
 (() => {
+    // A single rotation policy prevents focus/hover handlers from undoing a user pause.
+    const createCarouselRotation = (root, advance, delay, options = {}) => {
+        const scope = options.scope || root;
+        const button = scope.querySelector('[data-carousel-rotation]');
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const key = `sitio-cero-carousel:${options.key || root.id || root.className}`;
+        let paused = false;
+        let hovered = false;
+        let timer = null;
+        try { paused = sessionStorage.getItem(key) === 'paused'; } catch (error) { /* Storage may be disabled. */ }
+        const stop = () => {
+            if (timer !== null) window.clearInterval(timer);
+            timer = null;
+        };
+        const update = () => {
+            const stopped = paused || motion.matches;
+            root.dataset.carouselPaused = String(stopped);
+            if (!button) return;
+            button.disabled = motion.matches;
+            button.setAttribute('aria-pressed', String(stopped));
+            const text = stopped ? button.dataset.playText : button.dataset.pauseText;
+            button.textContent = text;
+            button.setAttribute('aria-label', `${text} ${button.dataset.carouselLabel}`);
+        };
+        const start = () => {
+            stop();
+            update();
+            if (!paused && !hovered && !motion.matches && !document.hidden && (!options.enabled || options.enabled())) {
+                timer = window.setInterval(advance, delay);
+            }
+        };
+        const pause = () => {
+            paused = true;
+            try { sessionStorage.setItem(key, 'paused'); } catch (error) { /* Optional persistence. */ }
+            start();
+        };
+        scope.addEventListener('focusin', (event) => {
+            if (event.target !== button) pause();
+        });
+        scope.addEventListener('click', (event) => {
+            if (event.target.closest('button') !== button) pause();
+        }, true);
+        scope.addEventListener('mouseenter', () => { hovered = true; stop(); });
+        scope.addEventListener('mouseleave', () => { hovered = false; start(); });
+        scope.addEventListener('touchstart', pause, { passive: true });
+        if (button) button.addEventListener('click', () => {
+            paused = !paused;
+            try { sessionStorage.setItem(key, paused ? 'paused' : 'playing'); } catch (error) { /* Optional persistence. */ }
+            start();
+        });
+        motion.addEventListener('change', start);
+        document.addEventListener('visibilitychange', start);
+        start();
+        return { start, stop, pause };
+    };
+    const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    let sectionScanLine = 20;
+    const initPageScroll = () => {
+        const root = document.documentElement;
+        const header = document.querySelector('.site-header');
+        const toolbar = document.getElementById('wpadminbar');
+        const content = document.getElementById('content');
+        if (content && !content.hasAttribute('tabindex')) content.tabIndex = -1;
+        if (!header) return;
+
+        const mobileMenu = header.querySelector('.site-nav');
+        let appliedOffset = -1;
+        const syncOffset = () => {
+            if (mobileMenu?.classList.contains('is-open')) return;
+
+            const headerStyle = window.getComputedStyle(header);
+            const headerHeight = ['sticky', 'fixed'].includes(headerStyle.position)
+                ? (Number.parseFloat(headerStyle.top) || 0) + header.offsetHeight
+                : 0;
+            const toolbarHeight = toolbar && window.getComputedStyle(toolbar).position === 'fixed'
+                ? toolbar.offsetHeight
+                : 0;
+            const offset = Math.max(headerHeight, toolbarHeight);
+            sectionScanLine = offset + Number.parseFloat(window.getComputedStyle(root).fontSize) + 4;
+            if (offset !== appliedOffset) {
+                root.style.setProperty('--site-scroll-offset', `${offset}px`);
+                appliedOffset = offset;
+            }
+        };
+
+        syncOffset();
+        const observer = new ResizeObserver(syncOffset);
+        observer.observe(header);
+        if (toolbar) observer.observe(toolbar);
+        window.addEventListener('resize', syncOffset);
+    };
+
     const initNavigation = () => {
         const nav = document.querySelector('.site-nav');
         const navToggle = document.querySelector('.nav-toggle');
@@ -7,175 +100,141 @@
             return;
         }
 
-        const navLinks = Array.from(nav.querySelectorAll('.site-nav__list a[href]'));
-        const megaParents = Array.from(nav.querySelectorAll('.site-nav__list > li.menu-item-has-children'));
-        const megaCloseDelayMs = 300;
-        let megaCloseTimer = null;
+        const narrow = window.matchMedia('(max-width: 860px)');
+        let expandedSubmenu = null;
 
-        const isDesktopViewport = () => window.innerWidth > 860;
-
-        const clearMegaCloseTimer = () => {
-            if (megaCloseTimer) {
-                window.clearTimeout(megaCloseTimer);
-                megaCloseTimer = null;
-            }
+        const fitSubmenu = (panel) => {
+            panel.style.removeProperty('--home-submenu-shift');
+            if (narrow.matches || window.getComputedStyle(panel).position !== 'absolute') return;
+            const { left, right } = panel.getBoundingClientRect();
+            const rightEdge = document.documentElement.clientWidth - 8;
+            const offset = Math.max(8 - left, Math.min(0, rightEdge - right));
+            if (offset) panel.style.setProperty('--home-submenu-shift', `${offset}px`);
         };
 
-        const closeMegaMenus = () => {
-            clearMegaCloseTimer();
-            megaParents.forEach((menuItem) => {
-                const triggerLink = menuItem.querySelector(':scope > a[data-mega-trigger="1"]');
-                menuItem.classList.remove('is-mega-open');
-                if (triggerLink) {
-                    triggerLink.setAttribute('aria-expanded', 'false');
-                }
-            });
+        const closeSubmenu = () => {
+            if (!expandedSubmenu) return;
+            const { item, button, panel } = expandedSubmenu;
+            expandedSubmenu = null;
+            button.setAttribute('aria-expanded', 'false');
+            item.classList.remove('is-mega-open');
+            panel.hidden = true;
         };
 
-        const scheduleMegaClose = (menuItem, triggerLink) => {
-            clearMegaCloseTimer();
-
-            megaCloseTimer = window.setTimeout(() => {
-                if (!isDesktopViewport()) {
-                    return;
-                }
-
-                if (menuItem.matches(':hover') || menuItem.matches(':focus-within')) {
-                    return;
-                }
-
-                menuItem.classList.remove('is-mega-open');
-                if (triggerLink) {
-                    triggerLink.setAttribute('aria-expanded', 'false');
-                }
-            }, megaCloseDelayMs);
+        const setMobileMenu = (open) => {
+            nav.classList.toggle('is-open', open);
+            navToggle?.setAttribute('aria-expanded', String(open));
+            if (!open) closeSubmenu();
         };
 
-        megaParents.forEach((menuItem) => {
-            const triggerLink = menuItem.querySelector(':scope > a');
-            const subMenu = menuItem.querySelector(':scope > .sub-menu');
-            if (!triggerLink || !subMenu) {
-                return;
+        nav.querySelectorAll('.site-nav__list > li.menu-item-has-children').forEach((item, index) => {
+            const link = item.querySelector(':scope > a');
+            const panel = item.querySelector(':scope > .sub-menu');
+            if (!link || !panel) return;
+
+            const entry = document.createElement('div');
+            entry.className = 'site-nav__entry';
+            const button = document.createElement('button');
+            const href = link.getAttribute('href')?.trim();
+            const label = (link.querySelector('.site-nav__item-label') || link).textContent.trim();
+            button.type = 'button';
+            button.className = 'site-header__submenu-toggle';
+            panel.id ||= `${nav.id}-submenu-${item.id || index + 1}`;
+            button.setAttribute('aria-controls', panel.id);
+            button.setAttribute('aria-expanded', 'false');
+            panel.hidden = true;
+
+            link.before(entry);
+            if (item.hasAttribute('data-submenu-only') || !href || href === '#') {
+                button.classList.add('site-header__submenu-toggle--label');
+                button.textContent = label;
+                link.remove();
+            } else {
+                button.setAttribute('aria-label', nav.dataset.submenuLabel.replace('%s', () => label));
+                entry.append(link);
             }
+            entry.append(button);
 
-            const triggerHref = String(triggerLink.getAttribute('href') || '').toLowerCase();
-            const isDireccionesParent = (
-                triggerHref.includes('post_type=direccion_municipal')
-                || triggerHref.includes('/direcciones-municipales')
-            );
-
-            if (isDireccionesParent) {
-                menuItem.classList.add('is-direcciones-parent');
-            }
-
-            triggerLink.setAttribute('data-mega-trigger', '1');
-            triggerLink.setAttribute('aria-haspopup', 'true');
-            triggerLink.setAttribute('aria-expanded', 'false');
-
-            menuItem.addEventListener('mouseenter', () => {
-                if (!isDesktopViewport()) {
-                    return;
+            button.addEventListener('click', () => {
+                const wasOpen = expandedSubmenu?.button === button;
+                if (expandedSubmenu?.panel.contains(document.activeElement)) {
+                    button.focus({ preventScroll: true });
                 }
-
-                clearMegaCloseTimer();
-                closeMegaMenus();
-                menuItem.classList.add('is-mega-open');
-                triggerLink.setAttribute('aria-expanded', 'true');
+                closeSubmenu();
+                if (wasOpen) return;
+                expandedSubmenu = { item, button, panel };
+                button.setAttribute('aria-expanded', 'true');
+                item.classList.add('is-mega-open');
+                panel.hidden = false;
+                fitSubmenu(panel);
             });
 
-            menuItem.addEventListener('mouseleave', () => {
-                if (!isDesktopViewport()) {
-                    return;
-                }
-
-                scheduleMegaClose(menuItem, triggerLink);
-            });
-
-            subMenu.addEventListener('mouseenter', () => {
-                if (!isDesktopViewport()) {
-                    return;
-                }
-
-                clearMegaCloseTimer();
-                menuItem.classList.add('is-mega-open');
-                triggerLink.setAttribute('aria-expanded', 'true');
-            });
-
-            subMenu.addEventListener('mouseleave', () => {
-                if (!isDesktopViewport()) {
-                    return;
-                }
-
-                scheduleMegaClose(menuItem, triggerLink);
-            });
-
-            triggerLink.addEventListener('click', (event) => {
-                event.preventDefault();
-
-                const shouldOpen = !menuItem.classList.contains('is-mega-open');
-                closeMegaMenus();
-
-                if (shouldOpen) {
-                    menuItem.classList.add('is-mega-open');
-                    triggerLink.setAttribute('aria-expanded', 'true');
+            item.addEventListener('focusout', (event) => {
+                if (expandedSubmenu?.item === item && event.relatedTarget && !item.contains(event.relatedTarget)) {
+                    closeSubmenu();
                 }
             });
         });
+
+        nav.classList.add('is-enhanced');
+        navToggle?.removeAttribute('hidden');
+        navToggle?.addEventListener('click', () => setMobileMenu(!nav.classList.contains('is-open')));
+
+        const insideNavigation = (node) => node instanceof Node && (nav.contains(node) || navToggle?.contains(node));
 
         document.addEventListener('click', (event) => {
-            if (megaParents.length === 0) {
-                return;
+            if (insideNavigation(event.target)) return;
+            const focusWouldBeHidden = expandedSubmenu?.panel.contains(document.activeElement)
+                || (narrow.matches && nav.contains(document.activeElement));
+            if (focusWouldBeHidden) {
+                const control = narrow.matches ? navToggle : expandedSubmenu.button;
+                control?.focus();
             }
-
-            const target = event.target;
-            if (!(target instanceof Node)) {
-                return;
-            }
-
-            if (nav.contains(target) || (navToggle && navToggle.contains(target))) {
-                return;
-            }
-
-            closeMegaMenus();
+            setMobileMenu(false);
         });
 
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeMegaMenus();
+        nav.parentElement.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || event.defaultPrevented || !insideNavigation(event.target)) return;
+            if (expandedSubmenu) {
+                const { button } = expandedSubmenu;
+                closeSubmenu();
+                button.focus();
+            } else if (nav.classList.contains('is-open')) {
+                setMobileMenu(false);
+                navToggle?.focus();
+            } else {
+                return;
             }
+            event.preventDefault();
         });
 
-        const closeMenu = () => {
-            nav.classList.remove('is-open');
-            if (navToggle) {
-                navToggle.setAttribute('aria-expanded', 'false');
-            }
-            closeMegaMenus();
-        };
-
-        if (navToggle) {
-            navToggle.addEventListener('click', () => {
-                const isOpen = nav.classList.toggle('is-open');
-                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-        }
-
+        const navLinks = Array.from(nav.querySelectorAll('.site-nav__list a[href]'));
         navLinks.forEach((link) => {
             link.addEventListener('click', (event) => {
-                if (event.defaultPrevented || link.getAttribute('data-mega-trigger') === '1') {
-                    return;
+                if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const destination = sectionEntries.find((entry) => entry.link === link)?.section;
+                setMobileMenu(false);
+                if (destination) {
+                    destination.setAttribute('tabindex', '-1');
+                    destination.focus({ preventScroll: true });
                 }
-                closeMenu();
             });
         });
 
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 860) {
-                closeMenu();
-                return;
+        narrow.addEventListener('change', () => {
+            const focused = document.activeElement;
+            const focusedSubmenu = expandedSubmenu?.panel.contains(focused) ? expandedSubmenu.button : null;
+            setMobileMenu(false);
+            if (narrow.matches && nav.contains(focused)) {
+                navToggle?.focus();
+            } else if (focused === navToggle) {
+                navLinks[0]?.focus();
+            } else {
+                focusedSubmenu?.focus();
             }
-
-            closeMegaMenus();
+        });
+        window.addEventListener('resize', () => {
+            if (expandedSubmenu) fitSubmenu(expandedSubmenu.panel);
         });
 
         const normalizePath = (path) => {
@@ -240,6 +299,8 @@
                 return;
             }
 
+            link.removeAttribute('aria-current');
+
             sectionEntries.push({
                 id: hashId,
                 link,
@@ -254,60 +315,31 @@
 
         nav.classList.add('has-scrollspy');
 
-        const setActiveLink = (activeLink) => {
-            navLinks.forEach((link) => {
-                const isActive = link === activeLink;
-                const menuItem = link.closest('li');
-
-                link.classList.toggle('is-active', isActive);
-                if (menuItem) {
-                    menuItem.classList.toggle('is-active', isActive);
-                }
-
-                if (isActive) {
-                    link.setAttribute('data-scrollspy-current', '1');
-                    link.setAttribute('aria-current', 'page');
-                    return;
-                }
-
-                if (link.getAttribute('data-scrollspy-current') === '1') {
-                    link.removeAttribute('data-scrollspy-current');
-                    link.removeAttribute('aria-current');
-                }
-            });
-        };
-
-        const resolveActiveEntryByViewport = () => {
-            const header = document.querySelector('.site-header');
-            const headerOffset = header ? header.getBoundingClientRect().height : 0;
-            const scanLine = window.scrollY + headerOffset + 20;
-
-            const positionedEntries = sectionEntries
-                .map((entry) => {
-                    const rect = entry.section.getBoundingClientRect();
-                    const top = rect.top + window.scrollY;
-
-                    return {
-                        entry,
-                        top,
-                        bottom: top + Math.max(rect.height, 1)
-                    };
-                })
-                .sort((a, b) => a.top - b.top);
-
-            for (let index = 0; index < positionedEntries.length; index += 1) {
-                const current = positionedEntries[index];
-                if (scanLine >= current.top && scanLine < current.bottom) {
-                    return current.entry;
+        let activeEntry = null;
+        const syncActiveState = () => {
+            let nextEntry = null;
+            let earliestTop = Infinity;
+            for (const entry of sectionEntries) {
+                const { top, bottom } = entry.section.getBoundingClientRect();
+                if (top < earliestTop && top <= sectionScanLine && sectionScanLine < bottom) {
+                    nextEntry = entry;
+                    earliestTop = top;
                 }
             }
 
-            return null;
-        };
+            if (nextEntry === activeEntry) return;
+            if (activeEntry) {
+                activeEntry.link.classList.remove('is-active');
+                activeEntry.menuItem?.classList.remove('is-active');
+                activeEntry.link.removeAttribute('aria-current');
+            }
+            if (nextEntry) {
+                nextEntry.link.classList.add('is-active');
+                nextEntry.menuItem?.classList.add('is-active');
+                nextEntry.link.setAttribute('aria-current', 'location');
+            }
 
-        const syncActiveState = () => {
-            const activeEntry = resolveActiveEntryByViewport();
-            setActiveLink(activeEntry ? activeEntry.link : null);
+            activeEntry = nextEntry;
         };
 
         let pending = false;
@@ -354,12 +386,14 @@
                 const isActive = slideIndex === normalizedIndex;
                 slide.classList.toggle('is-active', isActive);
                 slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+                slide.inert = !isActive;
             });
 
             dots.forEach((dot, dotIndex) => {
                 const isActive = dotIndex === normalizedIndex;
                 dot.classList.toggle('is-active', isActive);
                 dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                dot.tabIndex = isActive ? 0 : -1;
             });
         };
 
@@ -386,44 +420,17 @@
             });
         });
 
-        if (slider.dataset.autoplay !== 'true' || slides.length < 2) {
-            return;
+        dots.forEach((dot, index) => dot.addEventListener('keydown', (event) => {
+            const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+            const target = event.key === 'Home' ? 0 : event.key === 'End' ? dots.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + dots.length) % dots.length;
+            setSlide(target);
+            dots[target].focus();
+        }));
+        if (slider.dataset.autoplay === 'true' && slides.length > 1) {
+            createCarouselRotation(slider, () => setSlide(currentIndex + 1), 6000, { key: 'hero' });
         }
-
-        let autoplayTimer = null;
-
-        const stopAutoplay = () => {
-            if (autoplayTimer) {
-                window.clearInterval(autoplayTimer);
-                autoplayTimer = null;
-            }
-        };
-
-        const startAutoplay = () => {
-            stopAutoplay();
-            autoplayTimer = window.setInterval(() => {
-                setSlide(currentIndex + 1);
-            }, 6000);
-        };
-
-        slider.addEventListener('mouseenter', stopAutoplay);
-        slider.addEventListener('mouseleave', startAutoplay);
-        slider.addEventListener('focusin', stopAutoplay);
-        slider.addEventListener('focusout', (event) => {
-            if (!slider.contains(event.relatedTarget)) {
-                startAutoplay();
-            }
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                stopAutoplay();
-            } else {
-                startAutoplay();
-            }
-        });
-
-        startAutoplay();
     };
 
     const initHeroSliders = () => {
@@ -444,7 +451,6 @@
 
         let currentIndex = 0;
         let maxIndex = 0;
-        let autoplayTimer = null;
         let wheelLocked = false;
         let swipeStartX = 0;
         let swipeStartY = 0;
@@ -531,22 +537,9 @@
             });
         }
 
-        const stopAutoplay = () => {
-            if (autoplayTimer) {
-                window.clearInterval(autoplayTimer);
-                autoplayTimer = null;
-            }
-        };
-
-        const startAutoplay = () => {
-            stopAutoplay();
-            if (maxIndex <= 0) {
-                return;
-            }
-            autoplayTimer = window.setInterval(() => {
-                goToIndex(currentIndex + 1, true);
-            }, 5200);
-        };
+        const rotation = createCarouselRotation(carousel, () => goToIndex(currentIndex + 1, true), 5200, { key: 'avisos', scope: carousel, enabled: () => maxIndex > 0 });
+        const stopAutoplay = rotation.stop;
+        const startAutoplay = rotation.start;
 
         viewport.addEventListener(
             'wheel',
@@ -617,6 +610,13 @@
             }
         });
 
+        carousel.addEventListener('focusin', (event) => {
+            const card = event.target.closest('[data-aviso-card]');
+            const index = cards.indexOf(card);
+            if (index >= 0 && (index < currentIndex || index >= currentIndex + getPerView())) {
+                goToIndex(index < currentIndex ? index : index - getPerView() + 1);
+            }
+        });
         window.addEventListener('resize', () => {
             refresh();
         });
@@ -643,7 +643,6 @@
 
         let currentIndex = 0;
         let maxIndex = 0;
-        let autoplayTimer = null;
         let scrollRaf = null;
         let pointerDown = false;
 
@@ -690,7 +689,7 @@
         };
 
         const goToIndex = (index, options = {}) => {
-            const { wrap = false, behavior = 'smooth' } = options;
+            const { wrap = false, behavior = scrollBehavior() } = options;
             if (maxIndex <= 0) {
                 currentIndex = 0;
                 carousel.scrollTo({ left: 0, behavior });
@@ -728,27 +727,14 @@
             });
         };
 
-        const stopAutoplay = () => {
-            if (autoplayTimer) {
-                window.clearInterval(autoplayTimer);
-                autoplayTimer = null;
-            }
-        };
-
-        const startAutoplay = () => {
-            stopAutoplay();
-            if (maxIndex <= 0) {
-                return;
-            }
-            autoplayTimer = window.setInterval(() => {
-                goToIndex(currentIndex + 1, { wrap: true, behavior: 'smooth' });
-            }, 5200);
-        };
+        const rotation = createCarouselRotation(carousel, () => goToIndex(currentIndex + 1, { wrap: true, behavior: scrollBehavior() }), 5200, { key: 'noticias', scope: controlsRoot, enabled: () => maxIndex > 0 });
+        const stopAutoplay = rotation.stop;
+        const startAutoplay = rotation.start;
 
         if (prevButton) {
             prevButton.addEventListener('click', () => {
                 stopAutoplay();
-                goToIndex(currentIndex - 1, { wrap: false, behavior: 'smooth' });
+                goToIndex(currentIndex - 1, { wrap: false, behavior: scrollBehavior() });
                 startAutoplay();
             });
         }
@@ -756,7 +742,7 @@
         if (nextButton) {
             nextButton.addEventListener('click', () => {
                 stopAutoplay();
-                goToIndex(currentIndex + 1, { wrap: false, behavior: 'smooth' });
+                goToIndex(currentIndex + 1, { wrap: false, behavior: scrollBehavior() });
                 startAutoplay();
             });
         }
@@ -829,12 +815,14 @@
                 const isActive = slideIndex === normalizedIndex;
                 slide.classList.toggle('is-active', isActive);
                 slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+                slide.inert = !isActive;
             });
 
             thumbs.forEach((thumb, thumbIndex) => {
                 const isActive = thumbIndex === normalizedIndex;
                 thumb.classList.toggle('is-active', isActive);
                 thumb.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                thumb.tabIndex = isActive ? 0 : -1;
             });
 
             if (lightbox && lightboxImage) {
@@ -848,19 +836,24 @@
             }
         };
 
+        let lightboxOpener = null;
         const toggleLightbox = (isOpen) => {
             if (!lightbox) {
                 return;
             }
 
             if (isOpen) {
+                lightboxOpener = document.activeElement;
                 lightbox.removeAttribute('hidden');
                 lightbox.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('has-news-gallery-lightbox');
+                lightbox.querySelector('.single-noticia-gallery__lightbox-close')?.focus();
             } else {
+                const wasOpen = !lightbox.hasAttribute('hidden');
                 lightbox.setAttribute('hidden', 'hidden');
                 lightbox.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('has-news-gallery-lightbox');
+                if (wasOpen && lightboxOpener?.isConnected) lightboxOpener.focus();
             }
         };
 
@@ -884,6 +877,14 @@
                 }
             });
         });
+
+        thumbs.forEach((thumb, index) => thumb.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const target = event.key === 'Home' ? 0 : event.key === 'End' ? thumbs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + thumbs.length) % thumbs.length;
+            setSlide(target);
+            thumbs[target].focus();
+        }));
 
         openButtons.forEach((button) => {
             button.addEventListener('click', () => {
@@ -911,6 +912,15 @@
         }
 
         document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab' && lightbox && !lightbox.hasAttribute('hidden')) {
+                const buttons = Array.from(lightbox.querySelectorAll('[role="dialog"] button:not([disabled])'));
+                const first = buttons[0];
+                const last = buttons[buttons.length - 1];
+                if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last) || !lightbox.contains(document.activeElement)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first)?.focus();
+                }
+            }
             if (event.key === 'Escape') {
                 toggleLightbox(false);
             }
@@ -940,110 +950,8 @@
         galleries.forEach((gallery) => initNewsGallery(gallery));
     };
 
-    const initDireccionAccordion = (accordion) => {
-        const items = Array.from(accordion.querySelectorAll('[data-direccion-accordion-item]'));
-        if (items.length === 0) {
-            return;
-        }
-
-        items.forEach((item, index) => {
-            const button = item.querySelector('[data-direccion-accordion-toggle]');
-            const panel = item.querySelector('[data-direccion-accordion-panel]');
-            if (!button || !panel) {
-                return;
-            }
-
-            const isInitiallyOpen = index === 0 && !panel.hasAttribute('hidden');
-            button.setAttribute('aria-expanded', isInitiallyOpen ? 'true' : 'false');
-            button.classList.toggle('is-active', isInitiallyOpen);
-
-            button.addEventListener('click', () => {
-                const isExpanded = button.getAttribute('aria-expanded') === 'true';
-                const nextState = !isExpanded;
-                button.setAttribute('aria-expanded', nextState ? 'true' : 'false');
-                button.classList.toggle('is-active', nextState);
-
-                if (nextState) {
-                    panel.removeAttribute('hidden');
-                } else {
-                    panel.setAttribute('hidden', 'hidden');
-                }
-            });
-        });
-    };
-
-    const initDireccionSubtabs = (subtabsRoot) => {
-        const items = Array.from(subtabsRoot.querySelectorAll('[data-direccion-subtab-item]'));
-        if (items.length === 0) {
-            return;
-        }
-
-        const setItemState = (button, panel, shouldOpen) => {
-            button.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-            button.classList.toggle('elementor-active', shouldOpen);
-            panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
-        };
-
-        const entries = items
-            .map((item) => {
-                const button = item.querySelector('[data-direccion-subtab-toggle]');
-                const panel = item.querySelector('[data-direccion-subtab-panel]');
-                if (!button || !panel) {
-                    return null;
-                }
-                return { button, panel };
-            })
-            .filter(Boolean);
-
-        entries.forEach((entry) => {
-            const { button, panel } = entry;
-            setItemState(button, panel, false);
-        });
-
-        entries.forEach((entry) => {
-            const { button, panel } = entry;
-            const closeOthers = () => {
-                entries.forEach((otherEntry) => {
-                    if (otherEntry.button !== button) {
-                        setItemState(otherEntry.button, otherEntry.panel, false);
-                    }
-                });
-            };
-
-            const toggle = () => {
-                const isExpanded = button.getAttribute('aria-expanded') === 'true';
-                if (isExpanded) {
-                    setItemState(button, panel, false);
-                    return;
-                }
-                closeOthers();
-                setItemState(button, panel, true);
-            };
-
-            button.addEventListener('click', () => {
-                toggle();
-            });
-
-            button.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    toggle();
-                }
-            });
-        });
-    };
-
-    const initDireccionAccordions = () => {
-        const accordions = document.querySelectorAll('[data-direccion-accordion]');
-        accordions.forEach((accordion) => initDireccionAccordion(accordion));
-
-        const subtabs = document.querySelectorAll('[data-direccion-subtabs]');
-        subtabs.forEach((subtabsRoot) => initDireccionSubtabs(subtabsRoot));
-    };
-
-
-    const initHeaderSearch = () => {
-        const searchRoots = document.querySelectorAll('[data-header-search]');
+    const initSiteSearch = () => {
+        const searchRoots = document.querySelectorAll('[data-site-search]');
         if (searchRoots.length === 0) {
             return;
         }
@@ -1086,19 +994,21 @@
             return blockedQueryTokens.some((token) => normalizedSearch.includes(token));
         };
 
+        const homeUrl = searchRoots[0].querySelector('[data-search-form]').action;
+        const homeLink = (suffix) => new URL(suffix, homeUrl).href;
         const recommendedEntries = [
-            { label: 'Permiso de circulacion', url: toAbsoluteUrl('/?s=permiso+circulacion') },
-            { label: 'Pago de patentes', url: toAbsoluteUrl('/?s=patentes') },
-            { label: 'Noticias municipales', url: toAbsoluteUrl('/?categoria_noticia=noticias') },
-            { label: 'Categoria noticias', url: toAbsoluteUrl('/?categoria_noticia=noticias') },
-            { label: 'Direcciones municipales', url: toAbsoluteUrl('/?post_type=direccion_municipal') },
-            { label: 'Plan Regulador', url: toAbsoluteUrl('/?post_type=plan_regulador') },
-            { label: 'Eventos en Concepcion', url: toAbsoluteUrl('/?post_type=evento_municipal') },
-            { label: 'Avisos municipales', url: toAbsoluteUrl('/?post_type=aviso') },
-            { label: 'Oficina virtual', url: toAbsoluteUrl('/#temas-ciudadanos') },
-            { label: 'Transparencia municipal', url: toAbsoluteUrl('/?s=transparencia') }
+            { label: wp.i18n.__("Permiso de circulacion", 'sitio-cero'), url: homeLink('?s=permiso+circulacion') },
+            { label: wp.i18n.__("Pago de patentes", 'sitio-cero'), url: homeLink('?s=patentes') },
+            { label: wp.i18n.__("Noticias municipales", 'sitio-cero'), url: homeLink('?categoria_noticia=noticias') },
+            { label: wp.i18n.__("Categoria noticias", 'sitio-cero'), url: homeLink('?categoria_noticia=noticias') },
+            { label: wp.i18n.__("Direcciones municipales", 'sitio-cero'), url: homeLink('?post_type=direccion_municipal') },
+            { label: wp.i18n.__("Plan Regulador", 'sitio-cero'), url: homeLink('?post_type=plan_regulador') },
+            { label: wp.i18n.__("Eventos en Concepcion", 'sitio-cero'), url: homeLink('?post_type=evento_municipal') },
+            { label: wp.i18n.__("Avisos municipales", 'sitio-cero'), url: homeLink('?post_type=aviso') },
+            { label: wp.i18n.__("Oficina virtual", 'sitio-cero'), url: homeLink('#canales') },
+            { label: wp.i18n.__("Transparencia municipal", 'sitio-cero'), url: homeLink('?s=transparencia') }
         ];
-        const noticiasCategoryEntry = { label: 'Categoria noticias', url: toAbsoluteUrl('/?categoria_noticia=noticias') };
+        const noticiasCategoryEntry = recommendedEntries[3];
 
         const normalizeText = (value) => String(value || '')
             .trim()
@@ -1123,79 +1033,70 @@
             .filter((token) => token !== '' && !blockedSearchTokens.has(token))
             .join(' ');
 
-        const escapeHtml = (value) => String(value || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+        const siteLinkEntries = Array.from(document.querySelectorAll('a[href]'))
+            .map((link) => {
+                if (!(link instanceof HTMLAnchorElement)) {
+                    return null;
+                }
+
+                const href = String(link.getAttribute('href') || '').trim();
+                if (href === '' || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:')) {
+                    return null;
+                }
+
+                let parsedUrl = null;
+                try {
+                    parsedUrl = new URL(href, window.location.origin);
+                } catch (_error) {
+                    return null;
+                }
+
+                if (parsedUrl.origin !== window.location.origin) {
+                    return null;
+                }
+
+                const label = String(link.textContent || '').replace(/\s+/g, ' ').trim();
+                const normalizedPath = `${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+                const absoluteUrl = toAbsoluteUrl(normalizedPath);
+
+                if (absoluteUrl === '' || isBlockedWordPressUrl(absoluteUrl)) {
+                    return null;
+                }
+
+                return {
+                    label: label !== '' ? label : absoluteUrl,
+                    url: absoluteUrl
+                };
+            })
+            .filter(Boolean);
 
         searchRoots.forEach((root) => {
-            const searchShell = root.querySelector('[data-header-search-shell]');
-            const trigger = root.querySelector('[data-header-search-trigger]');
-            const panel = root.querySelector('[data-header-search-panel]');
-            const form = root.querySelector('[data-header-search-form]');
-            const input = root.querySelector('[data-header-search-input]');
-            const suggestionsList = root.querySelector('[data-header-search-suggestions]');
+            const trigger = root.querySelector('[data-search-trigger]');
+            const panel = root.querySelector('[data-search-panel]');
+            const form = root.querySelector('[data-search-form]');
+            const input = root.querySelector('[data-search-input]');
+            const suggestionPanel = root.querySelector('[data-search-suggestions-panel]');
+            const suggestionsList = root.querySelector('[data-search-suggestions]');
 
-            if (!searchShell || !trigger || !panel || !form || !input || !suggestionsList) {
+            if (!form || !input || !suggestionPanel || !suggestionsList) {
                 return;
             }
 
-            const endpoint = String(root.getAttribute('data-search-endpoint') || '').trim();
-            const subtypeRaw = String(root.getAttribute('data-search-types') || '').trim();
-            const subtypes = subtypeRaw === ''
-                ? []
-                : subtypeRaw.split(',').map((value) => value.trim()).filter((value) => value !== '');
-
+            const endpoint = root.dataset.searchEndpoint;
+            const subtypes = (root.dataset.searchTypes || '').split(',').filter(Boolean);
             let isOpen = false;
             let closeTimer = null;
             let debounceTimer = null;
             let abortController = null;
             let activeIndex = -1;
             let renderedSuggestions = [];
-            const siteLinkEntries = Array.from(document.querySelectorAll('a[href]'))
-                .map((link) => {
-                    if (!(link instanceof HTMLAnchorElement)) {
-                        return null;
-                    }
-
-                    const href = String(link.getAttribute('href') || '').trim();
-                    if (href === '' || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:')) {
-                        return null;
-                    }
-
-                    let parsedUrl = null;
-                    try {
-                        parsedUrl = new URL(href, window.location.origin);
-                    } catch (_error) {
-                        return null;
-                    }
-
-                    if (parsedUrl.origin !== window.location.origin) {
-                        return null;
-                    }
-
-                    const label = String(link.textContent || '').replace(/\s+/g, ' ').trim();
-                    const normalizedPath = `${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
-                    const absoluteUrl = toAbsoluteUrl(normalizedPath);
-
-                    if (absoluteUrl === '' || isBlockedWordPressUrl(absoluteUrl)) {
-                        return null;
-                    }
-
-                    return {
-                        label: label !== '' ? label : absoluteUrl,
-                        url: absoluteUrl
-                    };
-                })
-                .filter(Boolean);
 
             const setOpenState = (nextOpenState) => {
                 isOpen = nextOpenState;
                 root.classList.toggle('is-search-open', nextOpenState);
-                trigger.setAttribute('aria-expanded', nextOpenState ? 'true' : 'false');
-                panel.setAttribute('aria-hidden', nextOpenState ? 'false' : 'true');
+                trigger?.setAttribute('aria-expanded', String(nextOpenState));
+                if (panel) panel.inert = !nextOpenState;
+                suggestionPanel.hidden = !nextOpenState || renderedSuggestions.length === 0;
             };
 
             const openSearch = (focusInput = false) => {
@@ -1212,11 +1113,9 @@
             };
 
             const closeSearch = () => {
+                cancelSuggestionUpdate();
                 setOpenState(false);
-                activeIndex = -1;
-                suggestionsList
-                    .querySelectorAll('.site-header-search-suggest__btn.is-active')
-                    .forEach((button) => button.classList.remove('is-active'));
+                setActiveSuggestion(-1);
             };
 
             const scheduleClose = () => {
@@ -1258,26 +1157,16 @@
                 };
             };
 
-            const dedupeSuggestions = (items) => {
+            const dedupeSuggestions = (suggestions) => {
                 const seen = new Set();
-                const unique = [];
-
-                items.forEach((item) => {
-                    const suggestion = toSuggestion(item);
-                    if (suggestion.label === '') {
-                        return;
+                return suggestions.filter((suggestion) => {
+                    const key = suggestion.url || normalizeText(suggestion.label);
+                    if (!key || seen.has(key)) {
+                        return false;
                     }
-
-                    const key = `${normalizeText(suggestion.label)}|${normalizeText(suggestion.url)}`;
-                    if (key === '' || seen.has(key)) {
-                        return;
-                    }
-
                     seen.add(key);
-                    unique.push(suggestion);
+                    return true;
                 });
-
-                return unique;
             };
 
             const isSubsequenceMatch = (candidate, query) => {
@@ -1443,13 +1332,13 @@
 
             const sortSuggestionsBySensitivity = (items, query, limit = 8) => {
                 const normalizedQuery = sanitizeQueryForMatching(query);
-                const source = dedupeSuggestions(items);
+                const source = items.map(toSuggestion).filter((item) => item.label);
 
                 if (normalizedQuery === '') {
-                    return source.slice(0, limit);
+                    return dedupeSuggestions(source).slice(0, limit);
                 }
 
-                return source
+                const ranked = source
                     .map((item, index) => {
                         const labelScore = getSuggestionScore(item.label, normalizedQuery);
                         const urlScore = getSuggestionScore(item.url, normalizedQuery);
@@ -1469,93 +1358,67 @@
                         }
                         return a.index - b.index;
                     })
-                    .map((entry) => entry.item)
-                    .slice(0, limit);
+                    .map((entry) => entry.item);
+                return dedupeSuggestions(ranked).slice(0, limit);
             };
 
-            const getRecommendedSuggestions = (query) => {
-                const normalizedQuery = sanitizeQueryForMatching(query);
-                if (normalizedQuery === '') {
-                    return recommendedEntries.slice(0, 6);
+            const getRecommendedSuggestions = (query) => sortSuggestionsBySensitivity(recommendedEntries, query, 6);
+
+            const selectSuggestion = (suggestion) => {
+                if (suggestion.url) {
+                    window.location.assign(suggestion.url);
+                    return;
                 }
 
-                return sortSuggestionsBySensitivity(recommendedEntries, normalizedQuery, 6);
+                input.value = suggestion.label;
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
             };
 
             const renderSuggestions = (items) => {
                 renderedSuggestions = items;
                 activeIndex = -1;
-
-                if (items.length === 0) {
-                    suggestionsList.innerHTML = '';
-                    return;
-                }
-
-                suggestionsList.innerHTML = items
-                    .map((item, index) => (
-                        `<li class="site-header-search-suggest__item">` +
-                        `<button type="button" class="site-header-search-suggest__btn" data-search-suggestion-index="${index}">` +
-                        `<span class="site-header-search-suggest__label">${escapeHtml(item.label)}</span>` +
-                        `</button>` +
-                        `</li>`
-                    ))
-                    .join('');
-
-                suggestionsList
-                    .querySelectorAll('[data-search-suggestion-index]')
-                    .forEach((button) => {
-                        button.addEventListener('click', () => {
-                            const itemIndex = Number.parseInt(button.getAttribute('data-search-suggestion-index') || '-1', 10);
-                            if (Number.isNaN(itemIndex) || !renderedSuggestions[itemIndex]) {
-                                return;
-                            }
-
-                            const selectedSuggestion = renderedSuggestions[itemIndex];
-                            if (selectedSuggestion.url) {
-                                window.location.assign(selectedSuggestion.url);
-                                return;
-                            }
-
-                            input.value = selectedSuggestion.label;
-                            if (typeof form.requestSubmit === 'function') {
-                                form.requestSubmit();
-                                return;
-                            }
-                            form.submit();
-                        });
-                    });
+                suggestionsList.replaceChildren(...items.map((item) => {
+                    const listItem = document.createElement('li');
+                    const button = document.createElement('button');
+                    const label = document.createElement('span');
+                    listItem.className = 'site-header-search-suggest__item';
+                    button.type = 'button';
+                    button.className = 'site-header-search-suggest__btn';
+                    button.addEventListener('click', () => selectSuggestion(item));
+                    label.className = 'site-header-search-suggest__label';
+                    label.textContent = item.label;
+                    button.append(label);
+                    listItem.append(button);
+                    return listItem;
+                }));
+                suggestionPanel.hidden = !isOpen || items.length === 0;
             };
 
             const setActiveSuggestion = (nextIndex) => {
-                const buttons = Array.from(suggestionsList.querySelectorAll('[data-search-suggestion-index]'));
-                if (buttons.length === 0) {
-                    activeIndex = -1;
-                    return;
-                }
-
-                buttons.forEach((button) => button.classList.remove('is-active'));
-
-                if (nextIndex < 0 || nextIndex >= buttons.length) {
-                    activeIndex = -1;
-                    return;
-                }
-
+                suggestionsList.querySelector('.is-active')?.classList.remove('is-active');
                 activeIndex = nextIndex;
-                const activeButton = buttons[nextIndex];
-                activeButton.classList.add('is-active');
-                activeButton.scrollIntoView({ block: 'nearest' });
+                if (activeIndex >= 0) {
+                    const activeButton = suggestionsList.querySelectorAll('button')[activeIndex];
+                    activeButton.classList.add('is-active');
+                    activeButton.scrollIntoView({ block: 'nearest' });
+                }
             };
 
-            const fetchSiteSuggestions = async (query) => {
+            const fetchSiteSuggestions = async (query, signal) => {
                 const normalizedQuery = sanitizeQueryForMatching(query);
-                if (normalizedQuery.length < 1 || endpoint === '') {
+                if (!normalizedQuery || !endpoint) {
                     return [];
                 }
 
-                if (abortController) {
-                    abortController.abort();
-                }
-                abortController = new AbortController();
+                const fetchSearch = (params) => {
+                    const url = new URL(endpoint, window.location.href);
+                    params.forEach((value, key) => url.searchParams.append(key, value));
+                    return window.fetch(url, { credentials: 'same-origin', signal });
+                };
 
                 const buildEntries = (payload) => {
                     if (!Array.isArray(payload)) {
@@ -1592,14 +1455,6 @@
                     postParams.append('subtype[]', subtype);
                 });
 
-                const requests = [
-                    window.fetch(`${endpoint}?${postParams.toString()}`, {
-                        method: 'GET',
-                        credentials: 'same-origin',
-                        signal: abortController.signal
-                    })
-                ];
-
                 const termParams = new URLSearchParams();
                 termParams.set('type', 'term');
                 termParams.set('search', normalizedQuery);
@@ -1607,16 +1462,8 @@
                 termParams.set('_fields', 'title,url,subtype');
                 termParams.append('subtype[]', 'categoria_noticia');
 
-                requests.push(
-                    window.fetch(`${endpoint}?${termParams.toString()}`, {
-                        method: 'GET',
-                        credentials: 'same-origin',
-                        signal: abortController.signal
-                    })
-                );
-
                 try {
-                    const settledResponses = await Promise.allSettled(requests);
+                    const settledResponses = await Promise.allSettled([fetchSearch(postParams), fetchSearch(termParams)]);
                     const responsePayloads = await Promise.all(
                         settledResponses.map(async (settled) => {
                             if (settled.status !== 'fulfilled') {
@@ -1642,16 +1489,22 @@
                 }
             };
 
-            const updateSuggestions = () => {
-                const query = input.value.trim();
+            const cancelSuggestionUpdate = () => {
+                window.clearTimeout(debounceTimer);
+                abortController?.abort();
+            };
 
-                if (debounceTimer) {
-                    window.clearTimeout(debounceTimer);
-                }
+            const updateSuggestions = () => {
+                cancelSuggestionUpdate();
+                setActiveSuggestion(-1);
+                const query = input.value.trim();
+                abortController = new AbortController();
+                const { signal } = abortController;
 
                 debounceTimer = window.setTimeout(async () => {
                     const recommended = getRecommendedSuggestions(query);
-                    const siteSuggestions = await fetchSiteSuggestions(query);
+                    const siteSuggestions = await fetchSiteSuggestions(query, signal);
+                    if (signal.aborted) return;
                     const normalizedQuery = sanitizeQueryForMatching(query);
                     const mustPrioritizeNoticias = normalizedQuery.includes('noticia');
                     const merged = sortSuggestionsBySensitivity(
@@ -1668,83 +1521,55 @@
                 }, 70);
             };
 
-            trigger.addEventListener('mouseenter', () => {
-                openSearch(false);
-                updateSuggestions();
+            if (trigger) {
+                trigger.addEventListener('mouseenter', () => {
+                    openSearch();
+                    updateSuggestions();
+                });
+                trigger.addEventListener('click', () => {
+                    openSearch(true);
+                    updateSuggestions();
+                });
+                root.addEventListener('mouseenter', () => openSearch());
+                root.addEventListener('mouseleave', () => {
+                    if (!root.contains(document.activeElement)) scheduleClose();
+                });
+            }
+
+            root.addEventListener('focusin', (event) => {
+                if (event.target !== trigger) openSearch();
             });
 
-            searchShell.addEventListener('mouseenter', () => {
-                openSearch(false);
+            root.addEventListener('focusout', (event) => {
+                if (!root.contains(event.relatedTarget)) scheduleClose();
             });
 
-            searchShell.addEventListener('mouseleave', () => {
-                scheduleClose();
-            });
-
-            searchShell.addEventListener('focusin', () => {
-                openSearch(false);
-            });
-
-            searchShell.addEventListener('focusout', (event) => {
-                const relatedTarget = event.relatedTarget;
-                if (relatedTarget instanceof Node && searchShell.contains(relatedTarget)) {
-                    return;
-                }
-                scheduleClose();
-            });
-
-            trigger.addEventListener('click', () => {
-                if (isOpen) {
-                    closeSearch();
-                    return;
-                }
-                openSearch(true);
-                updateSuggestions();
-            });
-
-            input.addEventListener('focus', () => {
-                openSearch(false);
-                updateSuggestions();
-            });
-
+            input.addEventListener('focus', updateSuggestions);
             input.addEventListener('input', () => {
+                openSearch();
                 updateSuggestions();
             });
 
             input.addEventListener('keydown', (event) => {
-                const buttons = Array.from(suggestionsList.querySelectorAll('[data-search-suggestion-index]'));
-                if (buttons.length === 0) {
+                const count = renderedSuggestions.length;
+                if (!isOpen || !count) {
                     return;
                 }
 
-                if (event.key === 'ArrowDown') {
+                if (event.key === 'Enter' && activeIndex >= 0) {
                     event.preventDefault();
-                    const next = activeIndex < buttons.length - 1 ? activeIndex + 1 : 0;
-                    setActiveSuggestion(next);
-                    return;
-                }
-
-                if (event.key === 'ArrowUp') {
-                    event.preventDefault();
-                    const next = activeIndex > 0 ? activeIndex - 1 : buttons.length - 1;
-                    setActiveSuggestion(next);
-                    return;
-                }
-
-                if (event.key === 'Enter' && activeIndex >= 0 && renderedSuggestions[activeIndex]) {
-                    event.preventDefault();
-                    const selectedSuggestion = renderedSuggestions[activeIndex];
-                    if (selectedSuggestion.url) {
-                        window.location.assign(selectedSuggestion.url);
-                        return;
+                    if (!event.isComposing && event.keyCode !== 229) {
+                        selectSuggestion(renderedSuggestions[activeIndex]);
                     }
+                    return;
+                }
 
-                    input.value = selectedSuggestion.label;
-                    if (typeof form.requestSubmit === 'function') {
-                        form.requestSubmit();
-                        return;
-                    }
-                    form.submit();
+                if (!event.isComposing && event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    setActiveSuggestion((activeIndex + 1) % count);
+                } else if (!event.isComposing && event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    setActiveSuggestion(activeIndex > 0 ? activeIndex - 1 : count - 1);
                 }
             });
 
@@ -1765,22 +1590,27 @@
             });
 
             document.addEventListener('keydown', (event) => {
-                if (event.key !== 'Escape' || !isOpen) {
+                if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !isOpen) {
                     return;
                 }
+                const hadFocus = root.contains(document.activeElement);
                 closeSearch();
-                trigger.focus({ preventScroll: true });
+                if (hadFocus) {
+                    event.preventDefault();
+                    trigger?.focus({ preventScroll: true });
+                }
             });
 
+            setOpenState(false);
             renderSuggestions(getRecommendedSuggestions(''));
         });
     };
 
+    initPageScroll();
     initNavigation();
     initHeroSliders();
     initAvisosCarousels();
     initNewsCarousels();
     initNewsGalleries();
-    initDireccionAccordions();
-    initHeaderSearch();
+    initSiteSearch();
 })();

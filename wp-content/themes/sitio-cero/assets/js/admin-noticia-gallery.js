@@ -1,3 +1,7 @@
+(function () {
+    const scTranslate = (message, domain) => window.wp?.i18n ? window.wp.i18n.__(message, domain) : message;
+    const scFormat = (format, ...values) => window.wp?.i18n ? window.wp.i18n.sprintf(format, ...values) : format.replace(/%[sd]/g, () => String(values.shift()));
+    const scEscape = (value) => window.wp?.escapeHtml ? window.wp.escapeHtml.escapeAttribute(value) : String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 (function ($) {
     'use strict';
 
@@ -18,7 +22,7 @@
         }
 
         const altText = attachment.alt || attachment.title || '';
-        const removeText = config.removeText || 'Quitar';
+        const removeText = config.removeText || scTranslate("Quitar", 'sitio-cero');
 
         const $item = $('<li/>', {
             class: 'sitio-cero-noticia-gallery__item',
@@ -116,9 +120,9 @@
 
             if (!frame) {
                 frame = wp.media({
-                    title: config.frameTitle || 'Selecciona imágenes para la galeria',
+                    title: config.frameTitle || scTranslate("Selecciona imágenes para la galeria", 'sitio-cero'),
                     button: {
-                        text: config.frameButton || 'Usar imágenes'
+                        text: config.frameButton || scTranslate("Usar imágenes", 'sitio-cero')
                     },
                     library: {
                         type: 'image'
@@ -161,3 +165,5 @@
         $('.sitio-cero-noticia-gallery').each((_, element) => initGallery(element));
     });
 })(jQuery);
+
+})();
