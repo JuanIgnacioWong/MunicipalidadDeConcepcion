@@ -1,6 +1,15 @@
 .municipal-directory {
+	container: municipal-directory / inline-size;
 	--directory-blue: var(--municipal-blue);
 	--directory-border: var(--municipal-line);
+}
+
+.municipal-directory[data-columns='4'] {
+	--directory-columns: 4;
+}
+
+.municipal-directory[data-columns='5'] {
+	--directory-columns: 5;
 }
 
 .municipal-directory [hidden] {
@@ -30,6 +39,11 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+}
+
+.municipal-directory__views button {
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
 }
 
 .municipal-directory :is(button, .municipal-directory__letters a) {
@@ -103,13 +117,21 @@
 	gap: 1rem;
 }
 
+@container municipal-directory (inline-size >= 60rem) {
+	.municipal-directory[data-view='cards']:not([data-filtered]) .municipal-directory__list {
+		grid-template-columns: repeat(var(--directory-columns, 3), minmax(0, 1fr));
+	}
+}
+
 .municipal-directory__card {
 	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 4rem;
+	align-items: center;
+	gap: 1rem;
 	block-size: 100%;
-	padding: clamp(0.75rem, 2vw, 1.15rem);
+	min-block-size: 7rem;
+	padding: 1rem clamp(0.75rem, 2vw, 1.2rem);
 	border: 1px solid var(--directory-border);
 	border-radius: var(--municipal-radius);
 	background: var(--color-white);
@@ -137,8 +159,13 @@
 	content: '';
 }
 
+.municipal-directory__name:only-child {
+	grid-column: 1 / -1;
+}
+
 .municipal-directory[data-view='cards'] .municipal-directory__name {
 	font-weight: 400;
+	text-decoration: none;
 	text-transform: uppercase;
 }
 
@@ -150,18 +177,31 @@
 	font-weight: 700;
 }
 
-.municipal-directory__description {
-	font-family: 'Raleway', 'Source Sans 3', 'Segoe UI', sans-serif;
+.municipal-directory__icon {
+	display: grid;
+	place-items: center;
+	inline-size: 4rem;
+	block-size: 4rem;
+	border-radius: 0.7rem;
+	background: var(--municipal-tint);
+	color: var(--directory-blue);
 }
 
-.municipal-directory__topic-label {
-	margin-block-start: auto;
-	color: var(--color-muted);
-	font-size: 0.9rem;
+.municipal-directory__symbol {
+	max-inline-size: 1em;
+	overflow: hidden;
+	font-family: 'Material Symbols Rounded';
+	font-size: 2.38rem;
+	font-variant-ligatures: common-ligatures;
+	font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 32;
+	line-height: 1;
+	white-space: nowrap;
 }
 
-.municipal-directory[data-view='topics'] .municipal-directory__topic-label {
-	display: none;
+.municipal-directory__icon img {
+	inline-size: 3.4rem;
+	block-size: 3.4rem;
+	object-fit: contain;
 }
 
 .municipal-directory :is(section, details) {

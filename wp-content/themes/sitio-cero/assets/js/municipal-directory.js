@@ -38,6 +38,7 @@
 
 	function updateResults() {
 		const query = normalize(search.value);
+		directory.toggleAttribute('data-filtered', Boolean(query));
 		const tokens = query.split(' ').filter(Boolean);
 		const meaningful = tokens.filter(token => !commonWords.has(token));
 		const terms = meaningful.length ? meaningful : tokens;

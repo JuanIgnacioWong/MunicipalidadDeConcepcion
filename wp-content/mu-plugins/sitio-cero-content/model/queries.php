@@ -601,27 +601,37 @@ function sitio_cero_get_direccion_sections( $post_id ) {
 	return sitio_cero_sanitize_direccion_sections( $raw_sections );
 }
 
+/**
+ * Return the original and lineal catalogue artwork for municipal directions.
+ *
+ * @return array Icon files, labels and symbol names.
+ */
 function sitio_cero_get_direccion_icon_catalog() {
 	return array(
 		'dideco'         => array(
-			'file'  => 'dideco.png',
-			'title' => __( 'Icono DIDECO', 'sitio-cero' ),
+			'file'   => 'dideco.png',
+			'title'  => __( 'Icono DIDECO', 'sitio-cero' ),
+			'symbol' => 'groups',
 		),
 		'obras'          => array(
-			'file'  => 'obras.png',
-			'title' => __( 'Icono Direccion de Obras', 'sitio-cero' ),
+			'file'   => 'obras.png',
+			'title'  => __( 'Icono Direccion de Obras', 'sitio-cero' ),
+			'symbol' => 'apartment',
 		),
 		'transito'       => array(
-			'file'  => 'transito.png',
-			'title' => __( 'Icono Direccion de Transito', 'sitio-cero' ),
+			'file'   => 'transito.png',
+			'title'  => __( 'Icono Direccion de Transito', 'sitio-cero' ),
+			'symbol' => 'directions_car',
 		),
 		'medio-ambiente' => array(
-			'file'  => 'medio-ambiente.png',
-			'title' => __( 'Icono Direccion de Medio Ambiente', 'sitio-cero' ),
+			'file'   => 'medio-ambiente.png',
+			'title'  => __( 'Icono Direccion de Medio Ambiente', 'sitio-cero' ),
+			'symbol' => 'park',
 		),
 		'seguridad'      => array(
-			'file'  => 'seguridad.png',
-			'title' => __( 'Icono Direccion de Seguridad Publica', 'sitio-cero' ),
+			'file'   => 'seguridad.png',
+			'title'  => __( 'Icono Direccion de Seguridad Publica', 'sitio-cero' ),
+			'symbol' => 'verified_user',
 		),
 	);
 }

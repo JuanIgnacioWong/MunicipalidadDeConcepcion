@@ -619,6 +619,14 @@
           "schema": { "kind": "text" },
           "required": false
         },
+        "sitio_cero_directory_icon": {
+          "schema": { "kind": "text" },
+          "required": false
+        },
+        "sitio_cero_directory_icon_attachment": {
+          "schema": { "kind": "integer" },
+          "required": false
+        },
         "sitio_cero_directory_keywords": {
           "schema": { "kind": "textarea" },
           "required": false
@@ -2486,6 +2494,15 @@
       "show_in_rest": false,
       "revisions_enabled": true,
       "output_context": "text"
+    },
+    "sitio_cero_directory_icon": {
+      "post_types": [ "direccion_municipal" ],
+      "schema": { "kind": "text" },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "internal"
     },
     "sitio_cero_directory_keywords": {
       "post_types": [ "direccion_municipal" ],

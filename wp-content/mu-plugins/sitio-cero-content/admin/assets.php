@@ -262,6 +262,11 @@ function sitio_cero_enqueue_noticia_admin_assets( $hook_suffix ) {
 }
 add_action( 'admin_enqueue_scripts', 'sitio_cero_enqueue_noticia_admin_assets' );
 
+/**
+ * Load direction editing controls on direction entry screens.
+ *
+ * @param string $hook_suffix Current admin screen hook.
+ */
 function sitio_cero_enqueue_direccion_municipal_admin_assets( $hook_suffix ) {
 	if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
 		return;
@@ -274,7 +279,7 @@ function sitio_cero_enqueue_direccion_municipal_admin_assets( $hook_suffix ) {
 
 	$version = wp_get_theme()->get( 'Version' );
 
-	wp_enqueue_media();
+	sitio_cero_enqueue_hero_media();
 
 	wp_enqueue_style(
 		'sitio-cero-admin-aviso-files',
@@ -302,11 +307,12 @@ function sitio_cero_enqueue_direccion_municipal_admin_assets( $hook_suffix ) {
 		)
 	);
 
+	$directory_style = '/assets/css/admin-direccion-municipal.css';
 	wp_enqueue_style(
 		'sitio-cero-admin-direccion-municipal',
-		SITIO_CERO_CONTENT_URL . '/assets/css/admin-direccion-municipal.css',
+		SITIO_CERO_CONTENT_URL . $directory_style,
 		array(),
-		$version
+		(string) filemtime( SITIO_CERO_CONTENT_PATH . $directory_style )
 	);
 
 	wp_enqueue_script(
