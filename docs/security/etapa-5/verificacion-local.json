@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "php_8_2_lint_files": 44,
+  "direct_access_empty": 37,
+  "http_200": 56,
+  "meta_boxes_with_nonce": 15,
+  "institutional_tables_unchanged": 11,
+  "published_paths_and_configuration_unchanged": true,
+  "container_identities_unchanged": true,
+  "protected_core_uploads_other_plugin_files_unchanged": 3541,
+  "main_links_preserved_in_order": 80
+}

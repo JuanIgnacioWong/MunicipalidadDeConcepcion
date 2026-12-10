@@ -1,0 +1,155 @@
+{
+  "source": "Initial read-only audit in this chat; descriptions are historical, not current findings",
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "Crítica",
+      "category": "Secretos",
+      "original_description": "Credenciales literales, incluido `CPANEL_DB_PASSWORD=[OCULTO]`. Los paquetes contienen claves/salts y SQL con hashes de usuarios. También persisten secretos y SQL en Git. **Exposición confirmada; vigencia y acceso externo A verificar.**"
+    },
+    {
+      "id": "D01",
+      "severity": "Alta",
+      "category": "Despliegue / integridad",
+      "original_description": "`IMPORT_DB_ON_DEPLOY=1` y `rsync ... --delete` sobre toda la instalación. El SQL contiene `DROP TABLE`. Un despliegue puede reemplazar archivos, usuarios y contenido. El README dice lo contrario."
+    },
+    {
+      "id": "D02",
+      "severity": "Alta",
+      "category": "Integridad de contenido",
+      "original_description": "Semillas en `init` reutilizan publicaciones existentes y ejecutan `update_post_meta(...)` con valores predeterminados. Cuando falta o cambia la versión pueden sobrescribir contenido editado."
+    },
+    {
+      "id": "S02",
+      "severity": "Media",
+      "category": "Validación de CSS",
+      "original_description": "`wp_kses($css, array())` elimina HTML, pero no valida CSS. Se permiten selectores globales y recursos externos. `{{selector}}` tampoco impide añadir reglas para `body`. **No confirmé XSS.**"
+    },
+    {
+      "id": "S03",
+      "severity": "Media",
+      "category": "Configuración local",
+      "original_description": "`\"8080:80\"` publica el servicio sin limitarlo a loopback y `WORDPRESS_DEBUG: 1` activa depuración. Si se inicia, su exposición depende de la red y firewall. **No implica que producción tenga debug activo.**"
+    },
+    {
+      "id": "Q01",
+      "severity": "Media",
+      "category": "Arquitectura",
+      "original_description": "`register_post_type(...)`, taxonomía, metadatos y migraciones están dentro de un archivo de 12.486 líneas del tema. Cambiar el tema deja de registrar ese modelo de contenido; los datos permanecen en la BD."
+    },
+    {
+      "id": "Q02",
+      "severity": "Media",
+      "category": "Duplicación",
+      "original_description": "Se duplica la ordenación de menús CPT entre tema y MU-plugin. Los dos ordenadores AJAX/JS y numerosos guardados repiten el mismo patrón."
+    },
+    {
+      "id": "Q03",
+      "severity": "Media",
+      "category": "Modelo de metadatos",
+      "original_description": "`update_post_meta(...)` sin registro de esquema. No se configuran sanitizadores centrales, contratos REST ni revisiones de esos metadatos. Predominan claves `sitio_cero_*` sin `_` inicial."
+    },
+    {
+      "id": "Q04",
+      "severity": "Media",
+      "category": "Validación de adjuntos",
+      "original_description": "`$attachment_id = absint(...)` y `$doc_id = absint(...)` validan números, pero no existencia, tipo `attachment`, MIME o acceso al adjunto. **No es una subida arbitraria.**"
+    },
+    {
+      "id": "Q05",
+      "severity": "Media",
+      "category": "Robustez de entradas",
+      "original_description": "`esc_url_raw(wp_unslash($_POST[...]))` presupone un valor escalar. Un array enviado en lugar de URL alcanza una función que espera texto y puede provocar error de tipo. No probé peticiones."
+    },
+    {
+      "id": "Q06",
+      "severity": "Media",
+      "category": "Comportamiento de campos",
+      "original_description": "`if (empty($channels)) { $channels = $fallback['channels']; }`. Ocultar todos los canales devuelve los predeterminados; sin registro activo también se devuelve fallback."
+    },
+    {
+      "id": "Q07",
+      "severity": "Media",
+      "category": "Guardado de menús",
+      "original_description": "Si no llegan los campos propios, se ejecuta `delete_post_meta(..., '_sitio_cero_menu_icon')`. Una actualización programática del menú puede borrar iconos existentes."
+    },
+    {
+      "id": "P01",
+      "severity": "Media",
+      "category": "Búsqueda",
+      "original_description": "`foreach ($search_tokens as $token)` ejecuta consultas por palabra y por taxonomía sin máximo de palabras. Además, los límites 120/90 hacen que el total mostrado represente candidatos recortados. **Impacto bajo carga A verificar.**"
+    },
+    {
+      "id": "P02",
+      "severity": "Media",
+      "category": "Consultas sin límite",
+      "original_description": "`'posts_per_page' => -1` en portada y repositorios; concursos añade `meta_query` con `OR`/`NOT EXISTS`. Las dos plantillas repiten consultas y estructura. No medí lentitud."
+    },
+    {
+      "id": "P03",
+      "severity": "Media",
+      "category": "Dashboard SEO",
+      "original_description": "Se obtienen todos los IDs y se consultan contenidos/metas dentro del recorrido. Hay transient, pero se invalida con cualquier `save_post`. Posible N+1 en caché fría y reconstrucciones costosas."
+    },
+    {
+      "id": "P04",
+      "severity": "Media",
+      "category": "Imágenes",
+      "original_description": "La primera imagen del hero usa `'full'` y `'loading' => 'lazy'`. La galería construye `<img src=...>` sin `srcset`, `sizes` ni dimensiones."
+    },
+    {
+      "id": "P05",
+      "severity": "Media",
+      "category": "Assets externos",
+      "original_description": "`@import` solicita tres familias de Google Fonts; además se carga Material Symbols y Dashicons globalmente. Añade dependencias y solicitudes externas. El coste real no se midió."
+    },
+    {
+      "id": "A01",
+      "severity": "Media",
+      "category": "Accesibilidad del carrusel",
+      "original_description": "`setInterval(..., 6000)` inicia rotación automática sin botón persistente de pausa. CSS reduce animaciones, pero JS no consulta `prefers-reduced-motion`."
+    },
+    {
+      "id": "A02",
+      "severity": "Media",
+      "category": "Encabezados y formularios",
+      "original_description": "La portada no declara H1 y empieza sus títulos con `<h3>`. En repetidores hay `<label>` separados del control sin `for`, o campos identificados solo por placeholder."
+    },
+    {
+      "id": "Q08",
+      "severity": "Baja",
+      "category": "Escape contextual",
+      "original_description": "`the_title()` imprime títulos sin escape explícito del tema. También ocurre en otras plantillas. **No confirmé XSS:** intervienen los permisos y filtros de WordPress."
+    },
+    {
+      "id": "Q09",
+      "severity": "Baja",
+      "category": "Acceso directo",
+      "original_description": "Falta guardia `ABSPATH` en las 14 plantillas/partes PHP. Por ejemplo, `get_header();` se ejecuta inmediatamente. No implica por sí solo una vulnerabilidad explotable."
+    },
+    {
+      "id": "Q10",
+      "severity": "Baja",
+      "category": "Assets inline",
+      "original_description": "`<style>`, `<script>` y 17 atributos `style=` dentro de PHP dificultan reutilización y políticas de contenido más estrictas."
+    },
+    {
+      "id": "Q11",
+      "severity": "Baja",
+      "category": "Internacionalización",
+      "original_description": "Textos como `Volver arriba` y `Seleccionar documento` no pasan por traducción."
+    },
+    {
+      "id": "Q12",
+      "severity": "Baja",
+      "category": "Limpieza — A verificar",
+      "original_description": "No encontré referencias adicionales a `sitio_cero_get_participacion_ciudadana_content()` ni `sitio_cero_sanitize_css_shorthand()`. Son candidatos a código sin uso, no una conclusión sobre integraciones externas."
+    },
+    {
+      "id": "Q13",
+      "severity": "Baja",
+      "category": "Estándares",
+      "original_description": "Ejemplos como `if (!defined('ABSPATH'))` y el formato de funciones no siguen espaciado/llaves de WPCS. No hay ruleset del proyecto."
+    }
+  ]
+}
