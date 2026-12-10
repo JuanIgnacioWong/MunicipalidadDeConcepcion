@@ -4,7 +4,7 @@
 }
 
 /* The block editor's resize handle overlaps the collapsed Meta Boxes button. */
-.post-type-direccion_municipal .edit-post-meta-boxes-main__presenter:has(> button[aria-expanded="false"]) > button[role="separator"] {
+body:has(#sitio_cero_directory) .edit-post-meta-boxes-main__presenter:has(> button[aria-expanded="false"]) > button[role="separator"] {
 	pointer-events: none;
 }
 
