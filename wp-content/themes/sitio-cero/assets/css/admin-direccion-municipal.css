@@ -3,6 +3,17 @@
 	gap: 14px;
 }
 
+/* The block editor's resize handle overlaps the collapsed Meta Boxes button. */
+body:has(#sitio_cero_directory) .edit-post-meta-boxes-main__presenter:has(> button[aria-expanded="false"]) > button[role="separator"] {
+	pointer-events: none;
+}
+
+.sitio-cero-directory-topics label {
+	display: block;
+	overflow-wrap: anywhere;
+	padding-block: 0.3rem;
+}
+
 .sitio-cero-dm-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

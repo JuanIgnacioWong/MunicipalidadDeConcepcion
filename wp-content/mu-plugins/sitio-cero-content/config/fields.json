@@ -602,6 +602,38 @@
         }
       }
     },
+    "sitio_cero_save_directory_meta": {
+      "post_type": "direccion_municipal",
+      "allow_legacy_directory_page": true,
+      "nonce": "sitio_cero_directory_nonce",
+      "nonce_action": "sitio_cero_save_directory_meta",
+      "fields": {
+        "sitio_cero_directory_topic": {
+          "schema": { "kind": "integer" },
+          "required": false
+        },
+        "sitio_cero_directory_name": {
+          "schema": { "kind": "text" },
+          "required": false
+        },
+        "sitio_cero_directory_acronyms": {
+          "schema": { "kind": "text" },
+          "required": false
+        },
+        "sitio_cero_directory_icon": {
+          "schema": { "kind": "text" },
+          "required": false
+        },
+        "sitio_cero_directory_icon_attachment": {
+          "schema": { "kind": "integer" },
+          "required": false
+        },
+        "sitio_cero_directory_keywords": {
+          "schema": { "kind": "textarea" },
+          "required": false
+        }
+      }
+    },
     "sitio_cero_save_direccion_municipal_meta": {
       "post_type": "direccion_municipal",
       "nonce": "sitio_cero_direccion_municipal_meta_nonce",
@@ -2446,6 +2478,42 @@
       "revisions_enabled": true,
       "output_context": "structured"
     },
+    "sitio_cero_directory_name": {
+      "post_types": [ "direccion_municipal", "page" ],
+      "schema": { "kind": "text" },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "text"
+    },
+    "sitio_cero_directory_acronyms": {
+      "post_types": [ "direccion_municipal", "page" ],
+      "schema": { "kind": "text" },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "text"
+    },
+    "sitio_cero_directory_icon": {
+      "post_types": [ "direccion_municipal", "page" ],
+      "schema": { "kind": "text" },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "internal"
+    },
+    "sitio_cero_directory_keywords": {
+      "post_types": [ "direccion_municipal", "page" ],
+      "schema": { "kind": "textarea" },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "text"
+    },
     "sitio_cero_noticia_gallery_ids": {
       "post_types": [
         "noticia"
@@ -3155,12 +3223,15 @@
     "model/hero-principal",
     "model/tramites",
     "model/post-types",
+    "model/directory",
+    "model/directory-legacy",
     "model/initial-content",
     "model/installation",
     "model/metadata",
     "admin/ordering",
     "admin/actions",
     "admin/forms",
+    "admin/directory",
     "admin/assets",
     "admin/listings",
     "admin/hero-media",
