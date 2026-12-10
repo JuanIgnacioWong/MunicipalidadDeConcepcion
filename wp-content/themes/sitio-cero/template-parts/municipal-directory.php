@@ -8,26 +8,33 @@
 defined( 'ABSPATH' ) || exit;
 
 $entries      = $args['entries'];
+$presentation = $args['presentation'];
 $total        = count( $entries );
 $unclassified = __( 'Sin clasificar', 'sitio-cero' );
 ?>
 <?php if ( ! $total ) : ?>
 	<p><?php esc_html_e( 'Aún no hay direcciones publicadas.', 'sitio-cero' ); ?></p>
 <?php else : ?>
-	<div class="municipal-directory" data-view="cards"
+	<div class="municipal-directory" data-view="cards" data-columns="<?php echo esc_attr( $presentation['columns'] ); ?>"
 		data-index-label="<?php esc_attr_e( 'Ir a la letra', 'sitio-cero' ); ?>"
 		data-one-label="<?php esc_attr_e( 'unidad', 'sitio-cero' ); ?>"
 		data-many-label="<?php esc_attr_e( 'unidades', 'sitio-cero' ); ?>">
 		<div class="municipal-directory__controls" data-controls hidden>
-			<div class="municipal-directory__views" role="group" aria-label="<?php esc_attr_e( 'Vista del directorio', 'sitio-cero' ); ?>">
-				<button type="button" data-directory-view="cards" aria-pressed="true"><?php esc_html_e( 'Tarjetas', 'sitio-cero' ); ?></button>
-				<button type="button" data-directory-view="index" aria-pressed="false"><?php esc_html_e( 'Índice A–Z', 'sitio-cero' ); ?></button>
-				<button type="button" data-directory-view="topics" aria-pressed="false"><?php esc_html_e( 'Por tema', 'sitio-cero' ); ?></button>
-			</div>
+			<?php if ( $presentation['show_index'] || $presentation['show_topics'] ) : ?>
+				<div class="municipal-directory__views" role="group" aria-label="<?php esc_attr_e( 'Vista del directorio', 'sitio-cero' ); ?>">
+					<button type="button" data-directory-view="cards" aria-pressed="true"><?php echo esc_html( $presentation['cards_label'] ); ?></button>
+					<?php if ( $presentation['show_index'] ) : ?>
+						<button type="button" data-directory-view="index" aria-pressed="false"><?php echo esc_html( $presentation['index_label'] ); ?></button>
+					<?php endif; ?>
+					<?php if ( $presentation['show_topics'] ) : ?>
+						<button type="button" data-directory-view="topics" aria-pressed="false"><?php echo esc_html( $presentation['topics_label'] ); ?></button>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 			<search class="municipal-directory__search" aria-label="<?php esc_attr_e( 'Directorio municipal', 'sitio-cero' ); ?>">
 				<label for="municipal-directory-search"><?php esc_html_e( 'Buscar en el listado', 'sitio-cero' ); ?></label>
 				<div class="municipal-directory__search-field">
-					<input id="municipal-directory-search" type="search" placeholder="<?php esc_attr_e( 'Nombre, sigla o trámite', 'sitio-cero' ); ?>">
+					<input id="municipal-directory-search" type="search" placeholder="<?php echo esc_attr( $presentation['search_placeholder'] ); ?>">
 					<button type="button" data-clear hidden><?php esc_html_e( 'Limpiar', 'sitio-cero' ); ?></button>
 				</div>
 			</search>
@@ -58,11 +65,14 @@ $unclassified = __( 'Sin clasificar', 'sitio-cero' );
 									<strong><?php echo esc_html( $name_parts[1] ); ?></strong>
 								<?php endif; ?>
 							</a>
-							<?php if ( '' !== $entry['description'] ) : ?>
-								<span class="municipal-directory__description"><?php echo esc_html( $entry['description'] ); ?></span>
-							<?php endif; ?>
-							<?php if ( $entry['topic'] ) : ?>
-								<span class="municipal-directory__topic-label"><?php echo esc_html( $topic_name ); ?></span>
+							<?php if ( $entry['icon'] ) : ?>
+								<span class="municipal-directory__icon" aria-hidden="true">
+									<?php if ( isset( $entry['icon']['symbol'] ) ) : ?>
+										<span class="municipal-directory__symbol"><?php echo esc_html( $entry['icon']['symbol'] ); ?></span>
+									<?php else : ?>
+										<img src="<?php echo esc_url( $entry['icon']['url'] ); ?>" width="54" height="54" alt="">
+									<?php endif; ?>
+								</span>
 							<?php endif; ?>
 						</div>
 					</li>
