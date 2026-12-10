@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<ruleset name="Sitio Cero">
+    <description>WordPress standards for project-owned runtime PHP. CLI fixtures are linted separately.</description>
+    <file>wp-content/themes/sitio-cero</file>
+    <file>wp-content/mu-plugins</file>
+    <arg name="extensions" value="php"/>
+    <arg name="basepath" value="."/>
+    <rule ref="WordPress"/>
+    <!-- This guard verifies the nonce, object capability, post type and field shape.
+         Its behavior is covered by stage3-integration.php; it is not a general sanitizer. -->
+    <rule ref="WordPress.Security.NonceVerification">
+        <properties><property name="customNonceVerificationFunctions" type="array"><element value="sitio_cero_validate_editor_request"/></property></properties>
+    </rule>
+    <rule ref="WordPress.WP.I18n">
+        <properties><property name="text_domain" type="array"><element value="sitio-cero"/></property></properties>
+    </rule>
+</ruleset>

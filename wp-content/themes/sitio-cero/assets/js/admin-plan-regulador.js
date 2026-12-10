@@ -1,9 +1,13 @@
+(function () {
+    const scTranslate = (message, domain) => window.wp?.i18n ? window.wp.i18n.__(message, domain) : message;
+    const scFormat = (format, ...values) => window.wp?.i18n ? window.wp.i18n.sprintf(format, ...values) : format.replace(/%[sd]/g, () => String(values.shift()));
+    const scEscape = (value) => window.wp?.escapeHtml ? window.wp.escapeHtml.escapeAttribute(value) : String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 (function ($) {
     'use strict';
 
     const config = window.sitioCeroPlanRegulador || {};
-    const groupLabel = String(config.groupLabel || 'Grupo');
-    const sectionLabel = String(config.sectionLabel || 'Seccion');
+    const groupLabel = String(config.groupLabel || scTranslate("Grupo", 'sitio-cero'));
+    const sectionLabel = String(config.sectionLabel || scTranslate("Seccion", 'sitio-cero'));
 
     const GROUP_DRAG_CANCEL = 'input, textarea, select, button, a, .button, .wp-editor-wrap, .media-button, .prc-admin-group-editor, .prc-admin-document-editor, .prc-admin-documents, .prc-admin-document-row';
 
@@ -76,9 +80,9 @@
         }
 
         const frame = wp.media({
-            title: config.frameTitle || 'Selecciona archivo',
+            title: config.frameTitle || scTranslate("Selecciona archivo", 'sitio-cero'),
             button: {
-                text: config.frameButton || 'Usar archivo'
+                text: config.frameButton || scTranslate("Usar archivo", 'sitio-cero')
             },
             multiple: false
         });
@@ -268,12 +272,12 @@
             const isHidden = $editor.prop('hidden');
             if (isHidden) {
                 $editor.prop('hidden', false);
-                $(event.currentTarget).text('Editar');
+                $(event.currentTarget).text(scTranslate("Editar", 'sitio-cero'));
                 return;
             }
 
             $editor.prop('hidden', true);
-            $(event.currentTarget).text('Mostrar');
+            $(event.currentTarget).text(scTranslate("Mostrar", 'sitio-cero'));
         });
 
         $group.on('input change', '[data-prc-group-title-input]', () => {
@@ -390,3 +394,5 @@
         initSections();
     });
 })(jQuery);
+
+})();

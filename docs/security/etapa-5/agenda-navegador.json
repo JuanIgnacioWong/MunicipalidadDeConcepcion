@@ -1,0 +1,17 @@
+{
+  "scope": "Actual callbacks stripped of data/nonces in disposable browser fixture; no admin session or saves",
+  "spanish": {
+    "initialRows": 3,
+    "afterAdd": 4,
+    "afterRemove": 3,
+    "unlabelled": 0,
+    "cssBorder": "1px",
+    "bioGrid": "grid"
+  },
+  "english": {
+    "afterAdd": 4,
+    "labelsTranslated": true,
+    "unlabelled": 0
+  },
+  "consoleErrors": 0
+}

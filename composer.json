@@ -1,0 +1,18 @@
+{
+  "name": "concepcion/sitio-cero-quality",
+  "description": "Development-only quality and translation tools for the municipal WordPress project",
+  "type": "project",
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.3",
+    "wp-cli/wp-cli-bundle": "^2.12"
+  },
+  "config": {
+    "platform": { "php": "8.2.30" },
+    "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true },
+    "sort-packages": true
+  },
+  "scripts": {
+    "standards": "phpcs --standard=phpcs.xml.dist",
+    "quality": "python3 -B scripts/quality/check.py"
+  }
+}

@@ -1,0 +1,3925 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Sitio Cero\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Project interface catalog\n"
+"Language-Team: Project interface catalog\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17 00:00+0000\n"
+"PO-Revision-Date: 2026-11-17 00:00+0000\n"
+"Language: en_US\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sitio-cero\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:983
+msgid "Clonar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:991
+msgid "No se recibio una lamina para clonar."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:996
+msgid "ID de lamina invalido."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:1000
+msgid "No tienes permisos para clonar esta lamina."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:1007
+msgid "La lamina origen no existe."
+msgstr ""
+
+#. translators: %s: original slide title.
+#: mu-plugins/sitio-cero-content/admin/actions.php:1015
+#, php-format
+msgid "Copia de %s"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:1026
+msgid "No se pudo clonar la lamina."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/actions.php:1089
+msgid "Lamina clonada correctamente. Ya puedes editar la copia."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:43
+#: mu-plugins/sitio-cero-content/admin/assets.php:84
+msgid "Guardando orden..."
+msgstr "Saving order..."
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:44
+#: mu-plugins/sitio-cero-content/admin/assets.php:85
+#: mu-plugins/sitio-cero-content/assets/js/admin-lamina-sort.js:88
+#: mu-plugins/sitio-cero-content/assets/js/admin-topbar-sort.js:88
+msgid "Orden guardado."
+msgstr "Order saved."
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:45
+#: mu-plugins/sitio-cero-content/admin/assets.php:86
+msgid "No fue posible guardar el orden."
+msgstr "Could not save the order."
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:148
+#: mu-plugins/sitio-cero-content/admin/assets.php:298
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-files.js:200
+msgid "Selecciona archivos"
+msgstr "Select files"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:149
+#: mu-plugins/sitio-cero-content/admin/assets.php:299
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-files.js:202
+msgid "Agregar archivos"
+msgstr "Add files"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:150
+#: mu-plugins/sitio-cero-content/admin/assets.php:300
+#: mu-plugins/sitio-cero-content/admin/forms.php:1094
+#: mu-plugins/sitio-cero-content/admin/forms.php:1168
+#: mu-plugins/sitio-cero-content/admin/forms.php:1677
+#: mu-plugins/sitio-cero-content/admin/forms.php:1723
+msgid "Agregar item manual"
+msgstr "Add manual item"
+
+#. translators: %d: block number.
+#. translators: %d: section number.
+#: mu-plugins/sitio-cero-content/admin/assets.php:151
+#: mu-plugins/sitio-cero-content/admin/assets.php:259
+#: mu-plugins/sitio-cero-content/admin/assets.php:301
+#: mu-plugins/sitio-cero-content/admin/assets.php:327
+#: mu-plugins/sitio-cero-content/admin/forms.php:178
+#: mu-plugins/sitio-cero-content/admin/forms.php:200
+#: mu-plugins/sitio-cero-content/admin/forms.php:219
+#: mu-plugins/sitio-cero-content/admin/forms.php:234
+#: mu-plugins/sitio-cero-content/admin/forms.php:277
+#: mu-plugins/sitio-cero-content/admin/forms.php:299
+#: mu-plugins/sitio-cero-content/admin/forms.php:335
+#: mu-plugins/sitio-cero-content/admin/forms.php:357
+#: mu-plugins/sitio-cero-content/admin/forms.php:393
+#: mu-plugins/sitio-cero-content/admin/forms.php:415
+#: mu-plugins/sitio-cero-content/admin/forms.php:449
+#: mu-plugins/sitio-cero-content/admin/forms.php:468
+#: mu-plugins/sitio-cero-content/admin/forms.php:1017
+#: mu-plugins/sitio-cero-content/admin/forms.php:1025
+#: mu-plugins/sitio-cero-content/admin/forms.php:1066
+#: mu-plugins/sitio-cero-content/admin/forms.php:1112
+#: mu-plugins/sitio-cero-content/admin/forms.php:1125
+#: mu-plugins/sitio-cero-content/admin/forms.php:1140
+#: mu-plugins/sitio-cero-content/admin/forms.php:1181
+#: mu-plugins/sitio-cero-content/admin/forms.php:1224
+#: mu-plugins/sitio-cero-content/admin/forms.php:1291
+#: mu-plugins/sitio-cero-content/admin/forms.php:1313
+#: mu-plugins/sitio-cero-content/admin/forms.php:1339
+#: mu-plugins/sitio-cero-content/admin/forms.php:1354
+#: mu-plugins/sitio-cero-content/admin/forms.php:1380
+#: mu-plugins/sitio-cero-content/admin/forms.php:1395
+#: mu-plugins/sitio-cero-content/admin/forms.php:1410
+#: mu-plugins/sitio-cero-content/admin/forms.php:1473
+#: mu-plugins/sitio-cero-content/admin/forms.php:1496
+#: mu-plugins/sitio-cero-content/admin/forms.php:1519
+#: mu-plugins/sitio-cero-content/admin/forms.php:1589
+#: mu-plugins/sitio-cero-content/admin/forms.php:1695
+#: mu-plugins/sitio-cero-content/admin/forms.php:1708
+#: mu-plugins/sitio-cero-content/admin/forms.php:1741
+#: mu-plugins/sitio-cero-content/admin/forms.php:1754
+#: mu-plugins/sitio-cero-content/admin/forms.php:1929
+#: mu-plugins/sitio-cero-content/admin/forms.php:2193
+#: mu-plugins/sitio-cero-content/admin/forms.php:2269
+#: mu-plugins/sitio-cero-content/admin/forms.php:2312
+#: mu-plugins/sitio-cero-content/admin/forms.php:2377
+#: mu-plugins/sitio-cero-content/admin/forms.php:2397
+#: mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js:84
+#: mu-plugins/sitio-cero-content/assets/js/admin-noticia-gallery.js:21
+msgid "Quitar"
+msgstr "Remove"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:183
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-grilla.js:10
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-grilla.js:16
+msgid "Selecciona una imagen"
+msgstr "Select an image"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:184
+#: mu-plugins/sitio-cero-content/admin/assets.php:217
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-grilla.js:11
+#: mu-plugins/sitio-cero-content/assets/js/admin-aviso-grilla.js:17
+msgid "Usar imagen"
+msgstr "Use image"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:216
+msgid "Selecciona una imagen horizontal"
+msgstr "Select a landscape image"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:256
+#: mu-plugins/sitio-cero-content/assets/js/admin-noticia-gallery.js:119
+msgid "Selecciona imágenes para la galeria"
+msgstr "Select images for the gallery"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:257
+#: mu-plugins/sitio-cero-content/assets/js/admin-noticia-gallery.js:121
+msgid "Usar imágenes"
+msgstr "Use images"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:258
+#: mu-plugins/sitio-cero-content/admin/forms.php:1547
+msgid "No hay imágenes seleccionadas. Haz clic en \"Seleccionar imágenes\"."
+msgstr "No images selected. Click \"Select images\"."
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:324
+msgid "Telefono"
+msgstr "Phone"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:325
+#: mu-plugins/sitio-cero-content/admin/forms.php:1139
+#: mu-plugins/sitio-cero-content/assets/js/admin-direccion-municipal.js:5
+msgid "Bloque"
+msgstr "Block"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:326
+#: mu-plugins/sitio-cero-content/admin/assets.php:453
+#: mu-plugins/sitio-cero-content/admin/forms.php:1409
+#: mu-plugins/sitio-cero-content/admin/forms.php:2396
+#: mu-plugins/sitio-cero-content/model/installation.php:366
+msgid "Sección"
+msgstr "Section"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:452
+#: mu-plugins/sitio-cero-content/admin/forms.php:2190
+#: mu-plugins/sitio-cero-content/model/queries.php:886
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:5
+msgid "Grupo"
+msgstr "Group"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:454
+msgid "Selecciona documento"
+msgstr "Select document"
+
+#: mu-plugins/sitio-cero-content/admin/assets.php:455
+msgid "Usar documento"
+msgstr "Use document"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:13
+msgid "Configuracion del item"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:47
+msgid "Tipo de item"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:49
+#: mu-plugins/sitio-cero-content/model/queries.php:855
+msgid "Informacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:50
+msgid "Boton destacado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:51
+msgid "Link simple"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:55
+msgid "Subtitulo / valor"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:56
+msgid "Ejemplo: Ley de Transparencia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:59
+#: mu-plugins/sitio-cero-content/admin/forms.php:2520
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:18
+msgid "URL (opcional)"
+msgstr "URL (optional)"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:63
+#: mu-plugins/sitio-cero-content/admin/forms.php:2516
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:17
+msgid "Icono Material Symbols (opcional)"
+msgstr "Material Symbols icon (optional)"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:64
+msgid "Ejemplo: info"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:69
+msgid "Abrir enlace en nueva pestaña"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:72
+msgid "Ordena los items con \"Atributos de pagina > Orden\" para simular un menu."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:79
+msgid "Contenido Participación Ciudadana"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:142
+msgid "Hero"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:145
+msgid "Eyebrow"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:149
+#: mu-plugins/sitio-cero-content/admin/forms.php:247
+#: mu-plugins/sitio-cero-content/admin/forms.php:312
+#: mu-plugins/sitio-cero-content/admin/forms.php:370
+#: mu-plugins/sitio-cero-content/admin/forms.php:428
+#: mu-plugins/sitio-cero-content/admin/forms.php:2380
+#: mu-plugins/sitio-cero-content/admin/forms.php:2400
+#: mu-plugins/sitio-cero-content/admin/forms.php:2508
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:15
+msgid "Título"
+msgstr "Title"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:153
+msgid "Bajada"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:158
+msgid "Accesos directos (píldoras)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:164
+#: mu-plugins/sitio-cero-content/admin/forms.php:186
+#: mu-plugins/sitio-cero-content/admin/forms.php:212
+#: mu-plugins/sitio-cero-content/admin/forms.php:227
+#: mu-plugins/sitio-cero-content/admin/forms.php:252
+#: mu-plugins/sitio-cero-content/admin/forms.php:263
+#: mu-plugins/sitio-cero-content/admin/forms.php:285
+#: mu-plugins/sitio-cero-content/admin/forms.php:321
+#: mu-plugins/sitio-cero-content/admin/forms.php:343
+#: mu-plugins/sitio-cero-content/admin/forms.php:379
+#: mu-plugins/sitio-cero-content/admin/forms.php:401
+#: mu-plugins/sitio-cero-content/admin/forms.php:1277
+#: mu-plugins/sitio-cero-content/admin/forms.php:1299
+#: mu-plugins/sitio-cero-content/admin/forms.php:1459
+msgid "Texto"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:168
+#: mu-plugins/sitio-cero-content/admin/forms.php:190
+#: mu-plugins/sitio-cero-content/admin/forms.php:267
+#: mu-plugins/sitio-cero-content/admin/forms.php:289
+#: mu-plugins/sitio-cero-content/admin/forms.php:325
+#: mu-plugins/sitio-cero-content/admin/forms.php:347
+#: mu-plugins/sitio-cero-content/admin/forms.php:383
+#: mu-plugins/sitio-cero-content/admin/forms.php:405
+#: mu-plugins/sitio-cero-content/admin/forms.php:1281
+#: mu-plugins/sitio-cero-content/admin/forms.php:1303
+#: mu-plugins/sitio-cero-content/admin/forms.php:1463
+msgid "URL"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:172
+#: mu-plugins/sitio-cero-content/admin/forms.php:194
+#: mu-plugins/sitio-cero-content/admin/forms.php:271
+#: mu-plugins/sitio-cero-content/admin/forms.php:293
+#: mu-plugins/sitio-cero-content/admin/forms.php:329
+#: mu-plugins/sitio-cero-content/admin/forms.php:351
+#: mu-plugins/sitio-cero-content/admin/forms.php:387
+#: mu-plugins/sitio-cero-content/admin/forms.php:409
+#: mu-plugins/sitio-cero-content/admin/forms.php:1285
+#: mu-plugins/sitio-cero-content/admin/forms.php:1307
+#: mu-plugins/sitio-cero-content/admin/forms.php:1467
+#: mu-plugins/sitio-cero-content/admin/forms.php:2524
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:19
+msgid "Destino"
+msgstr "Target"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:174
+#: mu-plugins/sitio-cero-content/admin/forms.php:196
+#: mu-plugins/sitio-cero-content/admin/forms.php:273
+#: mu-plugins/sitio-cero-content/admin/forms.php:295
+#: mu-plugins/sitio-cero-content/admin/forms.php:331
+#: mu-plugins/sitio-cero-content/admin/forms.php:353
+#: mu-plugins/sitio-cero-content/admin/forms.php:389
+#: mu-plugins/sitio-cero-content/admin/forms.php:411
+#: mu-plugins/sitio-cero-content/admin/forms.php:1287
+#: mu-plugins/sitio-cero-content/admin/forms.php:1309
+#: mu-plugins/sitio-cero-content/admin/forms.php:1469
+#: mu-plugins/sitio-cero-content/admin/forms.php:2526
+#: mu-plugins/sitio-cero-content/admin/forms.php:2562
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:19
+msgid "Misma pestaña"
+msgstr "Same tab"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:175
+#: mu-plugins/sitio-cero-content/admin/forms.php:197
+#: mu-plugins/sitio-cero-content/admin/forms.php:274
+#: mu-plugins/sitio-cero-content/admin/forms.php:296
+#: mu-plugins/sitio-cero-content/admin/forms.php:332
+#: mu-plugins/sitio-cero-content/admin/forms.php:354
+#: mu-plugins/sitio-cero-content/admin/forms.php:390
+#: mu-plugins/sitio-cero-content/admin/forms.php:412
+#: mu-plugins/sitio-cero-content/admin/forms.php:1288
+#: mu-plugins/sitio-cero-content/admin/forms.php:1310
+#: mu-plugins/sitio-cero-content/admin/forms.php:1470
+#: mu-plugins/sitio-cero-content/admin/forms.php:2527
+#: mu-plugins/sitio-cero-content/admin/forms.php:2563
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:19
+msgid "Nueva pestaña"
+msgstr "New tab"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:182
+msgid "Agregar acceso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:206
+msgid "Subnav"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:216
+#: mu-plugins/sitio-cero-content/admin/forms.php:231
+msgid "Enlace"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:223
+msgid "Agregar enlace"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:240
+msgid "Audiencias Públicas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:243
+#: mu-plugins/sitio-cero-content/admin/forms.php:308
+#: mu-plugins/sitio-cero-content/admin/forms.php:366
+#: mu-plugins/sitio-cero-content/admin/forms.php:424
+msgid "Kicker"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:254
+msgid "Puedes usar HTML básico (p, strong, ul, li, a)."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:257
+msgid "Documentos de Audiencias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:281
+#: mu-plugins/sitio-cero-content/admin/forms.php:1936
+#: mu-plugins/sitio-cero-content/admin/forms.php:2275
+msgid "Agregar documento"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:305
+msgid "Kit Elecciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:339
+msgid "Agregar archivo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:363
+#: themes/sitio-cero/inc/presentation.php:448
+msgid "Servicios en línea"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:397
+msgid "Agregar servicio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:421
+#: themes/sitio-cero/inc/presentation.php:472
+msgid "Recursos y documentos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:432
+msgid "Cada item es un acordeón. Puedes usar HTML (ul, li, a, h3, p)."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:438
+#: mu-plugins/sitio-cero-content/admin/forms.php:457
+#: mu-plugins/sitio-cero-content/admin/forms.php:1332
+#: mu-plugins/sitio-cero-content/admin/forms.php:1347
+#: mu-plugins/sitio-cero-content/admin/forms.php:1489
+msgid "Título del acordeón"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:442
+#: mu-plugins/sitio-cero-content/admin/forms.php:461
+#: mu-plugins/sitio-cero-content/admin/forms.php:1233
+#: mu-plugins/sitio-cero-content/admin/forms.php:1419
+msgid "Anchor (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:446
+#: mu-plugins/sitio-cero-content/admin/forms.php:465
+#: mu-plugins/sitio-cero-content/admin/forms.php:1336
+#: mu-plugins/sitio-cero-content/admin/forms.php:1351
+#: mu-plugins/sitio-cero-content/admin/forms.php:1377
+#: mu-plugins/sitio-cero-content/admin/forms.php:1392
+#: mu-plugins/sitio-cero-content/admin/forms.php:1493
+#: mu-plugins/sitio-cero-content/admin/forms.php:1516
+#: mu-plugins/sitio-cero-content/admin/forms.php:2384
+#: mu-plugins/sitio-cero-content/admin/forms.php:2404
+msgid "Contenido (HTML)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:453
+#: mu-plugins/sitio-cero-content/admin/forms.php:1343
+#: mu-plugins/sitio-cero-content/admin/forms.php:1485
+msgid "Agregar acordeón"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:492
+msgid "Bloque biografia de autoridad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:502
+msgid "Grilla Concejo Municipal (5x2)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:537
+msgid "Este bloque fue pensado para la pagina con slug \"alcalde\". Puedes dejarlo vacio en otras paginas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:543
+msgid "Activar bloque biografia en dos columnas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:548
+msgid "La imagen de la columna izquierda usa la Imagen destacada y se muestra en formato vertical."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:552
+#: mu-plugins/sitio-cero-content/admin/forms.php:1070
+#: mu-plugins/sitio-cero-content/admin/forms.php:1144
+msgid "Titulo del bloque"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:557
+msgid "Cuerpo del texto"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:563
+msgid "Nombre firmante"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:567
+msgid "Cargo firmante"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:598
+msgid "Este bloque fue pensado para la pagina con slug \"concejo-municipal\"."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:604
+msgid "Activar grilla de equipo (5 columnas x 2 filas)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:608
+msgid "Edita nombre, correo, redes sociales, WhatsApp e imagen vertical de cada integrante. La imagen acepta URL (por ejemplo desde Biblioteca de Medios)."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:614
+#: mu-plugins/sitio-cero-content/admin/forms.php:636
+#: mu-plugins/sitio-cero-content/admin/forms.php:1105
+#: mu-plugins/sitio-cero-content/admin/forms.php:1118
+#: mu-plugins/sitio-cero-content/admin/forms.php:1174
+#: mu-plugins/sitio-cero-content/admin/forms.php:1688
+#: mu-plugins/sitio-cero-content/admin/forms.php:1701
+#: mu-plugins/sitio-cero-content/admin/forms.php:1734
+#: mu-plugins/sitio-cero-content/admin/forms.php:1747
+msgid "Nombre"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:615
+#: mu-plugins/sitio-cero-content/admin/forms.php:647
+msgid "Correo electronico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:616
+msgid "Redes y WhatsApp"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:617
+msgid "URL imagen (vertical)"
+msgstr ""
+
+#. translators: %s: council member name.
+#: mu-plugins/sitio-cero-content/admin/forms.php:631
+#, php-format
+msgid "Imagen de %s"
+msgstr ""
+
+#. translators: %s: council member name.
+#: mu-plugins/sitio-cero-content/admin/forms.php:632
+msgid "Previsualizacion de imagen"
+msgstr ""
+
+#. translators: %d: council member number.
+#: mu-plugins/sitio-cero-content/admin/forms.php:643
+#, php-format
+msgid "Concejal %d"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:660
+#: themes/sitio-cero/single-municipalidad.php:203
+msgid "Facebook"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:670
+#: themes/sitio-cero/single-municipalidad.php:204
+msgid "Instagram"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:680
+msgid "X / Twitter"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:690
+#: themes/sitio-cero/single-municipalidad.php:206
+msgid "WhatsApp"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:702
+msgid "URL imagen"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:712
+#: mu-plugins/sitio-cero-content/admin/forms.php:1091
+#: mu-plugins/sitio-cero-content/admin/forms.php:1165
+#: mu-plugins/sitio-cero-content/admin/forms.php:1674
+#: mu-plugins/sitio-cero-content/admin/forms.php:1720
+#: mu-plugins/sitio-cero-content/admin/forms.php:1797
+#: mu-plugins/sitio-cero-content/admin/forms.php:1804
+msgid "Seleccionar desde biblioteca"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:721
+#: themes/sitio-cero/front-page.php:233
+#: themes/sitio-cero/front-page.php:372
+#: themes/sitio-cero/front-page.php:448
+#: themes/sitio-cero/index.php:49
+#: themes/sitio-cero/search.php:216
+#: themes/sitio-cero/single-municipalidad.php:220
+msgid "Sin imagen"
+msgstr "No image"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:735
+msgid "Configuracion de portada"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:763
+msgid "Mostrar este bloque en el front page"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:767
+msgid "Texto del boton (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:768
+msgid "Ejemplo: Ir a canales de atencion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:771
+msgid "URL del boton (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:775
+msgid "Si creas varios canales visibles, se mostrara el primero segun orden de menu."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:783
+msgid "Datos del evento"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:808
+msgid "Fecha del evento"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:819
+msgid "Hora (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:830
+msgid "Lugar (texto)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:837
+msgid "Ejemplo: Plaza principal, Concepcion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:842
+msgid "Google Maps o enlace de ubicacion (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:858
+msgid "Estructura de la direccion municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:940
+#: mu-plugins/sitio-cero-content/admin/forms.php:951
+#: mu-plugins/sitio-cero-content/admin/forms.php:970
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1673
+#: mu-plugins/sitio-cero-content/model/queries.php:915
+#: themes/sitio-cero/single-direccion_municipal.php:111
+#: themes/sitio-cero/single-direccion_municipal.php:142
+#: themes/sitio-cero/single.php:276
+msgid "Documentos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:941
+#: mu-plugins/sitio-cero-content/admin/forms.php:960
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1680
+#: themes/sitio-cero/single-direccion_municipal.php:120
+#: themes/sitio-cero/single-direccion_municipal.php:141
+#: themes/sitio-cero/single.php:307
+msgid "Archivos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:978
+msgid "Predeterminado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:979
+msgid "Papel"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:980
+msgid "Suave"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:981
+msgid "Oscuro"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:984
+msgid "Blanco"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:985
+msgid "Azul A"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:986
+msgid "Azul B"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:991
+msgid "Columna 1: Organizacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:994
+#: themes/sitio-cero/single-direccion_municipal.php:422
+msgid "Director"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:995
+msgid "Nombre del director o directora"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:998
+msgid "Profesion (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:999
+msgid "Ejemplo: Administrador publico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1002
+#: themes/sitio-cero/single-direccion_municipal.php:464
+msgid "Email"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1006
+#: themes/sitio-cero/single-direccion_municipal.php:471
+msgid "Direccion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1007
+msgid "Calle, numero, comuna"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1011
+msgid "Telefonos (puedes agregar mas de uno)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1021
+msgid "Agregar telefono"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1031
+msgid "Columna 2: Mapa (Google Maps)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1033
+msgid "URL embed de Google Maps (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1035
+msgid "Si lo dejas vacio, el mapa se generara desde el campo Direccion."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1039
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1666
+#: themes/sitio-cero/single-direccion_municipal.php:496
+#: themes/sitio-cero/single-direccion_municipal.php:498
+msgid "Documentos y archivos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1042
+msgid "Titulo principal de la seccion (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1043
+msgid "Ejemplo: Documentos y archivos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1045
+msgid "Puedes crear bloques ilimitados. Cada bloque permite definir tipo (documentos o archivos), titulo, texto/HTML embebido e items con enlace e icono."
+msgstr ""
+
+#. translators: %d: block number.
+#: mu-plugins/sitio-cero-content/admin/forms.php:1065
+#, php-format
+msgid "Bloque %d"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1071
+#: mu-plugins/sitio-cero-content/admin/forms.php:1145
+msgid "Ejemplo: Documentos tributarios"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1074
+#: mu-plugins/sitio-cero-content/admin/forms.php:1148
+msgid "Tipo de bloque"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1084
+#: mu-plugins/sitio-cero-content/admin/forms.php:1158
+msgid "Texto / HTML / embebido del bloque (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1085
+#: mu-plugins/sitio-cero-content/admin/forms.php:1159
+msgid "Ejemplo: <p>Informacion del bloque...</p><iframe ...></iframe>"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1087
+#: mu-plugins/sitio-cero-content/admin/forms.php:1161
+msgid "Items del bloque (titulo + enlace + icono)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1134
+msgid "Agregar bloque"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1191
+msgid "Bloque libre adicional"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1193
+msgid "HTML libre (video, embebidos, estructura)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1194
+msgid "Ejemplo: <h3>Atencion ciudadana</h3><p>Texto...</p><iframe ...></iframe>"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1197
+#: mu-plugins/sitio-cero-content/admin/forms.php:2418
+msgid "Estilos del contenido (opcional; administración)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1198
+#: mu-plugins/sitio-cero-content/admin/forms.php:2419
+msgid "Usa {{selector}} para limitar las reglas a este contenido. Solo los administradores pueden modificarlas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1202
+msgid "Secciones adicionales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1203
+msgid "Crea secciones que se agregan al final de la página. Cada sección puede incluir botones, acordeones y pestañas."
+msgstr ""
+
+#. translators: %d: section number.
+#: mu-plugins/sitio-cero-content/admin/forms.php:1223
+#: mu-plugins/sitio-cero-content/admin/forms.php:2376
+#: themes/sitio-cero/single-direccion_municipal.php:283
+#, php-format
+msgid "Sección %d"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1229
+#: mu-plugins/sitio-cero-content/admin/forms.php:1415
+msgid "Título de la sección"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1237
+#: mu-plugins/sitio-cero-content/admin/forms.php:1423
+msgid "Kicker (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1241
+#: mu-plugins/sitio-cero-content/admin/forms.php:1427
+msgid "Estilo de fondo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1251
+#: mu-plugins/sitio-cero-content/admin/forms.php:1437
+msgid "Contenido principal (HTML)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1257
+#: mu-plugins/sitio-cero-content/admin/forms.php:1443
+msgid "Botones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1260
+#: mu-plugins/sitio-cero-content/admin/forms.php:1446
+msgid "Estilo de botones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1295
+#: mu-plugins/sitio-cero-content/admin/forms.php:1455
+msgid "Agregar botón"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1321
+#: mu-plugins/sitio-cero-content/admin/forms.php:1481
+msgid "Acordeones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1362
+#: mu-plugins/sitio-cero-content/admin/forms.php:1504
+msgid "Pestañas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1373
+#: mu-plugins/sitio-cero-content/admin/forms.php:1388
+#: mu-plugins/sitio-cero-content/admin/forms.php:1512
+msgid "Título de la pestaña"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1384
+#: mu-plugins/sitio-cero-content/admin/forms.php:1508
+msgid "Agregar pestaña"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1404
+msgid "Agregar sección"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1534
+msgid "Galeria de imágenes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1559
+msgid "Seleccionar imágenes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1562
+msgid "Limpiar galeria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1567
+msgid "Puedes seleccionar multiples imágenes y arrastrarlas para cambiar el orden."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1605
+msgid "Opciones del aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1642
+#: mu-plugins/sitio-cero-content/admin/forms.php:1794
+msgid "URL de imagen externa (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1653
+msgid "Si no hay imagen destacada, se usara esta URL para mostrar el aviso en la portada."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1659
+msgid "Parrafos de texto (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1665
+msgid "Escribe texto libre para la columna izquierda."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1670
+msgid "Documentos (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1716
+msgid "Archivos (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1766
+msgid "Imagen de la grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1801
+msgid "URL imagen hover (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1808
+msgid "URL destino al hacer clic (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1812
+msgid "Puedes usar imagen destacada o URL externa como imagen principal, una imagen opcional para hover y un enlace de destino personalizado."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1835
+msgid "Icono Google (Material Symbols)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1836
+msgid "Selecciona el icono visualmente."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1838
+msgid "Seleccion de icono Google"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1849
+msgid "Sin icono"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1869
+msgid "Si eliges un icono Google y tambien escribes uno personalizado, se usara el icono personalizado."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1873
+msgid "Icono personalizado (opcional, clase CSS o URL)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1880
+msgid "Ej: dashicons dashicons-admin-site o https://dominio.cl/icono.svg"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1891
+msgid "Datos del concurso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1908
+msgid "Estado del concurso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1910
+msgid "Activo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1911
+msgid "Inactivo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1916
+msgid "Documentos adjuntos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1926
+#: mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js:81
+msgid "Etiqueta del documento (opcional)"
+msgstr "Document label (optional)"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1928
+#: mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js:83
+msgid "Seleccionar archivo"
+msgstr "Select file"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1945
+msgid "Opciones de la lamina"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1969
+msgid "Texto del boton principal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1976
+msgid "Ej: Ver detalle"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1981
+msgid "URL del boton principal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:1999
+msgid "SEO basico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2027
+msgid "Titulo SEO (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2035
+msgid "Ejemplo: Tramites municipales en Concepcion"
+msgstr ""
+
+#. translators: %d: title character count.
+#: mu-plugins/sitio-cero-content/admin/forms.php:2038
+#, php-format
+msgid "Largo actual: %d caracteres. Recomendado: 30-60."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2041
+msgid "Analizando titulo…"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2045
+msgid "Meta descripcion (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2052
+msgid "Describe el contenido para buscadores en una frase clara."
+msgstr ""
+
+#. translators: %d: description character count.
+#: mu-plugins/sitio-cero-content/admin/forms.php:2055
+#, php-format
+msgid "Largo actual: %d caracteres. Recomendado: 70-160."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2058
+msgid "Analizando descripcion…"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2068
+msgid "Repositorio documental del Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2116
+msgid "Grupo documental"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2146
+msgid "Hero / Encabezado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2149
+msgid "Subtítulo breve"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2153
+msgid "Bajada descriptiva"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2157
+msgid "Texto CTA (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2161
+msgid "Enlace CTA (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2167
+msgid "Grupos documentales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2168
+msgid "Crea grupos y asocia documentos con enlace, tipo, fecha y etiquetas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2192
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:271
+msgid "Editar"
+msgstr "Edit"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2199
+msgid "Título del grupo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2203
+msgid "Año (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2207
+msgid "Categoría (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2209
+msgid "Sin categoría"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2216
+msgid "Orden en la columna"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2220
+msgid "Descripción (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2238
+#: mu-plugins/sitio-cero-content/admin/forms.php:2281
+msgid "Título del documento"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2242
+#: mu-plugins/sitio-cero-content/admin/forms.php:2285
+msgid "Tipo (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2244
+#: mu-plugins/sitio-cero-content/admin/forms.php:2287
+msgid "Sin tipo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2251
+#: mu-plugins/sitio-cero-content/admin/forms.php:2294
+msgid "Fecha (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2255
+#: mu-plugins/sitio-cero-content/admin/forms.php:2298
+msgid "Etiqueta (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2262
+#: mu-plugins/sitio-cero-content/admin/forms.php:2305
+msgid "URL del documento"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2265
+#: mu-plugins/sitio-cero-content/admin/forms.php:2308
+#: mu-plugins/sitio-cero-content/model/queries.php:940
+msgid "Biblioteca"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2329
+msgid "Columna izquierda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2332
+msgid "Agregar grupo a columna izquierda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2336
+msgid "Columna derecha"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2343
+msgid "Agregar grupo a columna derecha"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2364
+msgid "Secciones libres opcionales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2365
+msgid "Agrega bloques libres con título y contenido HTML sanitizado."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2391
+msgid "Agregar sección libre"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2412
+msgid "HTML y CSS libre"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2414
+msgid "HTML libre (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2420
+msgid "Se usa la misma sanitización aplicada en Direcciones."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2429
+msgid "Configuracion de bloque #canales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2479
+msgid "Usar este contenido en el bloque #canales de la portada"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2483
+msgid "Título del bloque"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2484
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3247
+#: mu-plugins/sitio-cero-content/model/queries.php:1142
+msgid "Canales para resolver tus consultas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2487
+msgid "Descripción breve (opcional)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2491
+msgid "Canales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2512
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:16
+msgid "Descripción"
+msgstr "Description"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2531
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:20
+msgid "Orden"
+msgstr "Order"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2537
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:21
+msgid "Visible"
+msgstr "Visible"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2541
+#: mu-plugins/sitio-cero-content/assets/js/admin-agenda-canal.js:22
+msgid "Eliminar canal"
+msgstr "Remove channel"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2547
+msgid "Agregar canal"
+msgstr "Add channel"
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2550
+msgid "Botón principal (CTA)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2552
+msgid "Texto del botón"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2553
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3250
+#: mu-plugins/sitio-cero-content/model/queries.php:1183
+msgid "Ingresar a oficina virtual"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2556
+msgid "URL del botón"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/forms.php:2560
+msgid "Destino del botón"
+msgstr ""
+
+#. translators: %1$d: number of titles outside the recommended range.
+#: mu-plugins/sitio-cero-content/admin/listings.php:313
+#, php-format
+msgid "Ajusta %1$d titulos fuera de rango SEO (30-60)."
+msgstr ""
+
+#. translators: %d: number of posts without a description.
+#: mu-plugins/sitio-cero-content/admin/listings.php:319
+#, php-format
+msgid "Completa meta descripcion en %d contenidos."
+msgstr ""
+
+#. translators: %d: number of posts with short content.
+#: mu-plugins/sitio-cero-content/admin/listings.php:325
+#, php-format
+msgid "Refuerza contenido en %d entradas con menos de 120 palabras."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:336
+msgid "La distribucion de contenidos esta concentrada en un solo tipo. Diversifica secciones."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:418
+msgid "Estado SEO del sitio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:428
+msgid "Saludable"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:432
+msgid "Medio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:436
+msgid "Critico"
+msgstr ""
+
+#. translators: %d: SEO score.
+#: mu-plugins/sitio-cero-content/admin/listings.php:444
+#, php-format
+msgid "Puntaje SEO: %d/100"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:451
+msgid "Contenidos analizados"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:455
+msgid "Titulos en rango 30-60"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:459
+msgid "Meta descripciones optimas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:463
+msgid "Contenidos delgados (<120 palabras)"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:469
+msgid "Distribucion de contenido"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:486
+msgid "Recomendaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/listings.php:494
+msgid "No hay alertas criticas. Mantener consistencia en titulos y descripciones."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/ordering.php:13
+#: mu-plugins/sitio-cero-content/admin/ordering.php:24
+msgid "Permisos insuficientes."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/ordering.php:16
+#: mu-plugins/sitio-cero-content/admin/ordering.php:21
+msgid "Orden inválido."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/ordering.php:34
+msgid "No se pudo guardar el orden."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/ordering.php:58
+msgid "No se pudo guardar el orden; se conservó el anterior."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/admin/ordering.php:64
+#: mu-plugins/sitio-cero-content/model/installation.php:335
+msgid "Solicitud inválida."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:37
+msgid "Fono central"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:42
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2078
+#: themes/sitio-cero/header.php:215
+msgid "Emergencias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:47
+#: themes/sitio-cero/header.php:52
+msgid "Solicitud de información"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:48
+#: mu-plugins/sitio-cero-content/model/initial-content.php:56
+#: themes/sitio-cero/header.php:53
+#: themes/sitio-cero/header.php:60
+msgid "Ley de Transparencia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:55
+#: themes/sitio-cero/header.php:59
+msgid "Transparencia activa"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:63
+#: themes/sitio-cero/header.php:63
+msgid "Canales de atención"
+msgstr "Contact channels"
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:96
+#: mu-plugins/sitio-cero-content/model/initial-content.php:554
+#: mu-plugins/sitio-cero-content/model/initial-content.php:559
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1195
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1253
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1927
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2430
+msgid "Esta operación automática fue retirada para conservar el contenido existente."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:102
+#: themes/sitio-cero/header.php:130
+#: themes/sitio-cero/inc/presentation.php:54
+#: themes/sitio-cero/inc/presentation.php:285
+msgid "Inicio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:106
+#: mu-plugins/sitio-cero-content/model/post-types.php:350
+#: mu-plugins/sitio-cero-content/model/post-types.php:352
+#: themes/sitio-cero/front-page.php:329
+#: themes/sitio-cero/inc/presentation.php:286
+msgid "Avisos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:110
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1843
+#: mu-plugins/sitio-cero-content/model/post-types.php:281
+#: mu-plugins/sitio-cero-content/model/post-types.php:283
+#: mu-plugins/sitio-cero-content/model/post-types.php:340
+#: mu-plugins/sitio-cero-content/model/queries.php:858
+#: themes/sitio-cero/front-page.php:180
+#: themes/sitio-cero/inc/presentation.php:287
+#: themes/sitio-cero/index.php:20
+msgid "Noticias"
+msgstr "News"
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:118
+#: mu-plugins/sitio-cero-content/model/queries.php:943
+#: themes/sitio-cero/inc/presentation.php:312
+msgid "Agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:139
+msgid "Menu principal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:307
+msgid "Aseo y ornato"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:311
+msgid "Seguridad pública"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:315
+msgid "Tránsito y movilidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:319
+msgid "Cultura y deporte"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:323
+msgid "Salud comunal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:327
+msgid "Educación municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:348
+#: themes/sitio-cero/front-page.php:490
+msgid "Temas ciudadanos"
+msgstr "Community topics"
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:400
+msgid "La municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:404
+msgid "Servicios"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:408
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2147
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2148
+msgid "Transparencia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:412
+msgid "Contacto"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:512
+msgid "Participacion C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:972
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1133
+msgid "Alcalde"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:975
+msgid "Ingresa aqui la informacion del alcalde, su mensaje y lineamientos de gestion municipal."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:978
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2086
+msgid "Concejo Municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:981
+msgid "Ingresa aqui la informacion del concejo municipal, integrantes, comisiones y actas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1114
+msgid "Mensaje del alcalde"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1122
+msgid "Este espacio esta pensado para publicar una biografia politica e institucional del alcalde, destacando trayectoria, prioridades y compromiso con la comuna."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1128
+msgid "Nombre del alcalde"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1209
+msgid "Canal de reportes y emergencias urbanas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1232
+msgid "Si detectas luminarias apagadas, semáforos con falla o situación de riesgo vial, ingresa tu reporte en línea y recibe seguimiento."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1245
+msgid "Ir a canales de atención"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1286
+msgid "Operativo de limpieza barrial"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1287
+msgid "Equipo municipal desplegado para retiro de residuos voluminosos y recuperacion de espacios comunes."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1288
+msgid "Plaza principal de Concepcion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1294
+msgid "Feria de servicios municipales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1295
+msgid "Atencion en terreno con orientacion de tramites, beneficios sociales y programas comunitarios."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1296
+msgid "Centro comunitario Lorenzo Arenas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1302
+msgid "Cabildo ciudadano sector norte"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1303
+msgid "Instancia participativa para levantar propuestas vecinales y priorizar mejoras urbanas del sector."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1304
+msgid "Sede vecinal sector norte"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1405
+msgid "Icono direccion municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1434
+msgid "Direccion de Desarrollo Comunitario"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1465
+msgid "Direccion de Obras Municipales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1491
+msgid "Direccion de Transito y Transporte Publico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1517
+msgid "Direccion de Medio Ambiente"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1543
+msgid "Direccion de Seguridad Publica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1792
+msgid "Imagen de ejemplo para noticias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1857
+msgid "Concepcion refuerza plan preventivo de incendios urbanos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1858
+msgid "Noticia de ejemplo: equipos municipales y Senapred activan patrullajes y puntos de abastecimiento."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1859
+msgid "Contenido de referencia para maquetacion. Se informa el despliegue coordinado de cuadrillas, monitoreo de zonas de riesgo y campañas de autocuidado en barrios de Concepcion, dentro de un plan de alcance nacional para temporada de altas temperaturas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1862
+msgid "Nueva agenda de seguridad publica integra apoyo regional en Concepcion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1863
+msgid "Noticia de ejemplo: autoridades anuncian medidas de vigilancia y recuperacion de espacios."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1864
+msgid "Contenido de referencia para maquetacion. El municipio presenta una agenda de seguridad con enfoque preventivo, trabajo comunitario y coordinacion con instituciones regionales para fortalecer la convivencia y el uso seguro del espacio publico."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1867
+msgid "Concepcion inicia programa nacional de empleo juvenil en servicios locales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1868
+msgid "Noticia de ejemplo: se abren cupos de capacitacion y practica para jovenes de la comuna."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1869
+msgid "Contenido de referencia para maquetacion. El plan considera formacion en competencias digitales, atencion ciudadana y apoyo a proyectos locales, con foco en insercion laboral y acompanamiento durante los primeros meses."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1872
+msgid "Obras de movilidad sustentable conectaran ejes estrategicos de Concepcion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1873
+msgid "Noticia de ejemplo: nuevo trazado prioriza transporte publico, ciclovias y accesibilidad universal."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1874
+msgid "Contenido de referencia para maquetacion. El proyecto incorpora mejoras de veredas, cruces seguros, paraderos y senaletica, alineado con lineamientos nacionales de ciudades sostenibles y reduccion de tiempos de traslado."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1877
+msgid "Concepcion amplifica red cultural con actividades abiertas en toda la comuna"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1878
+msgid "Noticia de ejemplo: cartelera incluye musica, patrimonio, lectura y talleres familiares."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1879
+msgid "Contenido de referencia para maquetacion. La programacion busca descentralizar el acceso cultural y activar espacios barriales mediante alianzas con organizaciones comunitarias y actores del ecosistema creativo local."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1882
+msgid "Plan comunal de salud preventiva suma operativos territoriales en Concepcion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1883
+msgid "Noticia de ejemplo: se refuerzan controles, orientacion y vacunacion en distintos sectores."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1884
+msgid "Contenido de referencia para maquetacion. El despliegue considera atencion primaria en terreno, educacion para el autocuidado y derivaciones oportunas, en coordinacion con la red publica de salud y equipos de apoyo comunitario."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1933
+msgid "Aviso: mantenimiento nocturno en avenida principal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1934
+msgid "Habra ajustes operativos entre las 22:00 y 05:00 hrs durante esta semana."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1938
+msgid "Aviso: operativo barrial de retiro de enseres"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1939
+msgid "Revisa puntos habilitados y horarios para retiro de residuos voluminosos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1943
+msgid "Aviso: campaña comunal de reciclaje puerta a puerta"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1944
+msgid "Nueva ruta semanal para plastico, carton y vidrio en sectores priorizados."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1948
+msgid "Aviso: agenda de servicios municipales en terreno"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1949
+msgid "Atencion ciudadana y orientacion de tramites en distintos barrios."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1953
+msgid "Aviso: trabajos de conservacion en plazas y areas verdes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1954
+msgid "Intervenciones programadas para mejorar espacios de recreacion comunitaria."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1958
+msgid "Aviso: jornada especial de salud preventiva comunal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1959
+msgid "Controles y orientacion gratuita en puntos territoriales definidos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1963
+msgid "Aviso: actualizacion de rutas de transporte local"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1964
+msgid "Cambios temporales por mejoras viales en tramos estrategicos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1968
+msgid "Aviso: convocatoria cultural abierta para organizaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1969
+msgid "Postula actividades para la cartelera comunal del proximo mes."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1973
+msgid "Aviso: plan de seguridad vial en entornos escolares"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:1974
+msgid "Refuerzo de cruces, senaletica y apoyo preventivo en horarios punta."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2006
+msgid "Grilla: servicios municipales 01"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2010
+msgid "Grilla: servicios municipales 02"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2014
+msgid "Grilla: servicios municipales 03"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2018
+msgid "Grilla: servicios municipales 04"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2022
+msgid "Grilla: servicios municipales 05"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2026
+msgid "Grilla: servicios municipales 06"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2030
+msgid "Grilla: servicios municipales 07"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2034
+msgid "Grilla: servicios municipales 08"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2066
+msgid "Alcalde de Santiago"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2070
+#: mu-plugins/sitio-cero-content/model/queries.php:957
+msgid "Seguridad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2074
+#: mu-plugins/sitio-cero-content/model/queries.php:910
+msgid "Juzgados"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2082
+#: mu-plugins/sitio-cero-content/model/queries.php:873
+msgid "Vacunas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2090
+#: mu-plugins/sitio-cero-content/model/post-types.php:506
+#: mu-plugins/sitio-cero-content/model/post-types.php:507
+#: mu-plugins/sitio-cero-content/model/post-types.php:508
+#: mu-plugins/sitio-cero-content/model/post-types.php:509
+#: mu-plugins/sitio-cero-content/model/post-types.php:515
+#: themes/sitio-cero/assets/js/main.js:1147
+msgid "Plan Regulador"
+msgstr "Regulatory Plan"
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2094
+msgid "Bus Vecinal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2098
+#: mu-plugins/sitio-cero-content/model/queries.php:934
+msgid "Mascotas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2102
+#: mu-plugins/sitio-cero-content/model/queries.php:929
+msgid "Aseo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2111
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2112
+msgid "Permiso de circulación"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2117
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2118
+msgid "Patentes comerciales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2123
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2124
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2188
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2190
+msgid "Licencias de conducir"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2129
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2130
+msgid "Permisos de obras"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2135
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2136
+msgid "Aseo y residuos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2141
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2142
+msgid "Subsidios y beneficios"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2153
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2154
+msgid "Atención ciudadana"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2164
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2166
+msgid "Pagos en línea"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2165
+msgid "Patentes, multas y más"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2172
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2174
+msgid "Ordenanzas municipales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2173
+msgid "Normativa vigente"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2180
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2182
+msgid "Planes y políticas comunales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2181
+msgid "Documentos estratégicos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2189
+msgid "Trámites y renovaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2196
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2198
+msgid "Programas sociales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2197
+msgid "Beneficios y postulaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2204
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2206
+msgid "Publicaciones municipales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2205
+msgid "Memorias, boletines e informes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2212
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2214
+msgid "Retiro residuos domiciliarios"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2213
+msgid "Calendario y zonas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2220
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2222
+msgid "Ofertas laborales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2221
+msgid "Empleos y convocatorias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2245
+#: themes/sitio-cero/inc/setup.php:29
+msgid "Menu Trámites - Hero"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2316
+#: themes/sitio-cero/inc/setup.php:30
+msgid "Menu Trámites - Grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2410
+msgid "Lamina de ejemplo: Programa de limpieza comunal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2411
+msgid "Revisa operativos de retiro de residuos, puntos limpios y calendario de intervencion por sectores de la comuna."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2412
+msgid "Esta es una lamina de ejemplo para que veas como funciona el slider del hero. Puedes editar este contenido o crear nuevas laminas desde el menu Slide Banner."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:2422
+msgid "Conocer operativos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3194
+msgid "Canales de atención principal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3209
+#: mu-plugins/sitio-cero-content/model/queries.php:1147
+msgid "Presencial"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3210
+msgid "Lunes a viernes, 08:30 a 14:00 hrs. Atención en edificio consistorial."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3218
+#: mu-plugins/sitio-cero-content/model/queries.php:1156
+msgid "Telefónico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3219
+msgid "+56 2 3386 8000"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3227
+#: mu-plugins/sitio-cero-content/model/queries.php:881
+#: mu-plugins/sitio-cero-content/model/queries.php:1165
+msgid "Correo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3228
+msgid "contacto@municipio.cl"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3236
+#: mu-plugins/sitio-cero-content/model/queries.php:1174
+#: themes/sitio-cero/assets/js/main.js:1150
+msgid "Oficina virtual"
+msgstr "Online office"
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3237
+msgid "Trámites, solicitudes y seguimiento en línea."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/initial-content.php:3248
+msgid "Elige el canal que más te acomode para recibir orientación municipal."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:191
+msgid "Utiliza la herramienta de configuración inicial."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:225
+msgid "La operación no está permitida."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:235
+#: mu-plugins/sitio-cero-content/model/installation.php:358
+msgid "No se pudo comprobar la recuperación de datos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:239
+#: mu-plugins/sitio-cero-content/model/installation.php:357
+msgid "Esta instalación requiere tablas que permitan recuperar una operación incompleta."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:257
+#: mu-plugins/sitio-cero-content/model/installation.php:356
+msgid "Hay otra operación en curso. Inténtalo nuevamente más tarde."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:314
+#: mu-plugins/sitio-cero-content/model/installation.php:359
+msgid "La operación no se completó. Sus cambios se revirtieron y puedes volver a intentarlo."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:331
+msgid "No tienes permisos para realizar esta acción."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:352
+#: mu-plugins/sitio-cero-content/model/installation.php:387
+msgid "Configuración inicial"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:353
+msgid "Los ejemplos nuevos se crean en borrador. Se conserva el contenido existente, incluidos los registros en papelera. Las acciones se ejecutan individualmente."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:366
+msgid "Resultado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:366
+msgid "Acción"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:369
+msgid "Sin ejecutar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:371
+msgid "Contenido existente conservado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:371
+msgid "Completado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:373
+msgid "No completado; puedes reintentar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:375
+msgid "En curso o pendiente de recuperación"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/installation.php:380
+msgid "Comprobar o completar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:12
+#: mu-plugins/sitio-cero-content/model/post-types.php:14
+msgid "Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:13
+#: mu-plugins/sitio-cero-content/model/post-types.php:15
+msgid "Item Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:16
+#: mu-plugins/sitio-cero-content/model/post-types.php:209
+#: mu-plugins/sitio-cero-content/model/post-types.php:354
+#: mu-plugins/sitio-cero-content/model/post-types.php:393
+#: mu-plugins/sitio-cero-content/model/post-types.php:432
+#: mu-plugins/sitio-cero-content/model/post-types.php:510
+#: mu-plugins/sitio-cero-content/model/post-types.php:548
+msgid "Agregar nuevo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:17
+msgid "Agregar item Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:18
+msgid "Nuevo item Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:19
+msgid "Editar item Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:20
+msgid "Ver item Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:21
+msgid "Todos los items Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:22
+msgid "Buscar items Topbar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:23
+#: mu-plugins/sitio-cero-content/model/post-types.php:400
+msgid "No se encontraron items."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:24
+#: mu-plugins/sitio-cero-content/model/post-types.php:401
+msgid "No hay items en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:52
+msgid "Columnas footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:53
+#: mu-plugins/sitio-cero-content/model/post-types.php:55
+msgid "Columna footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:54
+msgid "Footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:56
+#: mu-plugins/sitio-cero-content/model/post-types.php:95
+#: mu-plugins/sitio-cero-content/model/post-types.php:133
+#: mu-plugins/sitio-cero-content/model/post-types.php:171
+#: mu-plugins/sitio-cero-content/model/post-types.php:248
+#: mu-plugins/sitio-cero-content/model/post-types.php:285
+#: mu-plugins/sitio-cero-content/model/post-types.php:471
+msgid "Agregar nueva"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:57
+msgid "Agregar columna footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:58
+msgid "Nueva columna footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:59
+msgid "Editar columna footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:60
+msgid "Ver columna footer"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:61
+msgid "Todas las columnas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:62
+msgid "Buscar columnas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:63
+msgid "No se encontraron columnas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:64
+msgid "No hay columnas en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:91
+#: mu-plugins/sitio-cero-content/model/queries.php:70
+#: themes/sitio-cero/assets/js/main.js:1146
+msgid "Direcciones municipales"
+msgstr "Municipal departments"
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:92
+#: mu-plugins/sitio-cero-content/model/post-types.php:94
+msgid "Dirección municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:93
+msgid "Direcciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:96
+msgid "Agregar dirección municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:97
+msgid "Nueva dirección municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:98
+msgid "Editar dirección municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:99
+msgid "Ver dirección municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:100
+msgid "Todas las direcciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:101
+msgid "Buscar direcciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:102
+msgid "No se encontraron direcciones."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:103
+msgid "No hay direcciones en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:129
+#: mu-plugins/sitio-cero-content/model/post-types.php:131
+#: themes/sitio-cero/single-municipalidad.php:90
+msgid "Municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:130
+#: mu-plugins/sitio-cero-content/model/post-types.php:132
+msgid "Página municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:134
+msgid "Agregar página municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:135
+msgid "Nueva página municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:136
+msgid "Editar página municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:137
+msgid "Ver página municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:138
+msgid "Páginas municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:139
+msgid "Buscar páginas municipalidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:140
+msgid "No se encontraron páginas municipalidad."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:141
+msgid "No hay páginas municipalidad en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:167
+#: mu-plugins/sitio-cero-content/model/post-types.php:168
+#: mu-plugins/sitio-cero-content/model/post-types.php:169
+#: mu-plugins/sitio-cero-content/model/post-types.php:170
+#: mu-plugins/sitio-cero-content/model/post-types.php:176
+msgid "Participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:172
+msgid "Agregar participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:173
+msgid "Nueva participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:174
+msgid "Editar participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:175
+msgid "Ver participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:177
+msgid "Buscar participación C"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:178
+#: mu-plugins/sitio-cero-content/model/post-types.php:517
+msgid "No se encontraron registros."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:179
+#: mu-plugins/sitio-cero-content/model/post-types.php:518
+msgid "No hay registros en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:205
+msgid "Canales ciudadanos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:206
+#: mu-plugins/sitio-cero-content/model/post-types.php:208
+msgid "Canal ciudadano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:207
+msgid "Canal reportes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:210
+msgid "Agregar canal ciudadano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:211
+msgid "Nuevo canal ciudadano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:212
+msgid "Editar canal ciudadano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:213
+msgid "Ver canal ciudadano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:214
+msgid "Todos los canales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:215
+msgid "Buscar canales"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:216
+msgid "No se encontraron canales."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:217
+msgid "No hay canales en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:244
+msgid "Actividades"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:245
+#: mu-plugins/sitio-cero-content/model/post-types.php:247
+msgid "Actividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:246
+#: themes/sitio-cero/front-page.php:563
+msgid "Próximas actividades"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:249
+msgid "Agregar actividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:250
+msgid "Nueva actividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:251
+msgid "Editar actividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:252
+msgid "Ver actividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:253
+msgid "Todas las actividades"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:254
+msgid "Buscar actividades"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:255
+msgid "No se encontraron actividades."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:256
+msgid "No hay actividades en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:282
+#: mu-plugins/sitio-cero-content/model/post-types.php:284
+msgid "Noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:286
+msgid "Agregar noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:287
+msgid "Nueva noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:288
+msgid "Editar noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:289
+msgid "Ver noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:290
+msgid "Todas las noticias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:291
+msgid "Buscar noticias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:292
+msgid "No se encontraron noticias."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:293
+msgid "No hay noticias en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:317
+#: mu-plugins/sitio-cero-content/model/post-types.php:325
+msgid "Categorias de noticias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:318
+msgid "Categoria de noticia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:319
+msgid "Buscar categorias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:320
+msgid "Todas las categorias"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:321
+msgid "Editar categoria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:322
+msgid "Actualizar categoria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:323
+msgid "Agregar categoria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:324
+msgid "Nombre de nueva categoria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:351
+#: mu-plugins/sitio-cero-content/model/post-types.php:353
+msgid "Aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:355
+msgid "Agregar aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:356
+msgid "Nuevo aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:357
+msgid "Editar aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:358
+msgid "Ver aviso"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:359
+msgid "Todos los avisos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:360
+msgid "Buscar avisos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:361
+msgid "No se encontraron avisos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:362
+msgid "No hay avisos en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:389
+msgid "Grilla de avisos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:390
+#: mu-plugins/sitio-cero-content/model/post-types.php:392
+msgid "Item grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:391
+msgid "Grilla avisos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:394
+msgid "Agregar item de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:395
+msgid "Nuevo item de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:396
+msgid "Editar item de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:397
+msgid "Ver item de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:398
+msgid "Todos los items de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:399
+msgid "Buscar items de grilla"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:428
+#: mu-plugins/sitio-cero-content/model/post-types.php:430
+#: themes/sitio-cero/archive-concurso_publico.php:18
+msgid "Concursos Públicos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:429
+#: mu-plugins/sitio-cero-content/model/post-types.php:431
+msgid "Concurso Público"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:433
+msgid "Agregar concurso público"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:434
+msgid "Nuevo concurso público"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:435
+msgid "Editar concurso público"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:436
+msgid "Ver concurso público"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:437
+msgid "Todos los concursos públicos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:438
+msgid "Buscar concursos públicos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:439
+msgid "No se encontraron concursos públicos."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:440
+msgid "No hay concursos públicos en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:467
+#: mu-plugins/sitio-cero-content/model/post-types.php:469
+msgid "Slide Banner"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:468
+#: mu-plugins/sitio-cero-content/model/post-types.php:470
+msgid "Lamina Hero"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:472
+msgid "Agregar nueva lamina"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:473
+msgid "Nueva lamina"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:474
+msgid "Editar lamina"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:475
+msgid "Ver lamina"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:476
+msgid "Todas las laminas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:477
+msgid "Buscar laminas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:478
+msgid "No se encontraron laminas."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:479
+msgid "No hay laminas en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:511
+msgid "Agregar Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:512
+msgid "Nuevo Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:513
+msgid "Editar Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:514
+msgid "Ver Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:516
+msgid "Buscar Plan Regulador"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:544
+#: mu-plugins/sitio-cero-content/model/post-types.php:546
+msgid "Canales agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:545
+#: mu-plugins/sitio-cero-content/model/post-types.php:547
+msgid "Canal agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:549
+msgid "Agregar canal agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:550
+msgid "Nuevo canal agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:551
+msgid "Editar canal agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:552
+msgid "Ver canal agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:553
+msgid "Todos los canales agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:554
+msgid "Buscar canales agenda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:555
+msgid "No se encontraron canales agenda."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/post-types.php:556
+msgid "No hay canales agenda en la papelera."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:607
+msgid "Icono DIDECO"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:611
+msgid "Icono Direccion de Obras"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:615
+msgid "Icono Direccion de Transito"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:619
+msgid "Icono Direccion de Medio Ambiente"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:623
+msgid "Icono Direccion de Seguridad Publica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:640
+msgid "Icono automatico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:641
+msgid "DOC"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:642
+msgid "PDF"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:643
+msgid "IMG"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:644
+msgid "XLS"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:645
+#: themes/sitio-cero/inc/presentation.php:82
+msgid "Archivo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:752
+msgid "Descargar archivo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:856
+msgid "Ayuda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:857
+msgid "Soporte"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:859
+msgid "Comunicados"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:860
+msgid "Prensa"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:861
+msgid "Articulos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:862
+msgid "Novedades"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:863
+msgid "Alertas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:864
+msgid "Advertencia"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:865
+msgid "Error"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:866
+msgid "Reportes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:867
+msgid "Emergencias hogar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:868
+msgid "Bomberos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:869
+msgid "Salud y seguridad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:870
+msgid "SOS"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:871
+msgid "Informacion medica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:872
+msgid "Hospital"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:874
+msgid "Medicacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:875
+msgid "Monitoreo de salud"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:876
+msgid "Contacto telefonico"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:877
+msgid "Linea directa"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:878
+msgid "Atencion ciudadana"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:879
+msgid "Chat"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:880
+msgid "Foro"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:882
+msgid "Correo simple"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:883
+msgid "Email alternativo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:884
+msgid "Cuenta"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:885
+msgid "Vecinos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:887
+msgid "Persona"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:888
+msgid "Credencial"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:889
+msgid "Comunidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:890
+msgid "Turismo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:891
+msgid "Lugar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:892
+msgid "Ubicacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:893
+#: themes/sitio-cero/single-direccion_municipal.php:356
+#: themes/sitio-cero/single-direccion_municipal.php:455
+#: themes/sitio-cero/single-direccion_municipal.php:479
+msgid "Mapa"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:894
+msgid "Explorar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:895
+msgid "Rutas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:896
+msgid "Bus"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:897
+msgid "Auto"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:898
+msgid "Peaton"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:899
+msgid "Tren"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:900
+msgid "Motocicleta"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:901
+msgid "Transito"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:902
+msgid "Taxi"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:903
+msgid "Pagos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:904
+msgid "Boletas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:905
+msgid "Tarjeta"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:906
+msgid "Billetera"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:907
+msgid "Municipio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:908
+msgid "Cotizaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:909
+msgid "Pagado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:911
+msgid "Politicas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:912
+msgid "Usuario verificado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:913
+msgid "Fiscalizacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:914
+msgid "Tramites"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:916
+msgid "Carpetas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:917
+msgid "Expedientes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:918
+msgid "Hogar"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:919
+msgid "Urbanismo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:920
+msgid "Vivienda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:921
+msgid "Comercio"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:922
+msgid "Empresas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:923
+msgid "Obras"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:924
+msgid "Ingenieria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:925
+msgid "Mantencion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:926
+msgid "Reparaciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:927
+msgid "Agua y alcantarillado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:928
+msgid "Electricidad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:930
+msgid "Limpieza urbana"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:931
+msgid "Reciclaje"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:932
+msgid "Parques"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:933
+msgid "Areas verdes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:935
+msgid "Medio ambiente"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:936
+msgid "Agua"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:937
+msgid "Clima"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:938
+msgid "Alerta climatica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:939
+msgid "Educacion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:941
+msgid "Libros"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:942
+msgid "Eventos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:944
+msgid "Calendario"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:945
+msgid "Celebraciones"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:946
+msgid "Deportes"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:947
+msgid "Canchas"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:948
+msgid "Museo"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:949
+msgid "Cultura"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:950
+msgid "Musica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:951
+msgid "Galeria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:952
+msgid "Fotos"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:953
+msgid "Imagen"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:954
+msgid "Voluntariado"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:955
+msgid "Inclusion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:956
+msgid "Seguridad publica"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:958
+msgid "Proteccion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:959
+msgid "Administracion"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:960
+msgid "Urgente"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:961
+msgid "Conectividad"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:962
+msgid "Web municipal"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:963
+msgid "Busqueda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1105
+msgid "PRCC"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1106
+msgid "Sector Ribera Norte"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1107
+msgid "Enmienda"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1108
+msgid "Modificación"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1109
+msgid "Plano de Detalle"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1110
+#: mu-plugins/sitio-cero-content/model/queries.php:1122
+msgid "Otro"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1116
+msgid "Decreto"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1117
+msgid "Memoria"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1118
+msgid "Plano"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1119
+msgid "Diario Oficial"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1120
+msgid "Informe"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1121
+msgid "Resolución"
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1148
+msgid "Lunes a viernes, 08:30 a 14:00 hrs."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/queries.php:1175
+msgid "Trámites, solicitudes y seguimiento."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/security.php:132
+msgid "Los campos personalizados no se actualizaron porque la solicitud contenía datos inválidos. Revisa los campos y vuelve a guardar."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/model/security.php:163
+msgid "Contenido incrustado no permitido"
+msgstr ""
+
+#: themes/sitio-cero/archive-concurso_publico.php:17
+#: themes/sitio-cero/front-page.php:270
+#: themes/sitio-cero/header.php:134
+#: themes/sitio-cero/page-concursos-publicos.php:25
+msgid "Municipalidad de Concepción"
+msgstr ""
+
+#: themes/sitio-cero/archive-concurso_publico.php:20
+#: themes/sitio-cero/page-concursos-publicos.php:31
+msgid "Repositorio de concursos públicos vigentes y cerrados, con sus documentos oficiales y antecedentes."
+msgstr ""
+
+#: themes/sitio-cero/footer.php:40
+msgid "Portal institucional."
+msgstr ""
+
+#: themes/sitio-cero/footer.php:42
+msgid "Volver arriba"
+msgstr "Back to top"
+
+#: themes/sitio-cero/front-page.php:37
+msgid "Destacados municipales"
+msgstr "Municipal highlights"
+
+#: themes/sitio-cero/front-page.php:39
+msgid "destacados"
+msgstr "highlights"
+
+#: themes/sitio-cero/front-page.php:40
+msgid "Navegación del hero"
+msgstr "Highlights navigation"
+
+#. translators: %d: slide number.
+#: themes/sitio-cero/front-page.php:51
+#, php-format
+msgid "Ir al slide %d"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:101
+msgid "Sin imagen destacada"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:114
+msgid "Slide anterior"
+msgstr "Previous slide"
+
+#: themes/sitio-cero/front-page.php:117
+msgid "Slide siguiente"
+msgstr "Next slide"
+
+#: themes/sitio-cero/front-page.php:128
+msgid "Crea láminas en Slide Banner para mostrar el carrusel."
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:140
+msgid "Información"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:163
+msgid "Más destacados"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:182
+msgid "Concepción"
+msgstr "Concepción"
+
+#: themes/sitio-cero/front-page.php:189
+msgid "Ver todas"
+msgstr "View all"
+
+#: themes/sitio-cero/front-page.php:214
+#: themes/sitio-cero/assets/js/main.js:1144
+msgid "Noticias municipales"
+msgstr "Municipal news"
+
+#: themes/sitio-cero/front-page.php:243
+msgid "Leer noticia"
+msgstr "Read news"
+
+#: themes/sitio-cero/front-page.php:249
+msgid "Navegación de noticias"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:250
+msgid "noticias"
+msgstr "news"
+
+#: themes/sitio-cero/front-page.php:251
+msgid "Noticias anteriores"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:254
+msgid "Noticias siguientes"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:267
+msgid "Trámites municipales"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:272
+msgid "Trámites"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:273
+msgid "en línea"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:274
+msgid "Servicios y comunidad"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:278
+msgid "Servicios destacados"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:294
+msgid "Accesos rápidos"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:330
+msgid "municipales"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:337
+#: themes/sitio-cero/assets/js/main.js:1149
+msgid "Avisos municipales"
+msgstr "Municipal notices"
+
+#: themes/sitio-cero/front-page.php:340
+msgid "avisos"
+msgstr "notices"
+
+#: themes/sitio-cero/front-page.php:384
+msgid "Avisos anteriores"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:387
+msgid "Siguientes avisos"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:395
+msgid "Aún no hay avisos publicados. Crea avisos desde el menú Avisos del administrador."
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:398
+msgid "Más avisos"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:411
+msgid "Grilla de avisos municipales"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:456
+msgid "Más avisos de la grilla"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:621
+msgid "Ver mapa"
+msgstr ""
+
+#: themes/sitio-cero/front-page.php:631
+msgid "Ver todos los eventos"
+msgstr ""
+
+#: themes/sitio-cero/header.php:19
+msgid "Saltar al contenido"
+msgstr ""
+
+#: themes/sitio-cero/header.php:46
+msgid "Fono central:"
+msgstr "Main phone:"
+
+#: themes/sitio-cero/header.php:47
+msgid "Emergencias:"
+msgstr "Emergencies:"
+
+#: themes/sitio-cero/header.php:152
+msgid "Menú"
+msgstr "Menu"
+
+#: themes/sitio-cero/header.php:155
+#: themes/sitio-cero/inc/setup.php:26
+msgid "Menú principal"
+msgstr ""
+
+#: themes/sitio-cero/header.php:181
+msgid "Abrir buscador"
+msgstr ""
+
+#: themes/sitio-cero/header.php:185
+#: themes/sitio-cero/header.php:203
+msgid "Buscar"
+msgstr ""
+
+#: themes/sitio-cero/header.php:190
+msgid "Buscar en el sitio"
+msgstr ""
+
+#: themes/sitio-cero/header.php:198
+msgid "Buscar noticias, direcciones, avisos..."
+msgstr ""
+
+#: themes/sitio-cero/header.php:208
+msgid "Búsquedas recomendadas"
+msgstr ""
+
+#: themes/sitio-cero/inc/performance.php:23
+#: themes/sitio-cero/search.php:243
+msgid "Anterior"
+msgstr ""
+
+#: themes/sitio-cero/inc/performance.php:24
+#: themes/sitio-cero/search.php:244
+msgid "Siguiente"
+msgstr ""
+
+#. translators: %s: carousel name.
+#: themes/sitio-cero/inc/performance.php:33
+#, php-format
+msgid "Pausar %s"
+msgstr "Pause %s"
+
+#. translators: %s: carousel name.
+#: themes/sitio-cero/inc/performance.php:33
+msgid "Pausar"
+msgstr "Pause"
+
+#. translators: %s: carousel name.
+#: themes/sitio-cero/inc/performance.php:33
+msgid "Reproducir"
+msgstr "Play"
+
+#. translators: %s: search query.
+#: themes/sitio-cero/inc/presentation.php:61
+#, php-format
+msgid "Búsqueda: %s"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:69
+msgid "Página no encontrada"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:174
+msgid "Autor"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:209
+#: themes/sitio-cero/inc/presentation.php:211
+msgid "Miga de pan"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:354
+msgid "Accesos directos"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:372
+#: themes/sitio-cero/single-direccion_municipal.php:364
+msgid "Indice de contenidos"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:399
+msgid "Documentos de audiencias públicas"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:424
+msgid "Kit elecciones"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:812
+msgid "No hay concursos disponibles por ahora."
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:837
+msgid "Documentos del concurso"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:840
+msgid "No hay documentos asociados."
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:856
+#: themes/sitio-cero/single-direccion_municipal.php:527
+#: themes/sitio-cero/single-plan_regulador.php:162
+msgid "Documento"
+msgstr ""
+
+#: themes/sitio-cero/inc/presentation.php:881
+msgid "Sin imagen referencial."
+msgstr ""
+
+#. translators: %s: search query.
+#: themes/sitio-cero/inc/presentation.php:939
+#, php-format
+msgid "Resultados de busqueda para: %s"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:27
+msgid "Menú Quiero información"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:28
+msgid "Menú Temas ciudadanos"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:127
+msgid "Cabecera: Logo superior"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:129
+msgid "Configura el archivo y tamaño del logo ubicado entre el topbar y el menu principal."
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:146
+msgid "Archivo de logo"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:149
+msgid "Si no seleccionas uno, se usara el logo de Sitio (Identidad del sitio) o el logo por defecto del tema."
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:165
+msgid "Altura logo desktop (px)"
+msgstr ""
+
+#: themes/sitio-cero/inc/setup.php:187
+msgid "Altura logo movil (px)"
+msgstr ""
+
+#: themes/sitio-cero/index.php:82
+msgid "Leer más"
+msgstr ""
+
+#: themes/sitio-cero/search.php:159
+msgid "Resultados de búsqueda"
+msgstr ""
+
+#. translators: %s: search query.
+#: themes/sitio-cero/search.php:165
+#, php-format
+msgid "Consulta: \"%s\""
+msgstr ""
+
+#: themes/sitio-cero/search.php:175
+msgid "Resultados en el sitio"
+msgstr ""
+
+#. translators: %s: formatted result count.
+#: themes/sitio-cero/search.php:176
+#, php-format
+msgid "%s resultado"
+msgid_plural "%s resultados"
+msgstr[0] "%s result"
+msgstr[1] "%s results"
+
+#: themes/sitio-cero/search.php:180
+msgid "Categorías relacionadas"
+msgstr ""
+
+#: themes/sitio-cero/search.php:223
+msgid "Contenido"
+msgstr ""
+
+#: themes/sitio-cero/search.php:228
+msgid "Ver resultado"
+msgstr ""
+
+#: themes/sitio-cero/search.php:260
+msgid "No encontramos resultados internos para esta búsqueda."
+msgstr ""
+
+#: themes/sitio-cero/search.php:266
+msgid "Resultados en Google"
+msgstr ""
+
+#: themes/sitio-cero/search.php:267
+msgid "Puedes complementar la búsqueda con Google para encontrar más referencias relacionadas."
+msgstr ""
+
+#: themes/sitio-cero/search.php:270
+msgid "Abrir resultados web en Google"
+msgstr ""
+
+#: themes/sitio-cero/search.php:274
+msgid "Ver noticias en Google"
+msgstr ""
+
+#: themes/sitio-cero/search.php:275
+msgid "Ver imágenes en Google"
+msgstr ""
+
+#: themes/sitio-cero/search.php:276
+msgid "Ver ubicaciones en Google Maps"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:327
+msgid "Direcciones Municipales"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:332
+msgid "Director:"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:367
+msgid "Descripcion"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:370
+#: themes/sitio-cero/single-direccion_municipal.php:414
+msgid "Organizacion"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:373
+#: themes/sitio-cero/single-direccion_municipal.php:495
+msgid "Recursos"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:376
+#: themes/sitio-cero/single-direccion_municipal.php:546
+msgid "Informacion adicional"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:400
+msgid "Perfil"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:401
+msgid "Descripcion general"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:415
+msgid "Equipo y contacto"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:429
+msgid "Profesion"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:436
+msgid "Telefonos"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:483
+msgid "Agrega una direccion o URL de mapa para mostrar la georeferencia."
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:545
+#: themes/sitio-cero/single-plan_regulador.php:282
+msgid "Complemento"
+msgstr ""
+
+#: themes/sitio-cero/single-direccion_municipal.php:617
+msgid "Botones de la sección"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:72
+msgid "Biografia del alcalde"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:98
+msgid "Secciones Municipalidad"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:141
+msgid "Agrega una imagen destacada vertical"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:194
+msgid "Nombre por definir"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:205
+msgid "X"
+msgstr ""
+
+#: themes/sitio-cero/single-municipalidad.php:255
+msgid "Correo por definir"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:117
+msgid "No hay grupos documentales en esta columna."
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:187
+msgid "URL pendiente"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:204
+#: themes/sitio-cero/single-plan_regulador.php:224
+msgid "Plan Regulador Comunal"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:225
+msgid "Instrumentos de Planificación Territorial"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:226
+msgid "Consulta promulgaciones, modificaciones, enmiendas y planos de detalle del Plan Regulador Comunal de Concepción."
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:230
+msgid "Grupos documentales columna izquierda"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:236
+msgid "Grupos documentales columna derecha"
+msgstr ""
+
+#: themes/sitio-cero/single-plan_regulador.php:283
+msgid "Información adicional"
+msgstr ""
+
+#: themes/sitio-cero/single.php:129
+msgid "Fecha:"
+msgstr ""
+
+#: themes/sitio-cero/single.php:132
+msgid "Hora:"
+msgstr ""
+
+#: themes/sitio-cero/single.php:135
+msgid "Lugar:"
+msgstr ""
+
+#: themes/sitio-cero/single.php:138
+msgid "Ver en Google Maps"
+msgstr ""
+
+#: themes/sitio-cero/single.php:165
+#: themes/sitio-cero/single.php:248
+msgid "Galería de imágenes"
+msgstr ""
+
+#: themes/sitio-cero/single.php:170
+#: themes/sitio-cero/single.php:251
+msgid "Imagen anterior"
+msgstr ""
+
+#: themes/sitio-cero/single.php:187
+msgid "Abrir imagen en grande"
+msgstr ""
+
+#: themes/sitio-cero/single.php:208
+#: themes/sitio-cero/single.php:254
+msgid "Imagen siguiente"
+msgstr ""
+
+#: themes/sitio-cero/single.php:215
+msgid "Miniaturas de la galería"
+msgstr ""
+
+#. translators: %d: image number.
+#: themes/sitio-cero/single.php:227
+#, php-format
+msgid "Ver imagen %d"
+msgstr ""
+
+#: themes/sitio-cero/single.php:247
+msgid "Cerrar galería"
+msgstr ""
+
+#: themes/sitio-cero/single.php:249
+msgid "Cerrar"
+msgstr ""
+
+#: themes/sitio-cero/single.php:364
+msgid "Ubicación del evento"
+msgstr ""
+
+#. translators: %s: event title.
+#: themes/sitio-cero/single.php:372
+#, php-format
+msgid "Mapa de %s"
+msgstr ""
+
+#: themes/sitio-cero/template-parts/concursos-list.php:10
+msgid "Concursos Públicos Activos"
+msgstr ""
+
+#: themes/sitio-cero/template-parts/concursos-list.php:11
+msgid "Concursos Públicos Inactivos"
+msgstr ""
+
+#: themes/sitio-cero/template-parts/concursos-list.php:20
+msgid "Concursos"
+msgstr ""
+
+#: themes/sitio-cero/template-parts/content-none.php:11
+msgid "Todavía no hay contenido publicado."
+msgstr ""
+
+#: themes/sitio-cero/template-parts/content-none.php:12
+msgid "Crea una entrada o página desde el panel para ver resultados aquí."
+msgstr ""
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js:14
+msgid "Seleccionar documento"
+msgstr "Select document"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js:15
+msgid "Usar este documento"
+msgstr "Use this document"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-direccion-municipal.js:6
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:6
+msgid "Seccion"
+msgstr "Section"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-lamina-sort.js:71
+#: mu-plugins/sitio-cero-content/assets/js/admin-topbar-sort.js:71
+msgid "Guardando..."
+msgstr "Saving..."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-lamina-sort.js:91
+#: mu-plugins/sitio-cero-content/assets/js/admin-lamina-sort.js:96
+#: mu-plugins/sitio-cero-content/assets/js/admin-topbar-sort.js:91
+#: mu-plugins/sitio-cero-content/assets/js/admin-topbar-sort.js:96
+msgid "No fue posible guardar."
+msgstr "Could not save."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:79
+msgid "Selecciona archivo"
+msgstr "Select file"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:81
+msgid "Usar archivo"
+msgstr "Use file"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js:276
+msgid "Mostrar"
+msgstr "Show"
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:20
+msgid "Sin titulo SEO. Agrega uno para mejorar relevancia."
+msgstr "No SEO title. Add one to improve relevance."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:23
+#, js-format
+msgid "Titulo corto (%d). Ideal: 30-60."
+msgstr "Short title (%d). Ideal: 30-60."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:26
+#, js-format
+msgid "Titulo optimo (%d)."
+msgstr "Optimal title (%d)."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:29
+#, js-format
+msgid "Titulo algo largo (%d). Ideal: 30-60."
+msgstr "Title slightly long (%d). Ideal: 30-60."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:32
+#, js-format
+msgid "Titulo muy largo (%d)."
+msgstr "Title too long (%d)."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:37
+msgid "Sin meta descripcion. Agrega un resumen de 70-160."
+msgstr "No meta description. Add a summary of 70-160 characters."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:40
+#, js-format
+msgid "Descripcion corta (%d). Ideal: 70-160."
+msgstr "Short description (%d). Ideal: 70-160."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:43
+#, js-format
+msgid "Descripcion optima (%d)."
+msgstr "Optimal description (%d)."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:46
+#, js-format
+msgid "Descripcion algo larga (%d). Ideal: 70-160."
+msgstr "Description slightly long (%d). Ideal: 70-160."
+
+#: mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js:49
+#, js-format
+msgid "Descripcion muy larga (%d)."
+msgstr "Description too long (%d)."
+
+#: themes/sitio-cero/assets/js/main.js:1142
+msgid "Permiso de circulacion"
+msgstr "Vehicle permit"
+
+#: themes/sitio-cero/assets/js/main.js:1143
+msgid "Pago de patentes"
+msgstr "Business licence payments"
+
+#: themes/sitio-cero/assets/js/main.js:1145
+#: themes/sitio-cero/assets/js/main.js:1153
+msgid "Categoria noticias"
+msgstr "News category"
+
+#: themes/sitio-cero/assets/js/main.js:1148
+msgid "Eventos en Concepcion"
+msgstr "Events in Concepcion"
+
+#: themes/sitio-cero/assets/js/main.js:1151
+msgid "Transparencia municipal"
+msgstr "Municipal transparency"
