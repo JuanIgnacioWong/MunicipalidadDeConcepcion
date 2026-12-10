@@ -1,258 +1,43 @@
 .municipal-redesign {
-	--home-accent: #d7e8ff;
+	--home-accent: var(--municipal-accent);
 	--home-muted: #465e7c;
 	--home-line: #d6e0ef;
 	--home-tint: #edf3fc;
-	--home-radius: 0.85rem;
+	--home-radius: var(--municipal-radius);
 	background: #fff;
 	color: var(--color-navy);
 }
 
 .municipal-home-page {
-	--color-brand: #0b4395;
+	--color-brand: var(--municipal-blue);
 	--color-blue: var(--color-brand);
 	--color-ink: var(--color-navy);
-	--home-yellow: #f3e10f;
+	--home-yellow: var(--municipal-yellow);
 	--home-green: #076633;
 	--home-indigo: #3b57c9;
-	--home-maroon: #790000;
+	--home-maroon: var(--municipal-maroon);
 	--home-blue-tint: #e9eff8;
 	--home-green-tint: #e9f3ed;
 	--home-muted: #535957;
-	--home-line: #d6dedb;
-	--home-tint: #f2f5f9;
+	--home-line: var(--municipal-line);
+	--home-tint: var(--municipal-tint);
 }
 
 .municipal-redesign .container {
 	width: min(100% - 2rem, 76rem);
 }
 
-.municipal-redesign :is(a, button, input):focus-visible {
+.municipal-redesign main :is(a, button, input):focus-visible,
+.municipal-redesign .skip-link:focus-visible {
 	outline: 3px solid var(--color-brand);
 	outline-offset: 3px;
 }
 
-.municipal-redesign :is(.site-topbar, .site-footer, .municipal-home__hero, .municipal-home__contact) :is(a, button, input):focus-visible {
+.municipal-redesign :is(.municipal-home__hero, .municipal-home__contact) :is(a, button, input):focus-visible {
 	outline-color: var(--home-accent);
 }
 
-.municipal-redesign .site-topbar {
-	background: var(--color-brand);
-	color: var(--home-accent);
-}
-
-.municipal-home-page .site-topbar {
-	background: var(--color-navy);
-	color: var(--color-white);
-}
-
-.municipal-redesign .topbar__inner {
-	gap: 0.15rem 1.4rem;
-	min-block-size: 2.5rem;
-	padding-block: 0.1rem;
-}
-
-.municipal-redesign .topbar__right {
-	flex-wrap: wrap;
-	gap: 0.1rem 0.9rem;
-}
-
-.municipal-redesign :is(.topbar__cta, .topbar__link) {
-	display: inline-flex;
-	align-items: center;
-	min-block-size: 2.25rem;
-	padding: 0;
-	font-size: 0.89rem;
-	text-transform: none;
-	letter-spacing: 0;
-}
-
-.municipal-redesign .topbar__cta:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-}
-
-.municipal-redesign .topbar__cta-icon {
-	color: var(--home-yellow, currentColor);
-	font-size: 1.1rem;
-}
-
-.municipal-redesign .topbar__cta-sub {
-	display: none;
-}
-
-.municipal-redesign .site-header {
-	background: #fff;
-	border-block-end: 1px solid var(--home-line);
-	backdrop-filter: none;
-	/* The menu is in flow on narrow screens and must not cover the viewport. */
-	position: relative;
-}
-
-.municipal-redesign .site-header__inner {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.6rem clamp(0.6rem, 1.8vw, 1.5rem);
-	min-block-size: 5.45rem;
-	padding-block: 0.5rem;
-}
-
-.municipal-redesign .brand-logo-link {
-	flex: 0 1 auto;
-	min-inline-size: 0;
-}
-
-.municipal-redesign .brand-logo-image {
-	max-inline-size: calc(12rem * var(--municipal-logo-scale, 1));
-	max-block-size: min(var(--sitio-cero-brand-logo-max-height), calc(4.75rem * var(--municipal-logo-scale, 1)));
-	object-fit: contain;
-}
-
-.municipal-redesign .brand-logo-image--municipal {
-	--municipal-logo-scale: 1.15;
-	/* Center the visible artwork within the PNG's asymmetric transparent margins. */
-	translate: 0 -8.18%;
-}
-
-.municipal-redesign .site-nav {
-	flex: 1;
-	min-inline-size: 0;
-}
-
-.municipal-redesign .site-nav__list {
-	flex-wrap: wrap;
-	gap: 0.1rem 0.25rem;
-}
-
-.municipal-redesign .site-nav__list a {
-	min-block-size: 2.75rem;
-	padding: 0.4rem 0.65rem;
-	border-radius: 0.35rem;
-	font: inherit;
-	font-weight: 700;
-	text-align: start;
-}
-
-.municipal-redesign .site-nav__entry > a {
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
-}
-
-.municipal-redesign .site-nav__list a[aria-current="page"]:not([href*="#"]),
-.municipal-redesign .site-nav__list a[aria-current="location"] {
-	color: var(--color-brand);
-	background: var(--home-tint);
-	text-decoration: underline;
-	text-decoration-thickness: 0.13em;
-	text-underline-offset: 0.27em;
-}
-
-.municipal-redesign .site-nav__list a:hover {
-	color: var(--color-brand);
-	background: var(--home-tint);
-}
-
-.municipal-redesign .site-nav__list > li.menu-item-has-children > .sub-menu {
-	inset: calc(100% + 0.15rem) auto auto 0;
-	translate: var(--home-submenu-shift, 0px);
-	position: absolute;
-	transform: none;
-	grid-template-columns: minmax(0, 1fr);
-	inline-size: max-content;
-	max-inline-size: min(25rem, 92vw);
-	max-block-size: min(60dvh, 28rem);
-	padding: 0.55rem;
-	border: 1px solid var(--home-line);
-	border-radius: var(--home-radius);
-	box-shadow: 0 0.75rem 1.75rem #0f234320;
-}
-
-.municipal-redesign .site-nav__list > .menu-item-has-children > .sub-menu a {
-	background: var(--home-tint);
-}
-
-.municipal-redesign .site-nav:not(.is-enhanced) .menu-item-has-children:focus-within > .sub-menu,
-.municipal-redesign .site-nav:not(.is-enhanced) .menu-item-has-children:hover > .sub-menu {
-	visibility: visible;
-	opacity: 1;
-	pointer-events: auto;
-	transform: none;
-}
-
-.municipal-redesign .site-header__submenu-toggle:is(:hover, [aria-expanded="true"]) {
-	background: var(--home-tint);
-}
-
-.municipal-redesign .site-header-edge-tools {
-	gap: 0.4rem;
-	margin-inline: auto 0;
-}
-
-.municipal-redesign .site-header-edge-btn,
-.municipal-redesign .site-header-search-btn {
-	justify-content: center;
-	gap: 0.42rem;
-	min-inline-size: 2.75rem;
-	min-block-size: 2.75rem;
-	padding: 0.3rem 0.65rem;
-	border-radius: 0.45rem;
-	transform: none;
-}
-
-.municipal-redesign .site-header-search-btn,
-.municipal-redesign .site-header-search-btn:hover,
-.municipal-redesign .site-header-search-btn:focus-visible {
-	background: var(--home-tint);
-	color: var(--color-brand);
-}
-
-.municipal-redesign .site-header-search-btn__label {
-	display: none;
-}
-
-.municipal-redesign .site-header-edge-btn {
-	margin: 0;
-	background: var(--home-maroon, #a4232e) !important;
-	font-size: 0.9rem;
-}
-
-.municipal-redesign .site-header-edge-btn:is(:hover, :focus-visible) {
-	background: #861d26 !important;
-}
-
-.municipal-home-page .site-header-edge-btn:is(:hover, :focus-visible) {
-	background: var(--color-navy) !important;
-}
-
-.municipal-redesign .site-header-edge-btn__phone {
-	font-size: 1rem;
-}
-
-.municipal-redesign .site-header-search-panel {
-	inline-size: min(26rem, 100vw - 2rem);
-	inset-block-start: calc(100% + 0.45rem);
-	inset-inline-end: 0;
-	transform: translateY(8px);
-}
-
-.municipal-redesign .site-header-search-shell.is-search-open .site-header-search-panel {
-	transform: translateY(0);
-}
-
-.municipal-redesign .nav-toggle {
-	min-block-size: 2.75rem;
-	padding: 0.35rem 0.65rem;
-	color: var(--color-brand);
-	border-color: var(--home-line);
-}
-
-.municipal-redesign .nav-toggle[hidden] {
-	display: none;
-}
-
-.municipal-redesign .municipal-home :is(h1, h2, h3),
-.municipal-redesign .site-footer h3 {
+.municipal-redesign .municipal-home :is(h1, h2, h3) {
 	font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
 	font-weight: 700;
 	text-transform: none;
@@ -1491,96 +1276,6 @@
 	}
 }
 
-.municipal-redesign .site-footer {
-	background: var(--color-navy);
-}
-
-.municipal-redesign .site-footer__bar {
-	background: #0a1831;
-}
-
-.municipal-home-page .site-footer {
-	color: #f0f0ee;
-}
-
-.municipal-home-page .site-footer__bar {
-	background: #09182f;
-}
-
-@media (max-width: 860px) {
-	.municipal-redesign .topbar__inner {
-		justify-content: flex-start;
-		padding-block: 0.3rem;
-		text-align: start;
-	}
-
-	.municipal-redesign .topbar__right {
-		justify-content: flex-start;
-	}
-
-	.municipal-redesign .topbar__right :is(.topbar__cta, .topbar__link) {
-		min-block-size: 2.75rem;
-	}
-
-	.municipal-redesign .site-header__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto;
-		min-block-size: 4.5rem;
-	}
-
-	.municipal-redesign .brand-logo-link {
-		justify-self: start;
-	}
-
-	.municipal-redesign .brand-logo-image {
-		max-inline-size: min(100%, calc(9rem * var(--municipal-logo-scale, 1)));
-		max-block-size: min(var(--sitio-cero-brand-logo-max-height-mobile), calc(3.85rem * var(--municipal-logo-scale, 1)));
-	}
-
-	.municipal-redesign .nav-toggle {
-		grid-row: 1;
-		grid-column: 2;
-	}
-
-	.municipal-redesign .site-header-edge-tools {
-		grid-row: 1;
-		grid-column: 3;
-	}
-
-	.municipal-redesign .site-nav {
-		grid-column: 1 / -1;
-		overflow: visible;
-		padding-block-start: 0.3rem;
-		border-block-start: 1px solid var(--home-line);
-	}
-
-	.municipal-redesign .site-nav:not(.is-enhanced) {
-		display: block;
-	}
-
-	.municipal-redesign .site-nav__list a {
-		justify-content: flex-start;
-	}
-
-	.municipal-redesign .site-nav__list > li.menu-item-has-children > .sub-menu {
-		position: static;
-		translate: none;
-		grid-template-columns: 1fr;
-		inline-size: 100%;
-		max-inline-size: none;
-		max-block-size: none;
-		border: 0;
-		box-shadow: none;
-	}
-
-	.municipal-redesign .site-nav:not(.is-enhanced) .menu-item-has-children > .sub-menu {
-		display: grid;
-		visibility: visible;
-		opacity: 1;
-		pointer-events: auto;
-	}
-}
-
 @media (max-width: 47.5rem) {
 	.municipal-home__hero-inner {
 		grid-template-columns: minmax(0, 1fr);
@@ -1601,29 +1296,6 @@
 }
 
 @media (max-width: 34rem) {
-	.municipal-redesign .site-header__inner {
-		column-gap: 0.55rem;
-	}
-
-	.municipal-redesign :is(.nav-toggle, .site-header-edge-btn) {
-		padding-inline: 0.45rem;
-	}
-
-	.municipal-redesign .topbar__right {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4rem), 1fr));
-		gap: 0.35rem;
-	}
-
-	.municipal-redesign .topbar__right :is(.topbar__cta, .topbar__link) {
-		justify-content: flex-start;
-		overflow-wrap: anywhere;
-	}
-
-	.municipal-redesign .topbar__cta-icon {
-		display: none;
-	}
-
 	.municipal-home__intro {
 		padding-block: 2.15rem;
 	}
@@ -1642,7 +1314,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.municipal-redesign :is(.tramites-card, .site-nav a, .site-nav .sub-menu, .site-header-search-panel) {
+	.municipal-redesign .tramites-card {
 		transition: none;
 	}
 }
