@@ -1,0 +1,19 @@
+{
+  "wordpress": "6.9.1",
+  "php_runtime": "8.2.30",
+  "database": "8.0.45",
+  "php_development": "8.5.7",
+  "node": "v25.9.0",
+  "python": "Python 3.12.2",
+  "images": {
+    "wordpress": {
+      "image_id": "sha256:bb4b56895aa3afd18788951b09279ecf7a81bc9e64ed33ae304810f10742521f",
+      "reference": "wordpress@sha256:bb4b56895aa3afd18788951b09279ecf7a81bc9e64ed33ae304810f10742521f"
+    },
+    "database": {
+      "image_id": "sha256:99d774bf02a48a1bb1c599920d2571946d31e5940b854b02737d5e95c184358f",
+      "reference": "mysql@sha256:99d774bf02a48a1bb1c599920d2571946d31e5940b854b02737d5e95c184358f"
+    }
+  },
+  "scope": "Observed local versions. Hosting not contacted. Immutable references are optional reproduction inputs, not a recreation of the running stack."
+}
