@@ -9,16 +9,23 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Register the directory panel beside the existing municipal fields.
+ *
+ * @param WP_Post $post Current post.
  */
-function sitio_cero_add_directory_metabox() {
+function sitio_cero_add_directory_metabox( $post ) {
+	if ( 'direccion_municipal' !== $post->post_type && ! sitio_cero_is_legacy_directory_page( $post ) ) {
+		return;
+	}
+
 	add_meta_box(
 		'sitio_cero_directory',
 		__( 'Directorio municipal', 'sitio-cero' ),
 		'sitio_cero_render_directory_metabox',
-		'direccion_municipal'
+		$post->post_type
 	);
 }
 add_action( 'add_meta_boxes_direccion_municipal', 'sitio_cero_add_directory_metabox' );
+add_action( 'add_meta_boxes_page', 'sitio_cero_add_directory_metabox' );
 
 /**
  * Render the single topic selector and public search metadata.
@@ -189,6 +196,7 @@ function sitio_cero_save_directory_meta( $post_id ) {
 	}
 }
 add_action( 'save_post_direccion_municipal', 'sitio_cero_save_directory_meta' );
+add_action( 'save_post_page', 'sitio_cero_save_directory_meta' );
 
 /**
  * Allow the editorial team to save directory presentation through WordPress.

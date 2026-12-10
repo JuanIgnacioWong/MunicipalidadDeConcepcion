@@ -9,7 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 global $wp_query;
 
-$presentation = sitio_cero_get_directory_presentation();
+$presentation    = sitio_cero_get_directory_presentation();
+$directory_posts = sitio_cero_get_directory_archive_posts( $wp_query->posts );
+$delegations     = sitio_cero_get_directory_delegations();
 get_header();
 ?>
 
@@ -22,11 +24,23 @@ get_header();
 		'template-parts/municipal-directory',
 		null,
 		array(
-			'entries'      => sitio_cero_get_directory_entries( $wp_query->posts ),
+			'entries'      => sitio_cero_get_directory_entries( $directory_posts ),
 			'presentation' => $presentation,
 		)
 	);
 	?>
+	<?php if ( $delegations ) : ?>
+		<section class="section" aria-labelledby="municipal-delegations">
+			<header class="section__header">
+				<h2 id="municipal-delegations"><?php esc_html_e( 'Delegaciones Municipales', 'sitio-cero' ); ?></h2>
+			</header>
+			<ul>
+				<?php foreach ( $delegations as $delegation ) : ?>
+					<li><a href="<?php echo esc_url( get_permalink( $delegation ) ); ?>"><?php echo esc_html( get_the_title( $delegation ) ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
+	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>

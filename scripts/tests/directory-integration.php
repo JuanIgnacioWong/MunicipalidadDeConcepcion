@@ -148,4 +148,45 @@ foreach ( sitio_cero_get_directory_entries( $archive->posts ) as $entry ) {
 	directory_check( get_permalink( $entry['id'] ) === $entry['url'], 'Directory permalink differs from WordPress.' );
 }
 
-echo "PASS: editor and subscriber permissions, scalar topic, bulk assignment, editorial metadata, and all 19 public permalinks.\n";
+$legacy_secretary = directory_fixture(
+	'Secretaría Municipal histórica',
+	'publish',
+	array(
+		'post_type' => 'page',
+		'post_name' => 'secretaria-municipal-2',
+	)
+);
+$native_secretary = directory_fixture( 'Secretaría Municipal duplicada', 'publish', array( 'post_name' => 'secretaria-municipal-2' ) );
+$ordinary_page    = directory_fixture( 'Página ajena al directorio', 'publish', array( 'post_type' => 'page' ) );
+$root_page        = directory_fixture( 'Página histórica del directorio', 'publish', array( 'post_type' => 'page', 'post_name' => 'direcciones-municipales' ) );
+$delegation       = directory_fixture(
+	'Delegación Municipal Collao',
+	'publish',
+	array(
+		'post_type'   => 'page',
+		'post_name'   => 'delegacion-municipal-collao',
+		'post_parent' => $root_page,
+	)
+);
+
+$combined = sitio_cero_get_directory_archive_posts( array( get_post( $native_secretary ) ) );
+directory_check( array( $legacy_secretary ) === wp_list_pluck( $combined, 'ID' ), 'The public page must win over the duplicate CPT and exclude ordinary pages.' );
+directory_check( array( $delegation ) === array_values( wp_list_pluck( sitio_cero_get_directory_delegations(), 'ID' ) ), 'Delegations must stay separate.' );
+
+$GLOBALS['wp']->request = 'direcciones-municipales/delegacion-municipal-collao';
+$cpt_request            = array(
+	'direccion_municipal' => 'delegacion-municipal-collao',
+	'post_type'           => 'direccion_municipal',
+	'name'                => 'delegacion-municipal-collao',
+);
+directory_check( array( 'page_id' => $delegation ) === sitio_cero_resolve_directory_delegation( $cpt_request ), 'The nested delegation lost its page route.' );
+$GLOBALS['wp']->request = 'direcciones-municipales/otra-direccion';
+directory_check( $cpt_request === sitio_cero_resolve_directory_delegation( $cpt_request ), 'The delegation resolver affected an unrelated route.' );
+
+wp_set_current_user( $editor_id );
+$save( $legacy_secretary, (string) $topic_ids[2], 'Secretaría Municipal' );
+directory_check( array( 'Gestión municipal' ) === $topic_names( $legacy_secretary ), 'An editor could not classify the historic page.' );
+$save( $ordinary_page, (string) $topic_ids[2], 'Página ajena' );
+directory_check( array() === $topic_names( $ordinary_page ), 'Directory editing must reject ordinary pages.' );
+
+echo "PASS: directory permissions, 19 native permalinks, legacy pages, and delegation routes.\n";

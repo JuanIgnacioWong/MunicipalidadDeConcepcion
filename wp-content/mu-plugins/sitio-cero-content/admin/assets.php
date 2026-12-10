@@ -273,7 +273,7 @@ function sitio_cero_enqueue_direccion_municipal_admin_assets( $hook_suffix ) {
 	}
 
 	$screen = get_current_screen();
-	if ( ! $screen || 'direccion_municipal' !== $screen->post_type ) {
+	if ( ! $screen || ( 'direccion_municipal' !== $screen->post_type && ! sitio_cero_is_legacy_directory_page( get_post() ) ) ) {
 		return;
 	}
 

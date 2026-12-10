@@ -81,9 +81,11 @@ function sitio_cero_validate_editor_request( $callback, $post_id ) {
 	if ( ! isset( $handlers[ $callback ] ) || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 		return false;
 	}
-	$handler = $handlers[ $callback ];
-	$types   = '*seo' === $handler['post_type'] ? sitio_cero_get_seo_supported_post_types() : array( $handler['post_type'] );
-	if ( ! in_array( get_post_type( $post_id ), $types, true ) || ! isset( $_POST[ $handler['nonce'] ] ) || ! is_string( $_POST[ $handler['nonce'] ] ) || ! wp_verify_nonce( wp_unslash( $_POST[ $handler['nonce'] ] ), $handler['nonce_action'] ) ) {
+	$handler     = $handlers[ $callback ];
+	$types       = '*seo' === $handler['post_type'] ? sitio_cero_get_seo_supported_post_types() : array( $handler['post_type'] );
+	$is_eligible = in_array( get_post_type( $post_id ), $types, true )
+		|| ( ! empty( $handler['allow_legacy_directory_page'] ) && sitio_cero_is_legacy_directory_page( get_post( $post_id ) ) );
+	if ( ! $is_eligible || ! isset( $_POST[ $handler['nonce'] ] ) || ! is_string( $_POST[ $handler['nonce'] ] ) || ! wp_verify_nonce( wp_unslash( $_POST[ $handler['nonce'] ] ), $handler['nonce_action'] ) ) {
 		return false;
 	}
 	foreach ( $handler['fields'] as $name => $field ) {

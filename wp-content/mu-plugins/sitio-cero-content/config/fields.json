@@ -604,6 +604,7 @@
     },
     "sitio_cero_save_directory_meta": {
       "post_type": "direccion_municipal",
+      "allow_legacy_directory_page": true,
       "nonce": "sitio_cero_directory_nonce",
       "nonce_action": "sitio_cero_save_directory_meta",
       "fields": {
@@ -2478,7 +2479,7 @@
       "output_context": "structured"
     },
     "sitio_cero_directory_name": {
-      "post_types": [ "direccion_municipal" ],
+      "post_types": [ "direccion_municipal", "page" ],
       "schema": { "kind": "text" },
       "type": "string",
       "single": true,
@@ -2487,7 +2488,7 @@
       "output_context": "text"
     },
     "sitio_cero_directory_acronyms": {
-      "post_types": [ "direccion_municipal" ],
+      "post_types": [ "direccion_municipal", "page" ],
       "schema": { "kind": "text" },
       "type": "string",
       "single": true,
@@ -2496,7 +2497,7 @@
       "output_context": "text"
     },
     "sitio_cero_directory_icon": {
-      "post_types": [ "direccion_municipal" ],
+      "post_types": [ "direccion_municipal", "page" ],
       "schema": { "kind": "text" },
       "type": "string",
       "single": true,
@@ -2505,7 +2506,7 @@
       "output_context": "internal"
     },
     "sitio_cero_directory_keywords": {
-      "post_types": [ "direccion_municipal" ],
+      "post_types": [ "direccion_municipal", "page" ],
       "schema": { "kind": "textarea" },
       "type": "string",
       "single": true,
@@ -3223,6 +3224,7 @@
     "model/tramites",
     "model/post-types",
     "model/directory",
+    "model/directory-legacy",
     "model/initial-content",
     "model/installation",
     "model/metadata",

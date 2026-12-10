@@ -50,7 +50,7 @@ function sitio_cero_get_directory_presentation() {
 function sitio_cero_register_directory_topics() {
 	register_taxonomy(
 		'direccion_tema',
-		'direccion_municipal',
+		array( 'direccion_municipal', 'page' ),
 		array(
 			'labels'             => array(
 				'name'          => __( 'Temas del directorio', 'sitio-cero' ),
@@ -73,6 +73,17 @@ function sitio_cero_register_directory_topics() {
 	);
 }
 add_action( 'init', 'sitio_cero_register_directory_topics' );
+
+/**
+ * Keep the directory taxonomy out of the generic Pages table.
+ *
+ * @param string[] $taxonomies Taxonomy columns for Pages.
+ * @return string[] Taxonomy columns.
+ */
+function sitio_cero_filter_page_taxonomy_columns( $taxonomies ) {
+	return array_diff( $taxonomies, array( 'direccion_tema' ) );
+}
+add_filter( 'manage_taxonomies_for_page_columns', 'sitio_cero_filter_page_taxonomy_columns' );
 
 /**
  * Keep the first submitted topic when a bulk assignment or append uses WordPress APIs.
