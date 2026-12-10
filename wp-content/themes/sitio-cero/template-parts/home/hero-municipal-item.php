@@ -28,7 +28,11 @@ if ( $item['image_id'] ) {
 }
 ?>
 
-<article class="<?php echo esc_attr( $class ); ?>"<?php if ( $position ) : ?> role="group" aria-roledescription="<?php esc_attr_e( 'diapositiva', 'sitio-cero' ); ?>" aria-label="<?php echo esc_attr( $position ); ?>"<?php endif; ?>>
+<article class="<?php echo esc_attr( $class ); ?>"
+	<?php if ( $position ) : ?>
+		role="group" aria-roledescription="<?php esc_attr_e( 'diapositiva', 'sitio-cero' ); ?>" aria-label="<?php echo esc_attr( $position ); ?>"
+	<?php endif; ?>
+>
 	<?php if ( $image ) : ?>
 		<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated and escaped by wp_get_attachment_image(). ?>
 	<?php elseif ( $is_slide ) : ?>

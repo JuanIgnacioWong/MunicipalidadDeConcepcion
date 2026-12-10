@@ -10,6 +10,11 @@ defined( 'ABSPATH' ) || exit;
 const SITIO_CERO_HERO_PRINCIPAL_OPTION = 'sitio_cero_hero_principal';
 const SITIO_CERO_HERO_PRINCIPAL_ANCHOR = 'Hero-principal';
 
+/**
+ * Return the default Hero Principal text, anchor and image settings.
+ *
+ * @return array Default hero settings.
+ */
 function sitio_cero_hero_principal_defaults() {
 	return array(
 		'anchor_id'          => SITIO_CERO_HERO_PRINCIPAL_ANCHOR,
@@ -25,6 +30,11 @@ function sitio_cero_hero_principal_defaults() {
 	);
 }
 
+/**
+ * Return the saved Hero Principal settings with defaults for missing fields.
+ *
+ * @return array Effective hero settings.
+ */
 function sitio_cero_get_hero_principal() {
 	$defaults = sitio_cero_hero_principal_defaults();
 	$saved    = get_option( SITIO_CERO_HERO_PRINCIPAL_OPTION );

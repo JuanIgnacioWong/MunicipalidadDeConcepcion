@@ -8,9 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $is_municipal_home = is_front_page();
-$is_participation   = is_singular( 'participacion_c' );
-$use_redesign       = $is_municipal_home || $is_participation;
-$page_classes       = $use_redesign ? array( 'municipal-redesign' ) : array();
+$is_participation  = is_singular( 'participacion_c' );
+$use_redesign      = $is_municipal_home || $is_participation;
+$page_classes      = $use_redesign ? array( 'municipal-redesign' ) : array();
 if ( $is_municipal_home ) {
 	$page_classes[] = 'municipal-home-page';
 }
@@ -155,7 +155,11 @@ if ( ! $is_participation && function_exists( 'sitio_cero_render_breadcrumbs' ) )
 			<?php esc_html_e( 'Menú', 'sitio-cero' ); ?>
 		</button>
 
-		<nav id="menu-principal" class="site-nav" aria-label="<?php esc_attr_e( 'Menú principal', 'sitio-cero' ); ?>" data-submenu-label="<?php esc_attr_e( /* translators: %s: parent menu item. */ 'Opciones de %s', 'sitio-cero' ); ?>">
+		<?php
+		/* translators: %s: parent menu item. */
+		$submenu_label = __( 'Opciones de %s', 'sitio-cero' );
+		?>
+		<nav id="menu-principal" class="site-nav" aria-label="<?php esc_attr_e( 'Menú principal', 'sitio-cero' ); ?>" data-submenu-label="<?php echo esc_attr( $submenu_label ); ?>">
 			<?php
 			wp_nav_menu(
 				array(

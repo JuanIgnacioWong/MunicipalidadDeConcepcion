@@ -20,12 +20,16 @@ $file_formats = array(
 <ul class="participation-links<?php echo $is_index ? ' participation-links--index' : ''; ?>" role="list">
 	<?php foreach ( $args['items'] as $item ) : ?>
 		<?php
-		$path      = (string) wp_parse_url( $item['url'], PHP_URL_PATH );
-		$extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+		$file_path = (string) wp_parse_url( $item['url'], PHP_URL_PATH );
+		$extension = strtolower( pathinfo( $file_path, PATHINFO_EXTENSION ) );
 		$format    = $is_index ? '' : ( $file_formats[ $extension ] ?? '' );
 		?>
 		<li>
-			<a class="participation-link" href="<?php echo esc_url( $item['url'] ); ?>"<?php if ( $item['new_tab'] ) : ?> target="_blank" rel="noopener"<?php endif; ?>>
+			<a class="participation-link" href="<?php echo esc_url( $item['url'] ); ?>"
+				<?php if ( $item['new_tab'] ) : ?>
+					target="_blank" rel="noopener"
+				<?php endif; ?>
+			>
 				<span class="participation-link__text">
 					<?php echo esc_html( $item['label'] ); ?>
 					<?php if ( $format ) : ?>

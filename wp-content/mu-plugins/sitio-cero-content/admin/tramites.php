@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_filter( 'option_page_capability_sitio_cero_home_tramites', 'sitio_cero_hero_municipal_capability' );
 
+/** Register the Trámites y Servicios settings screen. */
 function sitio_cero_tramites_admin_menu() {
 	$screen = add_submenu_page(
 		'sitio-cero-hero-municipal',
@@ -24,6 +25,7 @@ function sitio_cero_tramites_admin_menu() {
 }
 add_action( 'admin_menu', 'sitio_cero_tramites_admin_menu', 20 );
 
+/** Register the postboxes and editor assets for Trámites y Servicios. */
 function sitio_cero_tramites_prepare_editor() {
 	$screen = get_current_screen();
 	add_meta_box(
@@ -42,6 +44,7 @@ function sitio_cero_tramites_prepare_editor() {
 	wp_add_inline_script( 'postbox', 'jQuery(function () { postboxes.add_postbox_toggles(pagenow); });' );
 }
 
+/** Register the Trámites y Servicios option and its sanitizer. */
 function sitio_cero_tramites_register_settings() {
 	register_setting(
 		SITIO_CERO_TRAMITES_OPTION,
@@ -54,6 +57,12 @@ function sitio_cero_tramites_register_settings() {
 }
 add_action( 'admin_init', 'sitio_cero_tramites_register_settings' );
 
+/**
+ * Validate the section text, anchor and menu assignments.
+ *
+ * @param mixed $input Submitted section settings.
+ * @return array|false Validated settings or the previous stored value.
+ */
 function sitio_cero_tramites_sanitize( $input ) {
 	$input    = is_array( $input ) ? $input : array();
 	$settings = sitio_cero_get_tramites_settings();
@@ -92,6 +101,7 @@ function sitio_cero_tramites_sanitize( $input ) {
 	return $settings;
 }
 
+/** Render the Trámites y Servicios settings page for authorized editors. */
 function sitio_cero_tramites_admin_page() {
 	if ( ! current_user_can( sitio_cero_hero_municipal_capability() ) ) {
 		return;
@@ -115,6 +125,11 @@ function sitio_cero_tramites_admin_page() {
 	<?php
 }
 
+/**
+ * Render the text and anchor controls for Trámites y Servicios.
+ *
+ * @param array $settings Current section settings.
+ */
 function sitio_cero_tramites_text_metabox( $settings ) {
 	$fields = array(
 		'title'                => __( 'Título de la sección', 'sitio-cero' ),
@@ -154,6 +169,11 @@ function sitio_cero_tramites_text_metabox( $settings ) {
 	<?php
 }
 
+/**
+ * Render the menu selectors and show their effective assignments.
+ *
+ * @param array $settings Current section settings.
+ */
 function sitio_cero_tramites_menus_metabox( $settings ) {
 	$labels    = array(
 		'tramites_hero' => __( 'Menú de tarjetas', 'sitio-cero' ),
@@ -171,7 +191,7 @@ function sitio_cero_tramites_menus_metabox( $settings ) {
 			$selected = wp_get_nav_menu_object( (int) $settings[ $location ] );
 			$default  = wp_get_nav_menu_object( (int) ( $locations[ $location ] ?? 0 ) );
 			$menu_id  = $selected ? $selected->term_id : 0;
-			$active   = $selected ?: $default;
+			$active   = $selected ? $selected : $default;
 			?>
 			<tr>
 				<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label></th>

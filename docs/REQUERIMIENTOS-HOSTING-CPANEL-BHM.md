@@ -240,4 +240,3 @@ La compatibilidad no debe declararse solo por disponer de cPanel. Antes de cambi
 - [Configuración de servidor de WordPress](https://developer.wordpress.org/advanced-administration/server/)
 - [Git Version Control de cPanel](https://docs.cpanel.net/cpanel/files/git-version-control/)
 - [Guía de despliegue Git de cPanel](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-deployment/)
-

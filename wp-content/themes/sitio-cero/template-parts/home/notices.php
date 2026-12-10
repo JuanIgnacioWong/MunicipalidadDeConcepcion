@@ -8,7 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 
 // The carousel handles paging while the collection helper retains the editorial order.
-$all_pages        = array( 'nopaging' => true, 'paged' => 1, 'no_found_rows' => true );
+$all_pages        = array(
+	'nopaging'      => true,
+	'paged'         => 1,
+	'no_found_rows' => true,
+);
 $notices          = sitio_cero_collection_query( 'aviso', 'avisos_pagina', 4, $all_pages )->posts;
 $links            = sitio_cero_collection_query( 'aviso_grilla', 'grilla_pagina', 8, $all_pages )->posts;
 $items            = array_merge( $notices, $links );
@@ -32,7 +36,11 @@ $initial_index    = $links && $links_page > 1
 		<?php endif; ?>
 
 		<?php if ( $items ) : ?>
-			<div<?php if ( $multiple ) : ?> data-notices-carousel role="region" aria-roledescription="<?php esc_attr_e( 'carrusel', 'sitio-cero' ); ?>" aria-label="<?php esc_attr_e( 'Avisos publicados', 'sitio-cero' ); ?>"<?php endif; ?>>
+			<div
+				<?php if ( $multiple ) : ?>
+					data-notices-carousel role="region" aria-roledescription="<?php esc_attr_e( 'carrusel', 'sitio-cero' ); ?>" aria-label="<?php esc_attr_e( 'Avisos publicados', 'sitio-cero' ); ?>"
+				<?php endif; ?>
+			>
 				<div class="notices-carousel__stage">
 					<?php if ( $multiple ) : ?>
 						<button class="notices-carousel__arrow notices-carousel__arrow--prev" type="button" data-notices-step="-1" aria-controls="avisos-carrusel" aria-label="<?php esc_attr_e( 'Anterior aviso', 'sitio-cero' ); ?>" hidden>
@@ -43,14 +51,18 @@ $initial_index    = $links && $links_page > 1
 						</button>
 					<?php endif; ?>
 
-					<div class="notices-carousel__track" id="avisos-carrusel" data-notices-initial="<?php echo esc_attr( $initial_index ); ?>"<?php if ( $multiple ) : ?> tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Desplazamiento de avisos', 'sitio-cero' ); ?>"<?php endif; ?>>
+					<div class="notices-carousel__track" id="avisos-carrusel" data-notices-initial="<?php echo esc_attr( $initial_index ); ?>"
+						<?php if ( $multiple ) : ?>
+							tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Desplazamiento de avisos', 'sitio-cero' ); ?>"
+						<?php endif; ?>
+					>
 						<?php foreach ( $items as $index => $item ) : ?>
 							<?php
 							get_template_part(
 								'template-parts/home/notice-card',
 								null,
 								array(
-									'notice'          => $item,
+									'notice'         => $item,
 									'is_grid_anchor' => $index === $first_link_index,
 								)
 							);

@@ -10,8 +10,8 @@ defined( 'ABSPATH' ) || exit;
 $notice       = $args['notice'];
 $grid_item    = 'aviso_grilla' === $notice->post_type;
 $notice_id    = $notice->ID;
-$title        = wp_strip_all_tags( get_the_title( $notice ) );
-$title        = '' !== $title ? $title : __( 'Aviso municipal', 'sitio-cero' );
+$notice_title = wp_strip_all_tags( get_the_title( $notice ) );
+$notice_title = '' !== $notice_title ? $notice_title : __( 'Aviso municipal', 'sitio-cero' );
 $excerpt      = post_password_required( $notice ) ? '' : wp_strip_all_tags( $notice->post_excerpt, true );
 $url          = $grid_item ? sitio_cero_get_aviso_grilla_target_url( $notice_id ) : get_permalink( $notice );
 $url          = esc_url( $url );
@@ -32,7 +32,7 @@ if ( ! $prefer_text ) {
 		false,
 		array(
 			'class'    => 'notices-carousel__image',
-			'alt'      => $alt ?: $title,
+			'alt'      => $alt ? $alt : $notice_title,
 			'loading'  => 'lazy',
 			'decoding' => 'async',
 			'sizes'    => $sizes,
@@ -54,7 +54,7 @@ if ( ! $prefer_text ) {
 }
 $has_image      = $image || $image_url;
 $card_class     = $has_image ? 'notices-carousel__card--image' : 'notices-carousel__card--text';
-$description    = implode( ' ', array_unique( array_filter( array( $alt !== $title ? $alt : '', $excerpt ) ) ) );
+$description    = implode( ' ', array_unique( array_filter( array( $alt !== $notice_title ? $alt : '', $excerpt ) ) ) );
 $description_id = 'aviso-descripcion-' . $notice_id;
 ?>
 
@@ -64,7 +64,11 @@ $description_id = 'aviso-descripcion-' . $notice_id;
 	<?php endif; ?>
 
 	<?php if ( $linked ) : ?>
-		<a class="notices-carousel__surface" href="<?php echo $url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped before checking whether the URL is usable. ?>" aria-label="<?php echo esc_attr( $title ); ?>"<?php if ( $has_image && $description ) : ?> aria-describedby="<?php echo esc_attr( $description_id ); ?>"<?php endif; ?>>
+		<a class="notices-carousel__surface" href="<?php echo $url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped before checking whether the URL is usable. ?>" aria-label="<?php echo esc_attr( $notice_title ); ?>"
+			<?php if ( $has_image && $description ) : ?>
+				aria-describedby="<?php echo esc_attr( $description_id ); ?>"
+			<?php endif; ?>
+		>
 	<?php else : ?>
 		<div class="notices-carousel__surface">
 	<?php endif; ?>
@@ -74,7 +78,7 @@ $description_id = 'aviso-descripcion-' . $notice_id;
 			<?php if ( $image ) : ?>
 				<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated and escaped by wp_get_attachment_image(). ?>
 			<?php else : ?>
-				<img class="notices-carousel__image" src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" decoding="async">
+				<img class="notices-carousel__image" src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $notice_title ); ?>" loading="lazy" decoding="async">
 			<?php endif; ?>
 			<?php if ( $alternate ) : ?>
 				<img class="notices-carousel__image notices-carousel__image--alternate" src="<?php echo esc_url( $alternate ); ?>" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -84,7 +88,7 @@ $description_id = 'aviso-descripcion-' . $notice_id;
 			<span class="screen-reader-text" id="<?php echo esc_attr( $description_id ); ?>"><?php echo esc_html( $description ); ?></span>
 		<?php endif; ?>
 	<?php else : ?>
-		<h3 class="notices-carousel__title"><?php echo esc_html( $title ); ?></h3>
+		<h3 class="notices-carousel__title"><?php echo esc_html( $notice_title ); ?></h3>
 		<?php if ( $excerpt ) : ?>
 			<p class="notices-carousel__description"><?php echo esc_html( $excerpt ); ?></p>
 		<?php endif; ?>

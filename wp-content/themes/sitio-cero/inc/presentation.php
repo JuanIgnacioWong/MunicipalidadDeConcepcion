@@ -343,8 +343,8 @@ function sitio_cero_temas_ciudadanos_menu_fallback( $args = array() ) {
 }
 
 function sitio_cero_public_menu_links( $items, $args ) {
-	$location       = $args->theme_location ?? '';
-	$home_locations = array( 'tramites_hero', 'tramites_grid', 'hero_info', 'temas_ciudadanos' );
+	$location        = $args->theme_location ?? '';
+	$home_locations  = array( 'tramites_hero', 'tramites_grid', 'hero_info', 'temas_ciudadanos' );
 	$is_service_menu = in_array( $location, $home_locations, true );
 	if ( 'primary' !== $location && ( ! is_front_page() || ! $is_service_menu ) ) {
 		return $items;
@@ -404,9 +404,9 @@ function sitio_cero_get_participacion_public_links( $items ) {
 		}
 
 		$links[] = array(
-			'label'     => $label,
-			'url'       => $url,
-			'new_tab'   => '_blank' === ( $item['target'] ?? '' ),
+			'label'   => $label,
+			'url'     => $url,
+			'new_tab' => '_blank' === ( $item['target'] ?? '' ),
 		);
 	}
 
@@ -712,6 +712,12 @@ function sitio_cero_get_tramites_icon_svg_map() {
 	);
 }
 
+/**
+ * Return trusted icon markup for a known services icon.
+ *
+ * @param string $icon_key Icon identifier.
+ * @return string Icon markup, or an empty string for an unknown icon.
+ */
 function sitio_cero_get_tramites_icon_svg( $icon_key ) {
 	$icon_key = strtolower( trim( (string) $icon_key ) );
 	$icons    = sitio_cero_get_tramites_icon_svg_map();
@@ -721,6 +727,13 @@ function sitio_cero_get_tramites_icon_svg( $icon_key ) {
 	return $icons[ $icon_key ];
 }
 
+/**
+ * Render the icon and formatted label for a service link.
+ *
+ * @param string $label       Service label.
+ * @param string $icon_markup Trusted icon markup, or an empty string to use the default icon.
+ * @return string Service tile HTML.
+ */
 function sitio_cero_service_tile_content( $label, $icon_markup = '' ) {
 	if ( '' === $icon_markup ) {
 		$icon_markup = '<span class="municipal-service-tile__icon municipal-service-tile__icon--google material-symbols-rounded" aria-hidden="true">description</span>';
@@ -802,13 +815,36 @@ if ( ! class_exists( 'Sitio_Cero_Tramites_Hero_Menu_Walker' ) ) {
 
 		public const TILE_LIMIT = 8;
 
+		/**
+		 * Number of top-level tiles rendered in the current walk.
+		 *
+		 * @var int
+		 */
 		private $tiles_rendered = 0;
 
+		/**
+		 * Render the menu with a fresh top-level tile count.
+		 *
+		 * @param array $elements  Menu items to walk.
+		 * @param int   $max_depth Maximum depth to render.
+		 * @param mixed ...$args   Extra arguments from the walker.
+		 * @return string Menu markup.
+		 */
 		public function walk( $elements, $max_depth, ...$args ) {
 			$this->tiles_rendered = 0;
 			return parent::walk( $elements, $max_depth, ...$args );
 		}
 
+		/**
+		 * Render a menu item if it fits within the top-level tile limit.
+		 *
+		 * @param object $element           Menu item being visited.
+		 * @param array  $children_elements Menu items grouped by parent.
+		 * @param int    $max_depth         Maximum depth to render.
+		 * @param int    $depth             Current menu depth.
+		 * @param array  $args              Arguments from the walker.
+		 * @param string $output            Accumulated menu markup.
+		 */
 		public function display_element( $element, &$children_elements, $max_depth, $depth, $args, &$output ) {
 			if ( 0 === $depth ) {
 				if ( $this->tiles_rendered >= self::TILE_LIMIT ) {
@@ -820,6 +856,15 @@ if ( ! class_exists( 'Sitio_Cero_Tramites_Hero_Menu_Walker' ) ) {
 			parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
 		}
 
+		/**
+		 * Append the opening list item and its service tile.
+		 *
+		 * @param string   $output      Accumulated menu markup.
+		 * @param WP_Post  $data_object Menu item being rendered.
+		 * @param int      $depth       Current menu depth.
+		 * @param stdClass $args        Menu rendering arguments.
+		 * @param int      $id          Current item ID passed by the walker.
+		 */
 		public function start_el( &$output, $data_object, $depth = 0, $args = null, $id = 0 ) {
 			if ( ! $data_object instanceof WP_Post ) {
 				return;

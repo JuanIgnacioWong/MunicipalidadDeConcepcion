@@ -2453,6 +2453,11 @@ function sitio_cero_add_agenda_canal_metaboxes() {
 }
 add_action( 'add_meta_boxes', 'sitio_cero_add_agenda_canal_metaboxes' );
 
+/**
+ * Render the Agenda y Canales fields and their form markers.
+ *
+ * @param WP_Post $post Agenda y Canales post.
+ */
 function sitio_cero_render_agenda_canal_metabox( $post ) {
 	wp_nonce_field( 'sitio_cero_save_agenda_canal_meta', 'sitio_cero_agenda_canal_meta_nonce' );
 	sitio_cero_form_marker( 'sitio_cero_agenda_fields_present' );

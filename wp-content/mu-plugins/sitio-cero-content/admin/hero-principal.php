@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_filter( 'option_page_capability_sitio_cero_hero_principal', 'sitio_cero_hero_municipal_capability' );
 
+/** Register the Hero Principal settings screen. */
 function sitio_cero_hero_principal_admin_menu() {
 	$screen = add_submenu_page(
 		'sitio-cero-hero-municipal',
@@ -25,6 +26,7 @@ function sitio_cero_hero_principal_admin_menu() {
 }
 add_action( 'admin_menu', 'sitio_cero_hero_principal_admin_menu', 20 );
 
+/** Prepare the settings screen and load its media picker. */
 function sitio_cero_hero_principal_prepare_editor() {
 	add_meta_box(
 		'sitio-cero-hero-principal-content',
@@ -38,6 +40,7 @@ function sitio_cero_hero_principal_prepare_editor() {
 	wp_add_inline_script( 'postbox', 'jQuery(function () { postboxes.add_postbox_toggles(pagenow); });' );
 }
 
+/** Register the Hero Principal option and its sanitizer. */
 function sitio_cero_hero_principal_register_settings() {
 	register_setting(
 		SITIO_CERO_HERO_PRINCIPAL_OPTION,
@@ -50,10 +53,29 @@ function sitio_cero_hero_principal_register_settings() {
 }
 add_action( 'admin_init', 'sitio_cero_hero_principal_register_settings' );
 
+/**
+ * Check whether a homepage anchor would collide with another section.
+ *
+ * @param string $anchor         Proposed anchor.
+ * @param string $default_anchor Default anchor for this section.
+ * @param string $other_anchor   Configured anchor of the other editable section.
+ * @return bool Whether the anchor is reserved.
+ */
 function sitio_cero_home_anchor_is_reserved( $anchor, $default_anchor, $other_anchor ) {
 	$reserved = array(
-		'top', 'content', 'menu-principal', 'tramites', 'comunidad', 'hero-principal', 'hero-municipal', 'noticias',
-		'avisos', 'avisos-grilla', 'agenda', 'canales', 'servicios-municipales',
+		'top',
+		'content',
+		'menu-principal',
+		'tramites',
+		'comunidad',
+		'hero-principal',
+		'hero-municipal',
+		'noticias',
+		'avisos',
+		'avisos-grilla',
+		'agenda',
+		'canales',
+		'servicios-municipales',
 		strtolower( $other_anchor ),
 	);
 
@@ -65,6 +87,12 @@ function sitio_cero_home_anchor_is_reserved( $anchor, $default_anchor, $other_an
 	return in_array( $anchor, $reserved, true ) || preg_match( '/\A(?:municipal-home|site-header|menu-item|menu-quiero|hero-municipal|noticias-editorial|avisos)-/', $anchor );
 }
 
+/**
+ * Validate the hero and retain the saved values if the submission is invalid.
+ *
+ * @param mixed $input Submitted hero settings.
+ * @return array|false Validated settings or the previous stored value.
+ */
 function sitio_cero_hero_principal_sanitize( $input ) {
 	$input = is_array( $input ) ? $input : array();
 	$hero  = sitio_cero_hero_principal_defaults();
@@ -97,6 +125,7 @@ function sitio_cero_hero_principal_sanitize( $input ) {
 	return $hero;
 }
 
+/** Render the Hero Principal settings page for authorized editors. */
 function sitio_cero_hero_principal_admin_page() {
 	if ( ! current_user_can( sitio_cero_hero_municipal_capability() ) ) {
 		return;
@@ -120,6 +149,11 @@ function sitio_cero_hero_principal_admin_page() {
 	<?php
 }
 
+/**
+ * Render the editable hero text, photo and search settings.
+ *
+ * @param array $hero Current hero settings.
+ */
 function sitio_cero_hero_principal_metabox( $hero ) {
 	$fields = array(
 		'anchor_id'          => __( 'Ancla de la sección', 'sitio-cero' ),
@@ -142,11 +176,11 @@ function sitio_cero_hero_principal_metabox( $hero ) {
 	<table class="form-table" role="presentation">
 		<?php foreach ( $fields as $key => $label ) : ?>
 			<?php
-			$id            = 'hero-principal-' . $key;
-			$name          = SITIO_CERO_HERO_PRINCIPAL_OPTION . "[{$key}]";
-			$description   = isset( $help[ $key ] ) ? $id . '-description' : '';
-			$is_image      = 'image_id' === $key;
-			$is_required   = in_array( $key, array( 'anchor_id', 'title', 'search_label', 'search_button' ), true );
+			$id          = 'hero-principal-' . $key;
+			$name        = SITIO_CERO_HERO_PRINCIPAL_OPTION . "[{$key}]";
+			$description = isset( $help[ $key ] ) ? $id . '-description' : '';
+			$is_image    = 'image_id' === $key;
+			$is_required = in_array( $key, array( 'anchor_id', 'title', 'search_label', 'search_button' ), true );
 			?>
 			<tr>
 				<th scope="row">
@@ -166,9 +200,15 @@ function sitio_cero_hero_principal_metabox( $hero ) {
 							id="<?php echo esc_attr( $id ); ?>"
 							name="<?php echo esc_attr( $name ); ?>"
 							value="<?php echo esc_attr( $hero[ $key ] ); ?>"
-							<?php if ( $is_required ) : ?>required<?php endif; ?>
-							<?php if ( $description ) : ?>aria-describedby="<?php echo esc_attr( $description ); ?>"<?php endif; ?>
-							<?php if ( 'anchor_id' === $key ) : ?>pattern="[A-Za-z][A-Za-z0-9_\-]{0,79}" maxlength="80"<?php endif; ?>
+							<?php if ( $is_required ) : ?>
+								required
+							<?php endif; ?>
+							<?php if ( $description ) : ?>
+								aria-describedby="<?php echo esc_attr( $description ); ?>"
+							<?php endif; ?>
+							<?php if ( 'anchor_id' === $key ) : ?>
+								pattern="[A-Za-z][A-Za-z0-9_\-]{0,79}" maxlength="80"
+							<?php endif; ?>
 						>
 					<?php endif; ?>
 					<?php if ( $description ) : ?>
