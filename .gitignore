@@ -12,3 +12,5 @@ projects/*/.env.*
 # Common generated files
 node_modules/
 vendor/
+__pycache__/
+*.pyc
