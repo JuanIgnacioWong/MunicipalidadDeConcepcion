@@ -40,7 +40,8 @@ function sitio_cero_assets() {
 		wp_enqueue_style( 'dashicons' );
 	}
 	$montserrat_weights = is_front_page() ? '100;400;600;700' : '100;600;700';
-	wp_enqueue_style( 'sitio-cero-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@' . $montserrat_weights . '&family=Poppins:wght@100;300;700&family=Source+Sans+3:wght@400;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap', array(), null );
+	$news_font          = is_front_page() ? '&family=Raleway:wght@400' : '';
+	wp_enqueue_style( 'sitio-cero-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@' . $montserrat_weights . '&family=Poppins:wght@100;300;700' . $news_font . '&family=Source+Sans+3:wght@400;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap', array(), null );
 	wp_register_style( 'sitio-cero-material-symbols', false, array( 'sitio-cero-fonts' ), null );
 	wp_enqueue_style( 'sitio-cero-material-symbols' );
 
@@ -75,6 +76,30 @@ function sitio_cero_assets() {
 			(string) filemtime( get_theme_file_path( '/assets/js/participation.js' ) ),
 			true
 		);
+	}
+
+	if ( is_front_page() ) {
+		$news_style  = '/assets/css/news-editorial.css';
+		$news_script = '/assets/js/news-editorial.js';
+		wp_enqueue_style( 'sitio-cero-news-editorial', get_theme_file_uri( $news_style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $news_style ) ) );
+		wp_enqueue_script( 'sitio-cero-news-editorial', get_theme_file_uri( $news_script ), array( 'wp-i18n' ), (string) filemtime( get_theme_file_path( $news_script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+
+		$notices_style  = '/assets/css/notices-carousel.css';
+		$notices_script = '/assets/js/notices-carousel.js';
+		wp_enqueue_style( 'sitio-cero-notices-carousel', get_theme_file_uri( $notices_style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $notices_style ) ) );
+		wp_enqueue_script( 'sitio-cero-notices-carousel', get_theme_file_uri( $notices_script ), array( 'wp-i18n' ), (string) filemtime( get_theme_file_path( $notices_script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+
+	if ( is_front_page() && function_exists( 'sitio_cero_get_hero_municipal' ) ) {
+		$hero_municipal = sitio_cero_get_hero_municipal();
+		if ( $hero_municipal['enabled'] ) {
+			$style = '/assets/css/hero-municipal.css';
+			wp_enqueue_style( 'sitio-cero-hero-municipal', get_theme_file_uri( $style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $style ) ) );
+			if ( count( $hero_municipal['slides'] ) > 1 ) {
+				$script = '/assets/js/hero-municipal.js';
+				wp_enqueue_script( 'sitio-cero-hero-municipal', get_theme_file_uri( $script ), array(), (string) filemtime( get_theme_file_path( $script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			}
+		}
 	}
 
 	$logo_height_desktop = sitio_cero_sanitize_logo_height( get_theme_mod( 'sitio_cero_brand_logo_height_desktop', 102 ) );

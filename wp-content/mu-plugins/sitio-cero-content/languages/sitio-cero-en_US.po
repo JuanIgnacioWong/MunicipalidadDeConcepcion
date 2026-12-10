@@ -3244,14 +3244,6 @@ msgstr ""
 msgid "Volver arriba"
 msgstr "Back to top"
 
-#: themes/sitio-cero/front-page.php:37
-msgid "Destacados municipales"
-msgstr "Municipal highlights"
-
-#: themes/sitio-cero/front-page.php:39
-msgid "destacados"
-msgstr "highlights"
-
 #: themes/sitio-cero/front-page.php:40
 msgid "Navegación del hero"
 msgstr "Highlights navigation"
@@ -3280,10 +3272,6 @@ msgstr ""
 
 #: themes/sitio-cero/front-page.php:140
 msgid "Información"
-msgstr ""
-
-#: themes/sitio-cero/front-page.php:163
-msgid "Más destacados"
 msgstr ""
 
 #: themes/sitio-cero/front-page.php:182
