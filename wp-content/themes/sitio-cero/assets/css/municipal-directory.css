@@ -1,0 +1,209 @@
+.municipal-directory {
+	--directory-blue: var(--municipal-blue);
+	--directory-border: var(--municipal-line);
+}
+
+.municipal-directory [hidden] {
+	display: none !important;
+}
+
+.municipal-directory__controls {
+	display: grid;
+	gap: 1rem;
+	padding: clamp(0.75rem, 2.5vw, 1.25rem);
+	background: var(--municipal-tint);
+	border: 1px solid var(--directory-border);
+	border-radius: var(--municipal-radius);
+}
+
+@media (scripting: enabled) {
+	/* Reserve the controls' space while the deferred script initializes. */
+	.municipal-directory__controls[hidden] {
+		display: grid !important;
+		visibility: hidden;
+	}
+}
+
+.municipal-directory__views,
+.municipal-directory__search-field,
+.municipal-directory__letters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.municipal-directory :is(button, .municipal-directory__letters a) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 2.75rem;
+	min-inline-size: 2.75rem;
+	padding: 0.4rem 0.8rem;
+	border: 1px solid var(--directory-blue);
+	border-radius: 0.45rem;
+	background: var(--color-white);
+	color: var(--directory-blue);
+	font: inherit;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.municipal-directory button[aria-pressed='true'] {
+	background: var(--directory-blue);
+	color: var(--color-white);
+	box-shadow: inset 0 -0.2rem var(--municipal-yellow);
+}
+
+.municipal-directory :is(button:not([aria-pressed='true']), .municipal-directory__letters a):hover {
+	background: var(--municipal-accent);
+}
+
+.municipal-directory :is(a, button, input, summary, h2):focus-visible {
+	outline: 3px solid var(--directory-blue);
+	outline-offset: 3px;
+}
+
+.municipal-directory__search label {
+	display: block;
+	margin-block-end: 0.3rem;
+	font-weight: 700;
+}
+
+.municipal-directory__search input {
+	flex: 1 1 13rem;
+	min-inline-size: 0;
+	min-block-size: 2.75rem;
+	padding: 0.45rem 0.75rem;
+	border: 1px solid var(--color-muted);
+	border-radius: 0.45rem;
+	background: var(--color-white);
+	color: var(--color-ink);
+	font: inherit;
+}
+
+.municipal-directory__count {
+	margin-block: 1rem;
+	color: var(--color-muted);
+	font-weight: 700;
+}
+
+.municipal-directory__list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.municipal-directory[data-view='cards'] .municipal-directory__list {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+}
+
+.municipal-directory__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	block-size: 100%;
+	padding: clamp(0.75rem, 2vw, 1.15rem);
+	border: 1px solid var(--directory-border);
+	border-radius: var(--municipal-radius);
+	background: var(--color-white);
+	color: var(--color-ink);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.municipal-directory__card:is(:hover, :focus-within) {
+	border-color: var(--directory-blue);
+}
+
+.municipal-directory__name {
+	color: var(--directory-blue);
+	font-family: 'Montserrat', 'Segoe UI', sans-serif;
+	font-size: 1rem;
+	line-height: 1.35;
+	text-decoration: underline;
+	text-underline-offset: 0.16em;
+}
+
+.municipal-directory__name::after {
+	position: absolute;
+	inset: 0;
+	content: '';
+}
+
+.municipal-directory[data-view='cards'] .municipal-directory__name {
+	font-weight: 400;
+	text-transform: uppercase;
+}
+
+.municipal-directory[data-view='cards'] .municipal-directory__name strong {
+	font-weight: 700;
+}
+
+.municipal-directory:not([data-view='cards']) .municipal-directory__name {
+	font-weight: 700;
+}
+
+.municipal-directory__description {
+	font-family: 'Raleway', 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+.municipal-directory__topic-label {
+	margin-block-start: auto;
+	color: var(--color-muted);
+	font-size: 0.9rem;
+}
+
+.municipal-directory[data-view='topics'] .municipal-directory__topic-label {
+	display: none;
+}
+
+.municipal-directory :is(section, details) {
+	margin-block-start: 1rem;
+}
+
+.municipal-directory section h2 {
+	color: var(--directory-blue);
+	font-size: 1.3rem;
+	font-weight: 700;
+}
+
+.municipal-directory details {
+	padding: 0.25rem 0.65rem;
+	border: 1px solid var(--directory-border);
+	border-radius: var(--municipal-radius);
+	background: var(--municipal-tint);
+}
+
+.municipal-directory summary {
+	min-block-size: 2.75rem;
+	padding: 0.55rem 0.4rem;
+	color: var(--directory-blue);
+	font-weight: 700;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.municipal-directory summary span {
+	margin-inline-start: 0.6rem;
+	color: var(--color-muted);
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+
+.municipal-directory details[open] .municipal-directory__list {
+	margin-block: 0.25rem 0.45rem;
+}
+
+.municipal-directory__empty {
+	padding: 1rem;
+	border: 1px solid var(--directory-border);
+	border-radius: var(--municipal-radius);
+	background: var(--color-white);
+}

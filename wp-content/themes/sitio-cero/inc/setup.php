@@ -76,6 +76,22 @@ function sitio_cero_assets() {
 		);
 	}
 
+	if ( is_post_type_archive( 'direccion_municipal' ) && ! is_embed() ) {
+		$directory_style  = '/assets/css/municipal-directory.css';
+		$directory_script = '/assets/js/municipal-directory.js';
+		wp_enqueue_style( 'sitio-cero-municipal-directory', get_theme_file_uri( $directory_style ), array( 'sitio-cero-main' ), (string) filemtime( get_theme_file_path( $directory_style ) ) );
+		wp_enqueue_script(
+			'sitio-cero-municipal-directory',
+			get_theme_file_uri( $directory_script ),
+			array(),
+			(string) filemtime( get_theme_file_path( $directory_script ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	if ( is_front_page() ) {
 		$news_style  = '/assets/css/news-editorial.css';
 		$news_script = '/assets/js/news-editorial.js';
