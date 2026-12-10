@@ -1,0 +1,530 @@
+#hero-municipal {
+	inline-size: 90vw;
+	margin-inline: auto;
+	padding-block: clamp(1rem, 2vw, 1.5rem) clamp(1.8rem, 3.5vw, 3rem);
+	container: hero-municipal / inline-size;
+	--hero-municipal-radius: 1rem;
+	--hero-municipal-gap: 8px;
+}
+
+#hero-municipal .municipal-home__heading {
+	margin-block-end: clamp(1rem, 1.8vw, 1.35rem);
+}
+
+.hero-municipal__grid,
+.hero-municipal__side,
+.hero-municipal__secondary {
+	display: grid;
+	gap: var(--hero-municipal-gap);
+	min-inline-size: 0;
+}
+
+.hero-municipal__grid {
+	grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+	min-block-size: clamp(27rem, 30vw, 36rem);
+}
+
+.hero-municipal__side {
+	grid-template-rows: minmax(min-content, 1fr) auto;
+}
+
+.hero-municipal__secondary {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	container: hero-municipal-secondary / inline-size;
+}
+
+.hero-municipal__carousel,
+.hero-municipal__card {
+	position: relative;
+	display: grid;
+	min-inline-size: 0;
+	border-radius: var(--hero-municipal-radius);
+}
+
+.hero-municipal__carousel {
+	background-color: var(--color-navy);
+	color: var(--color-white);
+}
+
+.hero-municipal__track {
+	display: grid;
+	grid-area: 1 / 1;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	border-radius: inherit;
+}
+
+.hero-municipal__track--enhanced {
+	scrollbar-width: none;
+}
+
+.hero-municipal__track:focus-visible {
+	outline: 3px solid var(--home-yellow);
+	outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero-municipal__track {
+		scroll-behavior: smooth;
+	}
+}
+
+.hero-municipal__slide {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-content: end;
+	min-inline-size: 0;
+	padding: clamp(1.75rem, 3.3vw, 4rem);
+	padding-block-end: 2.75rem;
+	scroll-snap-align: start;
+}
+
+.hero-municipal__track--enhanced .hero-municipal__slide {
+	padding-inline-end: min(46%, 20rem);
+}
+
+.hero-municipal__slide .hero-municipal__image,
+.hero-municipal__slide::before {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	pointer-events: none;
+}
+
+.hero-municipal__slide .hero-municipal__image {
+	z-index: -2;
+	object-fit: cover;
+	object-position: center 53%;
+}
+
+.hero-municipal__slide::before {
+	content: '';
+	z-index: -1;
+	background:
+		linear-gradient(0deg, #0b1932 0%, #0b1932e8 19%, #0b1932a8 43%, #0b193233 68%, transparent 86%),
+		linear-gradient(90deg, #0b193281, transparent 75%);
+}
+
+#hero-municipal h3 {
+	margin: 0;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+
+.hero-municipal__copy {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.hero-municipal__copy .hero-municipal__kicker {
+	margin: 0 0 0.45rem;
+	color: var(--color-brand);
+	font-size: 0.84rem;
+	font-weight: 700;
+	letter-spacing: 0.085em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.hero-municipal__copy .hero-municipal__description {
+	margin: 0.5rem 0 0;
+	font-size: 1.04rem;
+	line-height: 1.28;
+	white-space: pre-line;
+}
+
+.hero-municipal__slide .hero-municipal__kicker,
+.hero-municipal__card--right .hero-municipal__kicker {
+	color: var(--home-yellow);
+}
+
+#hero-municipal .hero-municipal__slide h3 {
+	max-inline-size: 16.8ch;
+	font-size: clamp(2.4rem, 3.45vw, 4.25rem);
+	line-height: 0.99;
+	letter-spacing: -0.035em;
+}
+
+.hero-municipal__slide .hero-municipal__description {
+	max-inline-size: 45ch;
+	margin-block-start: 0.85rem;
+	font-size: clamp(1.1rem, 1.26vw, 1.4rem);
+	line-height: 1.34;
+}
+
+.hero-municipal__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	max-inline-size: 100%;
+	min-block-size: 44px;
+	margin-block-start: 0.8rem;
+	padding: 0.52rem 0.95rem;
+	border-radius: 0.5rem;
+	background-color: var(--color-brand);
+	color: var(--color-white);
+	font-weight: 700;
+	line-height: 1.22;
+}
+
+.hero-municipal__cta .material-symbols-rounded {
+	flex: none;
+	font-size: 1.15rem;
+}
+
+.hero-municipal__cta:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.hero-municipal__slide .hero-municipal__cta,
+.hero-municipal__card--right .hero-municipal__cta {
+	background-color: var(--home-yellow);
+	color: var(--color-navy);
+}
+
+.hero-municipal__slide .hero-municipal__cta {
+	margin-block-start: 1.45rem;
+}
+
+#hero-municipal :is(.hero-municipal__carousel, .hero-municipal__card--right) :is(a, button):focus-visible {
+	outline-color: var(--color-white);
+}
+
+.hero-municipal__controls:not([hidden]) {
+	position: absolute;
+	z-index: 1;
+	inset-inline-end: clamp(0.75rem, 2.3vw, 2.75rem);
+	inset-block-end: 2.75rem;
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+}
+
+.hero-municipal__controls button {
+	display: grid;
+	place-items: center;
+	min-inline-size: 26px;
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 0.5rem;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.hero-municipal__controls .hero-municipal__direction {
+	min-inline-size: 44px;
+	margin-inline: 0.25rem;
+	border: 1px solid #ffffffad;
+}
+
+.hero-municipal__direction .material-symbols-rounded {
+	font-size: 1.3rem;
+}
+
+.hero-municipal__dot::before {
+	content: '';
+	inline-size: 8px;
+	block-size: 8px;
+	border: 1px solid var(--color-white);
+	border-radius: 1rem;
+}
+
+.hero-municipal__dot[aria-current="true"]::before {
+	inline-size: 20px;
+	border-color: var(--home-yellow);
+	background-color: var(--home-yellow);
+}
+
+.hero-municipal__card {
+	background-color: var(--home-blue-tint);
+	color: var(--color-navy);
+}
+
+.hero-municipal__card--wide {
+	align-items: stretch;
+}
+
+.hero-municipal__card--wide:has(> img) {
+	grid-template-columns: minmax(0, 9fr) minmax(0, 8fr);
+}
+
+.hero-municipal__card--wide .hero-municipal__image {
+	grid-area: 1 / 2;
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+	object-fit: cover;
+	object-position: center 48%;
+	border-start-end-radius: var(--hero-municipal-radius);
+	border-end-end-radius: var(--hero-municipal-radius);
+}
+
+.hero-municipal__card--wide .hero-municipal__copy {
+	grid-area: 1 / 1;
+	align-self: center;
+	padding: 0.75rem clamp(1rem, 1.7vw, 2rem);
+}
+
+#hero-municipal .hero-municipal__card--wide h3 {
+	font-size: clamp(1.7rem, 1.85vw, 2.125rem);
+	line-height: 1.02;
+}
+
+.hero-municipal__card--wide .hero-municipal__cta {
+	margin-block-start: 0.55rem;
+}
+
+.hero-municipal__secondary .hero-municipal__card {
+	grid-template-rows: 1fr;
+}
+
+.hero-municipal__secondary .hero-municipal__card:has(> img) {
+	grid-template-rows: minmax(6rem, 1fr) auto;
+}
+
+.hero-municipal__secondary .hero-municipal__copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: end;
+	padding: 1.15rem;
+}
+
+.hero-municipal__secondary .hero-municipal__image {
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+	aspect-ratio: 2;
+	object-fit: cover;
+	border-start-start-radius: var(--hero-municipal-radius);
+	border-start-end-radius: var(--hero-municipal-radius);
+}
+
+#hero-municipal .hero-municipal__secondary h3 {
+	font-size: clamp(1.42rem, 1.5vw, 1.9rem);
+	line-height: 1.04;
+	letter-spacing: -0.012em;
+}
+
+.hero-municipal__card--left {
+	background-color: #fbf7d8;
+}
+
+.hero-municipal__card--left .hero-municipal__kicker {
+	color: var(--color-navy);
+}
+
+.hero-municipal__card--left .hero-municipal__image {
+	object-fit: contain;
+	background-color: #fff8d7;
+}
+
+.hero-municipal__card--left .hero-municipal__cta {
+	margin-block-start: 0.25rem;
+	padding-inline: 0;
+	background: transparent;
+	color: var(--color-navy);
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.hero-municipal__card--right {
+	background-color: var(--home-green);
+	color: var(--color-white);
+}
+
+.hero-municipal__service-icon {
+	display: grid;
+	place-items: center;
+	inline-size: 3.1rem;
+	block-size: 3.1rem;
+	margin-block-end: auto;
+	border: 1px solid #b5d5bf;
+	border-radius: 0.7rem;
+	font-size: 1.85rem;
+}
+
+.hero-municipal__service-icon + * {
+	margin-block-start: 0.75rem;
+}
+
+@container hero-municipal (inline-size > 64rem) {
+	.hero-municipal__card--wide .hero-municipal__image {
+		position: absolute;
+		grid-area: 1 / 2 / 2 / 3;
+		inset: 0;
+	}
+}
+
+@container hero-municipal (inline-size > 150rem) {
+	.hero-municipal__card--wide .hero-municipal__copy:has(> .hero-municipal__cta) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) fit-content(14rem);
+		column-gap: 1rem;
+	}
+
+	.hero-municipal__card--wide .hero-municipal__copy > :is(.hero-municipal__kicker, h3, .hero-municipal__description) {
+		grid-column: 1;
+	}
+
+	.hero-municipal__card--wide .hero-municipal__cta {
+		grid-area: 1 / 2 / span 3;
+		align-self: center;
+		justify-self: end;
+		margin-block-start: 0;
+	}
+}
+
+@container hero-municipal (inline-size > 32rem) {
+	.hero-municipal__secondary .hero-municipal__card {
+		/* A square minimum lets the card grow if editorial content needs more room. */
+		min-block-size: calc((100cqi - var(--hero-municipal-gap)) / 2);
+	}
+
+	.hero-municipal__secondary .hero-municipal__card:has(> img) {
+		grid-template-rows: minmax(2.5rem, 1fr) auto;
+	}
+
+	.hero-municipal__secondary .hero-municipal__image {
+		position: absolute;
+		grid-area: 1 / 1 / 2 / 2;
+		inset: 0;
+	}
+
+	.hero-municipal__secondary .hero-municipal__card:has(> img) .hero-municipal__copy {
+		grid-row: 2;
+	}
+
+	.hero-municipal__secondary .hero-municipal__copy {
+		padding: clamp(0.6rem, 2.75cqi, 1.15rem);
+	}
+
+	.hero-municipal__secondary .hero-municipal__kicker {
+		margin-block-end: 0.25rem;
+	}
+
+	.hero-municipal__secondary .hero-municipal__description {
+		margin-block-start: 0.3rem;
+		font-size: 1rem;
+		line-height: 1.2;
+	}
+
+	.hero-municipal__secondary .hero-municipal__cta {
+		margin-block-start: 0.25rem;
+	}
+
+	.hero-municipal__service-icon {
+		inline-size: clamp(2.3rem, 8cqi, 3.1rem);
+		block-size: clamp(2.3rem, 8cqi, 3.1rem);
+	}
+}
+
+@container hero-municipal-secondary (inline-size <= 28rem) {
+	.hero-municipal__secondary .hero-municipal__card:has(> img) {
+		grid-template-rows: minmax(1.75rem, 1fr) auto;
+	}
+
+	.hero-municipal__secondary .hero-municipal__copy {
+		padding: 0.55rem;
+	}
+
+	#hero-municipal .hero-municipal__secondary h3 {
+		font-size: 1.3rem;
+	}
+
+	.hero-municipal__secondary .hero-municipal__description {
+		font-size: 0.9375rem;
+	}
+
+	.hero-municipal__secondary .hero-municipal__service-icon + .hero-municipal__kicker {
+		margin-block-start: 0.25rem;
+	}
+}
+
+@container hero-municipal (inline-size <= 32rem) {
+	.hero-municipal__secondary {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hero-municipal__secondary .hero-municipal__image {
+		max-block-size: 11.6875rem;
+	}
+}
+
+@container hero-municipal (max-width: 64rem) {
+	.hero-municipal__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hero-municipal__track {
+		min-block-size: clamp(24rem, 42vw, 27rem);
+	}
+
+	.hero-municipal__side {
+		grid-template-rows: auto;
+	}
+
+	.hero-municipal__card--wide .hero-municipal__image {
+		max-block-size: 16.25rem;
+	}
+}
+
+@container hero-municipal (max-width: 41rem) {
+	.hero-municipal__track {
+		min-block-size: 0;
+	}
+
+	.hero-municipal__slide,
+	.hero-municipal__track--enhanced .hero-municipal__slide {
+		padding: 15rem 1.1rem 1.1rem;
+	}
+
+	.hero-municipal__slide .hero-municipal__image,
+	.hero-municipal__slide::before {
+		block-size: 18rem;
+	}
+
+	.hero-municipal__slide::before {
+		background: linear-gradient(0deg, var(--color-navy), #0f234350 40%, transparent 75%);
+	}
+
+	#hero-municipal .hero-municipal__slide h3 {
+		font-size: clamp(1.9rem, 7vw, 2.8rem);
+	}
+
+	.hero-municipal__slide .hero-municipal__description {
+		font-size: 1.05rem;
+	}
+
+	.hero-municipal__controls:not([hidden]) {
+		position: static;
+		grid-area: 2 / 1;
+		justify-self: end;
+		margin: 0 0.85rem 0.75rem;
+	}
+
+	.hero-municipal__card--wide:has(> img) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hero-municipal__card--wide .hero-municipal__image {
+		grid-area: 1 / 1;
+		max-block-size: 12.5rem;
+		aspect-ratio: 2;
+		border-radius: var(--hero-municipal-radius) var(--hero-municipal-radius) 0 0;
+	}
+
+	.hero-municipal__card--wide:has(> img) .hero-municipal__copy {
+		grid-row: 2;
+	}
+}

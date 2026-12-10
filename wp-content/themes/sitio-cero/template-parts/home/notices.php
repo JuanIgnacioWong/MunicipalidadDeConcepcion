@@ -1,131 +1,71 @@
 <?php
 /**
- * Municipal campaigns and public notices on the front page.
+ * Published notices and notice-grid items on the front page.
  *
  * @package Sitio_Cero
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$banners = sitio_cero_collection_query( 'lamina_hero', 'laminas_pagina', 3 );
-$notices = sitio_cero_collection_query( 'aviso', 'avisos_pagina', 4 );
-$links   = sitio_cero_collection_query( 'aviso_grilla', 'grilla_pagina', 8 );
+// The carousel handles paging while the collection helper retains the editorial order.
+$all_pages        = array( 'nopaging' => true, 'paged' => 1, 'no_found_rows' => true );
+$notices          = sitio_cero_collection_query( 'aviso', 'avisos_pagina', 4, $all_pages )->posts;
+$links            = sitio_cero_collection_query( 'aviso_grilla', 'grilla_pagina', 8, $all_pages )->posts;
+$items            = array_merge( $notices, $links );
+$multiple         = count( $items ) > 1;
+$first_link_index = count( $notices );
+$notices_page     = sitio_cero_collection_page( 'avisos_pagina' );
+$links_page       = sitio_cero_collection_page( 'grilla_pagina' );
+$initial_index    = $links && $links_page > 1
+	? $first_link_index + min( intdiv( count( $links ) - 1, 8 ), $links_page - 1 ) * 8
+	: ( $notices ? min( intdiv( count( $notices ) - 1, 4 ), $notices_page - 1 ) * 4 : 0 );
 ?>
 
-<?php if ( $banners->have_posts() ) : ?>
-	<section id="laminas" class="municipal-home__section">
-		<div class="container">
-			<div class="municipal-home__heading">
-				<h2><?php esc_html_e( 'Destacados municipales', 'sitio-cero' ); ?></h2>
-			</div>
-			<div class="municipal-home__banners">
-				<?php while ( $banners->have_posts() ) : ?>
-					<?php
-					$banners->the_post();
-					$cta_url = trim( (string) get_post_meta( get_the_ID(), 'sitio_cero_hero_cta_url', true ) );
-					if ( '' === $cta_url ) {
-						$cta_url = trim( (string) get_post_meta( get_the_ID(), 'hero_cta_url', true ) );
-					}
-					$cta_url = '#' === $cta_url ? '' : esc_url( $cta_url );
-					?>
-					<article class="municipal-banner">
-						<?php if ( $cta_url ) : ?>
-							<a href="<?php echo esc_url( $cta_url ); ?>">
-						<?php endif; ?>
-						<?php
-						the_post_thumbnail(
-							'large',
-							array(
-								'class'   => 'municipal-banner__image',
-								'loading' => 'lazy',
-								'sizes'   => '(max-width: 550px) 92vw, (max-width: 925px) 46vw, 400px',
-							)
-						);
-						?>
-						<h3><?php the_title(); ?></h3>
-						<?php if ( $cta_url ) : ?>
-							</a>
-						<?php endif; ?>
-					</article>
-				<?php endwhile; ?>
-			</div>
-			<?php sitio_cero_collection_pagination( $banners, 'laminas_pagina', 'laminas', __( 'Más destacados', 'sitio-cero' ) ); ?>
-			<?php wp_reset_postdata(); ?>
-		</div>
-	</section>
-<?php endif; ?>
-
-<section id="avisos" class="municipal-home__section municipal-home__section--notices">
-	<div class="container">
+<div class="municipal-home__section--notices">
+	<section id="avisos" class="notices-carousel" aria-labelledby="avisos-heading">
 		<div class="municipal-home__heading">
-			<h2><?php esc_html_e( 'Avisos municipales', 'sitio-cero' ); ?></h2>
+			<h2 id="avisos-heading"><?php esc_html_e( 'Avisos municipales', 'sitio-cero' ); ?></h2>
 		</div>
 
-		<?php if ( $notices->have_posts() ) : ?>
-			<div class="municipal-home__notices">
-				<?php while ( $notices->have_posts() ) : ?>
-					<?php
-					$notices->the_post();
-					$image_url = has_post_thumbnail() ? '' : sitio_cero_get_aviso_image_url( get_the_ID(), 'large' );
-					?>
-					<article class="municipal-banner">
-						<a href="<?php the_permalink(); ?>">
-							<?php if ( has_post_thumbnail() ) : ?>
-								<?php
-								the_post_thumbnail(
-									'large',
-									array(
-										'class'   => 'municipal-banner__image',
-										'loading' => 'lazy',
-										'sizes'   => '(max-width: 550px) 92vw, (max-width: 925px) 46vw, 305px',
-									)
-								);
-								?>
-							<?php elseif ( $image_url ) : ?>
-								<img class="municipal-banner__image" src="<?php echo esc_url( $image_url ); ?>" alt="" width="833" height="537" loading="lazy" decoding="async">
-							<?php endif; ?>
-							<h3><?php the_title(); ?></h3>
-						</a>
-					</article>
-				<?php endwhile; ?>
-			</div>
-			<?php sitio_cero_collection_pagination( $notices, 'avisos_pagina', 'avisos', __( 'Más avisos', 'sitio-cero' ) ); ?>
-			<?php wp_reset_postdata(); ?>
-		<?php elseif ( ! $links->have_posts() ) : ?>
-			<p><?php esc_html_e( 'Aún no hay avisos publicados.', 'sitio-cero' ); ?></p>
+		<?php if ( ! $links ) : ?>
+			<span id="avisos-grilla" aria-hidden="true"></span>
 		<?php endif; ?>
 
-		<div id="avisos-grilla">
-			<?php if ( $links->have_posts() ) : ?>
-				<div class="municipal-home__notices">
-					<?php while ( $links->have_posts() ) : ?>
-						<?php
-						$links->the_post();
-						$notice_id   = get_the_ID();
-						$image_url   = sitio_cero_get_aviso_grilla_image_url( $notice_id, 'large' );
-						$hover_image = sitio_cero_get_aviso_grilla_hover_image_url( $notice_id );
-						if ( ! $image_url ) {
-							$image_url = $hover_image;
-						}
-						?>
-						<article class="municipal-banner">
-							<a href="<?php echo esc_url( sitio_cero_get_aviso_grilla_target_url( $notice_id ) ); ?>">
-								<?php if ( $image_url ) : ?>
-									<div class="municipal-banner__media">
-										<img class="municipal-banner__image" src="<?php echo esc_url( $image_url ); ?>" alt="" width="833" height="537" loading="lazy" decoding="async">
-										<?php if ( $hover_image && $hover_image !== $image_url ) : ?>
-											<img class="municipal-banner__image municipal-banner__image--alternate" src="<?php echo esc_url( $hover_image ); ?>" alt="" width="833" height="537" loading="lazy" decoding="async">
-										<?php endif; ?>
-									</div>
-								<?php endif; ?>
-								<h3><?php the_title(); ?></h3>
-							</a>
-						</article>
-					<?php endwhile; ?>
+		<?php if ( $items ) : ?>
+			<div<?php if ( $multiple ) : ?> data-notices-carousel role="region" aria-roledescription="<?php esc_attr_e( 'carrusel', 'sitio-cero' ); ?>" aria-label="<?php esc_attr_e( 'Avisos publicados', 'sitio-cero' ); ?>"<?php endif; ?>>
+				<div class="notices-carousel__stage">
+					<?php if ( $multiple ) : ?>
+						<button class="notices-carousel__arrow notices-carousel__arrow--prev" type="button" data-notices-step="-1" aria-controls="avisos-carrusel" aria-label="<?php esc_attr_e( 'Anterior aviso', 'sitio-cero' ); ?>" hidden>
+							<span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+						</button>
+						<button class="notices-carousel__arrow notices-carousel__arrow--next" type="button" data-notices-step="1" aria-controls="avisos-carrusel" aria-label="<?php esc_attr_e( 'Siguiente aviso', 'sitio-cero' ); ?>" hidden>
+							<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+						</button>
+					<?php endif; ?>
+
+					<div class="notices-carousel__track" id="avisos-carrusel" data-notices-initial="<?php echo esc_attr( $initial_index ); ?>"<?php if ( $multiple ) : ?> tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Desplazamiento de avisos', 'sitio-cero' ); ?>"<?php endif; ?>>
+						<?php foreach ( $items as $index => $item ) : ?>
+							<?php
+							get_template_part(
+								'template-parts/home/notice-card',
+								null,
+								array(
+									'notice'          => $item,
+									'is_grid_anchor' => $index === $first_link_index,
+								)
+							);
+							?>
+						<?php endforeach; ?>
+					</div>
 				</div>
-				<?php sitio_cero_collection_pagination( $links, 'grilla_pagina', 'avisos-grilla', __( 'Más avisos de la grilla', 'sitio-cero' ) ); ?>
-				<?php wp_reset_postdata(); ?>
-			<?php endif; ?>
-		</div>
-	</div>
-</section>
+
+				<?php if ( $multiple ) : ?>
+					<div class="notices-carousel__pagination" role="group" aria-label="<?php esc_attr_e( 'Posiciones de avisos', 'sitio-cero' ); ?>" hidden></div>
+					<p class="screen-reader-text" role="status" data-notices-status></p>
+				<?php endif; ?>
+			</div>
+		<?php else : ?>
+			<p><?php esc_html_e( 'Aún no hay avisos publicados.', 'sitio-cero' ); ?></p>
+		<?php endif; ?>
+	</section>
+</div>
