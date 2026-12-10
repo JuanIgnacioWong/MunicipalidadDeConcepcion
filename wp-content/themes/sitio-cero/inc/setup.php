@@ -82,12 +82,30 @@ function sitio_cero_assets() {
 		$news_style  = '/assets/css/news-editorial.css';
 		$news_script = '/assets/js/news-editorial.js';
 		wp_enqueue_style( 'sitio-cero-news-editorial', get_theme_file_uri( $news_style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $news_style ) ) );
-		wp_enqueue_script( 'sitio-cero-news-editorial', get_theme_file_uri( $news_script ), array( 'wp-i18n' ), (string) filemtime( get_theme_file_path( $news_script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'sitio-cero-news-editorial',
+			get_theme_file_uri( $news_script ),
+			array( 'wp-i18n' ),
+			(string) filemtime( get_theme_file_path( $news_script ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 
 		$notices_style  = '/assets/css/notices-carousel.css';
 		$notices_script = '/assets/js/notices-carousel.js';
 		wp_enqueue_style( 'sitio-cero-notices-carousel', get_theme_file_uri( $notices_style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $notices_style ) ) );
-		wp_enqueue_script( 'sitio-cero-notices-carousel', get_theme_file_uri( $notices_script ), array( 'wp-i18n' ), (string) filemtime( get_theme_file_path( $notices_script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'sitio-cero-notices-carousel',
+			get_theme_file_uri( $notices_script ),
+			array( 'wp-i18n' ),
+			(string) filemtime( get_theme_file_path( $notices_script ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 
 	if ( is_front_page() && function_exists( 'sitio_cero_get_hero_municipal' ) ) {
@@ -97,7 +115,16 @@ function sitio_cero_assets() {
 			wp_enqueue_style( 'sitio-cero-hero-municipal', get_theme_file_uri( $style ), array( 'sitio-cero-home' ), (string) filemtime( get_theme_file_path( $style ) ) );
 			if ( count( $hero_municipal['slides'] ) > 1 ) {
 				$script = '/assets/js/hero-municipal.js';
-				wp_enqueue_script( 'sitio-cero-hero-municipal', get_theme_file_uri( $script ), array(), (string) filemtime( get_theme_file_path( $script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+				wp_enqueue_script(
+					'sitio-cero-hero-municipal',
+					get_theme_file_uri( $script ),
+					array(),
+					(string) filemtime( get_theme_file_path( $script ) ),
+					array(
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					)
+				);
 			}
 		}
 	}

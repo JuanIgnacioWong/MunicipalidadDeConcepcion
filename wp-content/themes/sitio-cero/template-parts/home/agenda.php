@@ -25,17 +25,17 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 			<ul class="municipal-home__events" role="list">
 				<?php foreach ( $events as $event ) : ?>
 					<?php
-					$event_id   = $event->ID;
-					$title      = wp_strip_all_tags( get_the_title( $event_id ) );
-					$date       = sitio_cero_get_evento_fecha( $event_id );
-					$date_parts = explode( ' ', sitio_cero_format_evento_fecha( $date ), 2 );
-					$time       = sitio_cero_get_evento_hora( $event_id );
-					$place      = trim( (string) get_post_meta( $event_id, 'sitio_cero_evento_lugar', true ) );
-					$map_url    = esc_url_raw( (string) get_post_meta( $event_id, 'sitio_cero_evento_mapa_url', true ), array( 'http', 'https' ) );
-					$thumbnail  = get_post_thumbnail_id( $event_id );
-					$image_meta = $thumbnail ? wp_get_attachment_metadata( $thumbnail ) : false;
-					$portrait   = isset( $image_meta['width'], $image_meta['height'] ) && $image_meta['width'] <= $image_meta['height'];
-					$image      = $thumbnail ? wp_get_attachment_image(
+					$event_id    = $event->ID;
+					$event_title = wp_strip_all_tags( get_the_title( $event_id ) );
+					$date        = sitio_cero_get_evento_fecha( $event_id );
+					$date_parts  = explode( ' ', sitio_cero_format_evento_fecha( $date ), 2 );
+					$time        = sitio_cero_get_evento_hora( $event_id );
+					$place       = trim( (string) get_post_meta( $event_id, 'sitio_cero_evento_lugar', true ) );
+					$map_url     = esc_url_raw( (string) get_post_meta( $event_id, 'sitio_cero_evento_mapa_url', true ), array( 'http', 'https' ) );
+					$thumbnail   = get_post_thumbnail_id( $event_id );
+					$image_meta  = $thumbnail ? wp_get_attachment_metadata( $thumbnail ) : false;
+					$portrait    = isset( $image_meta['width'], $image_meta['height'] ) && $image_meta['width'] <= $image_meta['height'];
+					$image       = $thumbnail ? wp_get_attachment_image(
 						$thumbnail,
 						'medium_large',
 						false,
@@ -62,7 +62,7 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 							<?php endif; ?>
 						</div>
 						<div class="municipal-home__event-body">
-							<h3><a href="<?php echo esc_url( get_permalink( $event_id ) ); ?>"><?php echo esc_html( $title ); ?></a></h3>
+							<h3><a href="<?php echo esc_url( get_permalink( $event_id ) ); ?>"><?php echo esc_html( $event_title ); ?></a></h3>
 							<?php if ( $time || $place ) : ?>
 								<div class="municipal-home__event-meta">
 									<?php if ( $time ) : ?>
@@ -87,7 +87,7 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 							<?php if ( $map_url && wp_parse_url( $map_url, PHP_URL_HOST ) ) : ?>
 								<?php
 								/* translators: %s: Municipal event title. */
-								$map_label = sprintf( __( 'Ver ubicación del evento %s', 'sitio-cero' ), $title );
+								$map_label = sprintf( __( 'Ver ubicación del evento %s', 'sitio-cero' ), $event_title );
 								?>
 								<div class="municipal-home__event-footer">
 									<a class="municipal-home__text-link municipal-home__event-map" href="<?php echo esc_url( $map_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $map_label ); ?>">
@@ -114,9 +114,9 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 			return ! empty( $item['title'] ) || ! empty( $item['description'] );
 		}
 	);
-	$cta_url   = esc_url_raw( $channels['cta']['url'] ?? '' );
-	$cta_label = $channels['cta']['label'] ?? '';
-	$has_cta   = $cta_url && '#' !== $cta_url && '' !== $cta_label;
+	$cta_url       = esc_url_raw( $channels['cta']['url'] ?? '' );
+	$cta_label     = $channels['cta']['label'] ?? '';
+	$has_cta       = $cta_url && '#' !== $cta_url && '' !== $cta_label;
 
 	if ( __( 'Ingresar a Atención al Vecino', 'sitio-cero' ) === $cta_label ) {
 		$cta_label = __( 'Ingresar a la plataforma', 'sitio-cero' );
@@ -135,7 +135,10 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 					<?php if ( $has_cta ) : ?>
 						<a class="municipal-home__contact-cta" href="<?php echo esc_url( $cta_url ); ?>"
 							aria-labelledby="municipal-home-contact-title municipal-home-contact-action"
-							<?php if ( '_blank' === ( $channels['cta']['target'] ?? '' ) ) : ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+							<?php if ( '_blank' === ( $channels['cta']['target'] ?? '' ) ) : ?>
+								target="_blank" rel="noopener noreferrer"
+							<?php endif; ?>
+						>
 							<span class="material-symbols-rounded municipal-home__contact-icon" aria-hidden="true">support_agent</span>
 							<div class="municipal-home__contact-copy">
 								<h3 id="municipal-home-contact-title"><?php esc_html_e( 'Atención al Vecino', 'sitio-cero' ); ?></h3>
@@ -158,7 +161,10 @@ $show_channels = ! isset( $channels['enabled'] ) || $channels['enabled'];
 								<li>
 									<?php if ( $has_link ) : ?>
 										<a class="municipal-home__channel" href="<?php echo esc_url( $url ); ?>"
-											<?php if ( '_blank' === ( $item['target'] ?? '' ) ) : ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+											<?php if ( '_blank' === ( $item['target'] ?? '' ) ) : ?>
+												target="_blank" rel="noopener noreferrer"
+											<?php endif; ?>
+										>
 									<?php else : ?>
 										<div class="municipal-home__channel">
 									<?php endif; ?>

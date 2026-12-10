@@ -10,6 +10,11 @@ defined( 'ABSPATH' ) || exit;
 const SITIO_CERO_TRAMITES_OPTION = 'sitio_cero_home_tramites';
 const SITIO_CERO_TRAMITES_ANCHOR = 'tramites';
 
+/**
+ * Return the default text, anchor and menu settings for Trámites y Servicios.
+ *
+ * @return array Default section settings.
+ */
 function sitio_cero_tramites_defaults() {
 	return array(
 		'anchor_id'            => SITIO_CERO_TRAMITES_ANCHOR,
@@ -24,6 +29,11 @@ function sitio_cero_tramites_defaults() {
 	);
 }
 
+/**
+ * Return the saved section settings with defaults for missing fields.
+ *
+ * @return array Effective section settings.
+ */
 function sitio_cero_get_tramites_settings() {
 	$defaults = sitio_cero_tramites_defaults();
 	$saved    = get_option( SITIO_CERO_TRAMITES_OPTION );

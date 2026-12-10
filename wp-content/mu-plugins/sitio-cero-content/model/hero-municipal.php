@@ -7,13 +7,41 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const SITIO_CERO_HERO_MUNICIPAL_OPTION = 'sitio_cero_hero_municipal';
+const SITIO_CERO_HERO_MUNICIPAL_OPTION     = 'sitio_cero_hero_municipal';
 const SITIO_CERO_HERO_MUNICIPAL_MAX_SLIDES = 6;
 
+/**
+ * Build the shared data structure for a hero card or slide.
+ *
+ * @param string $title       Item title.
+ * @param string $kicker      Category label.
+ * @param string $description Brief description.
+ * @param string $cta_label   Action label.
+ * @param string $url         Action URL.
+ * @param int    $image_id    Image attachment ID.
+ * @return array Hero card or slide fields.
+ */
 function sitio_cero_hero_municipal_card( $title = '', $kicker = '', $description = '', $cta_label = '', $url = '', $image_id = 0 ) {
-	return compact( 'title', 'kicker', 'description', 'cta_label', 'url', 'image_id' );
+	return array(
+		'title'       => $title,
+		'kicker'      => $kicker,
+		'description' => $description,
+		'cta_label'   => $cta_label,
+		'url'         => $url,
+		'image_id'    => $image_id,
+	);
 }
 
+/**
+ * Build a hero card for an available public news article.
+ *
+ * @param string $slug        News article slug.
+ * @param string $title       Card title.
+ * @param string $kicker      Category label.
+ * @param string $description Brief description.
+ * @param string $cta_label   Action label.
+ * @return array|null Card fields or null when the article is unavailable.
+ */
 function sitio_cero_hero_municipal_default_news( $slug, $title, $kicker, $description, $cta_label ) {
 	$post = get_page_by_path( $slug, OBJECT, array( 'noticia' ) );
 	if ( ! $post || ! is_post_publicly_viewable( $post ) || ! empty( $post->post_password ) ) {
@@ -23,6 +51,11 @@ function sitio_cero_hero_municipal_default_news( $slug, $title, $kicker, $descri
 	return sitio_cero_hero_municipal_card( $title, $kicker, $description, $cta_label, get_permalink( $post ), get_post_thumbnail_id( $post ) );
 }
 
+/**
+ * Return the saved Hero Municipal settings or the default editorial cards.
+ *
+ * @return array Effective hero settings.
+ */
 function sitio_cero_get_hero_municipal() {
 	$saved = get_option( SITIO_CERO_HERO_MUNICIPAL_OPTION );
 	if ( is_array( $saved ) ) {
@@ -60,7 +93,11 @@ function sitio_cero_get_hero_municipal() {
 		array(
 			'post_type'      => 'lamina_hero',
 			'posts_per_page' => 1,
-			'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC', 'ID' => 'DESC' ),
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'date'       => 'DESC',
+				'ID'         => 'DESC',
+			),
 			'has_password'   => false,
 		)
 	);

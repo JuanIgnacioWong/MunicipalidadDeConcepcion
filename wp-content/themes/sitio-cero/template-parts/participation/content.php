@@ -36,9 +36,9 @@ foreach ( $args['recursos']['items'] as $item ) {
 		continue;
 	}
 
-	$title     = sanitize_text_field( $item['title'] ?? '' );
-	$anchor    = is_string( $item['anchor'] ?? null ) ? $item['anchor'] : '';
-	$anchor_id = rawurldecode( sanitize_title( $anchor ) );
+	$resource_title = sanitize_text_field( $item['title'] ?? '' );
+	$anchor         = is_string( $item['anchor'] ?? null ) ? $item['anchor'] : '';
+	$anchor_id      = rawurldecode( sanitize_title( $anchor ) );
 	if ( '' !== $anchor_id && ! in_array( $anchor_id, $used_ids, true ) ) {
 		$used_ids[]                          = $anchor_id;
 		$section_targets[ '#' . $anchor_id ] = true;
@@ -47,7 +47,7 @@ foreach ( $args['recursos']['items'] as $item ) {
 	}
 
 	$resources[] = array(
-		'title'   => $title,
+		'title'   => $resource_title,
 		'anchor'  => $anchor_id,
 		'content' => $content,
 	);
@@ -57,8 +57,8 @@ $section_targets['#recursos'] = ! empty( $resources );
 $has_destination = static function ( $link ) use ( $section_targets ) {
 	return $section_targets[ rawurldecode( $link['url'] ) ] ?? true;
 };
-$index   = array_filter( sitio_cero_get_participacion_public_links( $args['subnav'] ), $has_destination );
-$actions = array_filter( sitio_cero_get_participacion_public_links( $hero['actions'] ), $has_destination );
+$index           = array_filter( sitio_cero_get_participacion_public_links( $args['subnav'] ), $has_destination );
+$actions         = array_filter( sitio_cero_get_participacion_public_links( $hero['actions'] ), $has_destination );
 ?>
 <header class="municipal-home__hero participation-hero">
 	<div class="container participation-hero__inner<?php echo $index ? ' participation-hero__inner--indexed' : ''; ?>">
@@ -70,7 +70,16 @@ $actions = array_filter( sitio_cero_get_participacion_public_links( $hero['actio
 		<?php if ( $index ) : ?>
 			<nav class="participation-index" aria-labelledby="participation-index-title">
 				<h2 id="participation-index-title"><?php esc_html_e( 'En esta página', 'sitio-cero' ); ?></h2>
-				<?php get_template_part( 'template-parts/participation/links', null, array( 'items' => $index, 'index' => true ) ); ?>
+				<?php
+				get_template_part(
+					'template-parts/participation/links',
+					null,
+					array(
+						'items' => $index,
+						'index' => true,
+					)
+				);
+				?>
 			</nav>
 		<?php endif; ?>
 	</div>
@@ -136,11 +145,20 @@ $actions = array_filter( sitio_cero_get_participacion_public_links( $hero['actio
 				<?php foreach ( $resources as $resource ) : ?>
 					<?php
 					$resource_html = new WP_HTML_Tag_Processor( do_shortcode( $resource['content'] ) );
-					while ( $resource_html->next_tag( array( 'tag_name' => 'UL', 'class_name' => 'pc-list' ) ) ) {
+					while ( $resource_html->next_tag(
+						array(
+							'tag_name'   => 'UL',
+							'class_name' => 'pc-list',
+						)
+					) ) {
 						$resource_html->set_attribute( 'role', 'list' );
 					}
 					?>
-					<details class="participation-resource"<?php if ( '' !== $resource['anchor'] ) : ?> id="<?php echo esc_attr( $resource['anchor'] ); ?>"<?php endif; ?>>
+					<details class="participation-resource"
+						<?php if ( '' !== $resource['anchor'] ) : ?>
+							id="<?php echo esc_attr( $resource['anchor'] ); ?>"
+						<?php endif; ?>
+					>
 						<summary>
 							<span><?php echo '' !== $resource['title'] ? esc_html( $resource['title'] ) : esc_html__( 'Ver recurso', 'sitio-cero' ); ?></span>
 							<span class="participation-resource__marker" aria-hidden="true"></span>

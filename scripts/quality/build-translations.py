@@ -20,4 +20,3 @@ with tempfile.TemporaryDirectory(prefix='translation-build-',dir=ROOT/'.private'
     for file in target.glob('sitio-cero-en_US-*.json'):
         if re.fullmatch(r'sitio-cero-en_US-[a-f0-9]{32}\.json',file.name) and file.name not in generated:file.unlink()
     for file in staging.glob('*.json'):shutil.copyfile(file,target/file.name)
-

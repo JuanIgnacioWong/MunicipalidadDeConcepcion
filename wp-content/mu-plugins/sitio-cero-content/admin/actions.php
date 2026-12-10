@@ -1374,12 +1374,17 @@ function sitio_cero_save_plan_regulador_meta( $post_id ) {
 }
 add_action( 'save_post_plan_regulador', 'sitio_cero_save_plan_regulador_meta' );
 
+/**
+ * Save the submitted Agenda y Canales fields after validating the editor request.
+ *
+ * @param int $post_id Agenda y Canales post ID.
+ */
 function sitio_cero_save_agenda_canal_meta( $post_id ) {
 	if ( ! sitio_cero_validate_editor_request( __FUNCTION__, $post_id ) ) {
 		return;
 	}
 
-	$is_active = isset( $_POST['sitio_cero_agenda_canal_active'] ) && '1' === (string) wp_unslash( $_POST['sitio_cero_agenda_canal_active'] );
+	$is_active = isset( $_POST['sitio_cero_agenda_canal_active'] ) && '1' === sanitize_text_field( (string) wp_unslash( $_POST['sitio_cero_agenda_canal_active'] ) );
 	sitio_cero_update_submitted_meta( $post_id, 'sitio_cero_agenda_canal_active', $is_active ? '1' : '0' );
 
 	$block_title = isset( $_POST['sitio_cero_agenda_canal_block_title'] )

@@ -26,6 +26,7 @@ if ( $news_category instanceof WP_Term ) {
 	if ( ! is_wp_error( $news_category_link ) ) {
 		$news_archive_url = $news_category_link;
 	}
+	// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Keep the three homepage cards in the same category as their archive link.
 	$news_args['tax_query'] = array(
 		array(
 			'taxonomy' => 'categoria_noticia',
@@ -53,15 +54,23 @@ $latest_news = new WP_Query( $news_args );
 				$multiple_news = $latest_news->post_count > 1;
 				$image_sizes   = '(max-width: 639px) 90vw, (max-width: 1013px) 44vw, 23vw';
 				?>
-				<div class="news-editorial__carousel"<?php if ( $multiple_news ) : ?> role="region" aria-roledescription="<?php esc_attr_e( 'carrusel', 'sitio-cero' ); ?>" aria-label="<?php esc_attr_e( 'Últimas noticias municipales', 'sitio-cero' ); ?>" data-editorial-news<?php endif; ?>>
-					<div id="noticias-editorial-list" class="news-editorial__track"<?php if ( $multiple_news ) : ?> role="group" aria-label="<?php esc_attr_e( 'Desplazamiento de noticias', 'sitio-cero' ); ?>" tabindex="0"<?php endif; ?>>
+				<div class="news-editorial__carousel"
+					<?php if ( $multiple_news ) : ?>
+						role="region" aria-roledescription="<?php esc_attr_e( 'carrusel', 'sitio-cero' ); ?>" aria-label="<?php esc_attr_e( 'Últimas noticias municipales', 'sitio-cero' ); ?>" data-editorial-news
+					<?php endif; ?>
+				>
+					<div id="noticias-editorial-list" class="news-editorial__track"
+						<?php if ( $multiple_news ) : ?>
+							role="group" aria-label="<?php esc_attr_e( 'Desplazamiento de noticias', 'sitio-cero' ); ?>" tabindex="0"
+						<?php endif; ?>
+					>
 						<?php while ( $latest_news->have_posts() ) : ?>
 							<?php
 							$latest_news->the_post();
-							$title     = wp_strip_all_tags( get_the_title() );
-							$title_id  = 'noticias-editorial-' . get_the_ID();
-							$permalink = esc_url( get_permalink() );
-							$image     = get_the_post_thumbnail(
+							$article_title = wp_strip_all_tags( get_the_title() );
+							$title_id      = 'noticias-editorial-' . get_the_ID();
+							$permalink     = esc_url( get_permalink() );
+							$image         = get_the_post_thumbnail(
 								get_the_ID(),
 								'medium_large',
 								array(
@@ -79,11 +88,11 @@ $latest_news = new WP_Query( $news_args );
 									<img class="news-editorial__image" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/concepcion-panorama-760.webp' ) ); ?>" srcset="<?php echo esc_url( get_theme_file_uri( '/assets/images/concepcion-panorama-760.webp' ) ); ?> 760w, <?php echo esc_url( get_theme_file_uri( '/assets/images/concepcion-panorama.webp' ) ); ?> 1332w" sizes="<?php echo esc_attr( $image_sizes ); ?>" width="1332" height="453" alt="" loading="lazy" decoding="async">
 								<?php endif; ?>
 								<time class="news-editorial__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time>
-								<h3 class="news-editorial__title" id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( $title ); ?></h3>
+								<h3 class="news-editorial__title" id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( $article_title ); ?></h3>
 								<?php if ( $permalink ) : ?>
 									<?php
 									/* translators: %s: News publication title. */
-									$cta_label = sprintf( __( 'Leer más sobre %s', 'sitio-cero' ), $title );
+									$cta_label = sprintf( __( 'Leer más sobre %s', 'sitio-cero' ), $article_title );
 									?>
 									<a class="news-editorial__pill news-editorial__cta" href="<?php echo $permalink; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped before the conditional. ?>" aria-label="<?php echo esc_attr( $cta_label ); ?>"><?php esc_html_e( 'Leer más', 'sitio-cero' ); ?></a>
 								<?php endif; ?>

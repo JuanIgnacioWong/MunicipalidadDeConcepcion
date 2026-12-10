@@ -7,11 +7,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Return the capability required to edit homepage settings.
+ *
+ * @return string WordPress capability.
+ */
 function sitio_cero_hero_municipal_capability() {
 	return 'edit_others_posts';
 }
 add_filter( 'option_page_capability_sitio_cero_hero_municipal', 'sitio_cero_hero_municipal_capability' );
 
+/** Register the Hero Municipal menu and its screen assets. */
 function sitio_cero_hero_municipal_admin_menu() {
 	$screen = add_menu_page(
 		__( 'Hero Municipal', 'sitio-cero' ),
@@ -26,12 +32,14 @@ function sitio_cero_hero_municipal_admin_menu() {
 }
 add_action( 'admin_menu', 'sitio_cero_hero_municipal_admin_menu' );
 
+/** Enqueue the media picker and slide editor. */
 function sitio_cero_hero_municipal_admin_assets() {
 	sitio_cero_enqueue_hero_media();
 	$asset = '/assets/js/admin-hero-municipal.js';
 	wp_enqueue_script( 'sitio-cero-admin-hero-municipal', SITIO_CERO_CONTENT_URL . $asset, array( 'wp-i18n' ), (string) filemtime( SITIO_CERO_CONTENT_PATH . $asset ), true );
 }
 
+/** Register the Hero Municipal option and its sanitizer. */
 function sitio_cero_register_hero_municipal_settings() {
 	register_setting(
 		SITIO_CERO_HERO_MUNICIPAL_OPTION,
@@ -44,6 +52,12 @@ function sitio_cero_register_hero_municipal_settings() {
 }
 add_action( 'admin_init', 'sitio_cero_register_hero_municipal_settings' );
 
+/**
+ * Validate one slide or card and normalize its editable fields.
+ *
+ * @param mixed $input Submitted slide or card fields.
+ * @return array|null Validated fields or null when the item is invalid.
+ */
 function sitio_cero_sanitize_hero_municipal_item( $input ) {
 	if ( ! is_array( $input ) ) {
 		return null;
@@ -71,6 +85,12 @@ function sitio_cero_sanitize_hero_municipal_item( $input ) {
 	return $item;
 }
 
+/**
+ * Validate the carousel and cards before replacing the saved settings.
+ *
+ * @param mixed $input Submitted settings.
+ * @return array|false Validated settings or the previous stored value.
+ */
 function sitio_cero_sanitize_hero_municipal_settings( $input ) {
 	$input = is_array( $input ) ? $input : array();
 	$title = is_string( $input['title'] ?? null ) ? sanitize_text_field( $input['title'] ) : '';
@@ -102,6 +122,12 @@ function sitio_cero_sanitize_hero_municipal_settings( $input ) {
 	);
 }
 
+/**
+ * Render the fields shared by a hero card and a slide.
+ *
+ * @param array  $item   Current field values.
+ * @param string $prefix Input name prefix for this item.
+ */
 function sitio_cero_hero_municipal_admin_fields( $item, $prefix ) {
 	$fields = array(
 		'kicker'      => __( 'Categoría', 'sitio-cero' ),
@@ -128,6 +154,12 @@ function sitio_cero_hero_municipal_admin_fields( $item, $prefix ) {
 	<?php
 }
 
+/**
+ * Render one carousel slide editor or the template for new slides.
+ *
+ * @param array      $item  Current slide fields.
+ * @param int|string $index Slide index or the editor template placeholder.
+ */
 function sitio_cero_hero_municipal_admin_slide( $item, $index ) {
 	$is_template = '__index__' === $index;
 	?>
@@ -148,6 +180,7 @@ function sitio_cero_hero_municipal_admin_slide( $item, $index ) {
 	<?php
 }
 
+/** Render the Hero Municipal settings screen for authorized editors. */
 function sitio_cero_hero_municipal_admin_page() {
 	if ( ! current_user_can( sitio_cero_hero_municipal_capability() ) ) {
 		return;
