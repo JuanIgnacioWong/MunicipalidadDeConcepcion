@@ -413,6 +413,169 @@ function sitio_cero_get_participacion_public_links( $items ) {
 	return $links;
 }
 
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM property names.
+/**
+ * Adapt stored footer markup without changing the editor content.
+ *
+ * @param string $content    Rendered footer column content.
+ * @param bool   $is_contact Whether the column contains contact details.
+ * @param array  $channels   Configured contact channels.
+ * @return string Adapted footer column HTML.
+ */
+function sitio_cero_prepare_footer_column( $content, $is_contact, $channels ) {
+	$content = wp_kses_post( $content );
+	if ( '' === trim( $content ) || ! class_exists( 'DOMDocument' ) ) {
+		return $content;
+	}
+
+	$document = new DOMDocument();
+	$document->loadHTML(
+		'<!doctype html><html><head><meta charset="UTF-8"></head><body>' . $content . '</body></html>',
+		LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
+	);
+	$body = $document->getElementsByTagName( 'body' )->item( 0 );
+	if ( ! $body ) {
+		return $content;
+	}
+
+	$xpath = new DOMXPath( $document );
+	foreach ( $xpath->query( './/a | .//button', $body ) as $link ) {
+		$href  = trim( $link->getAttribute( 'href' ) );
+		$label = strtolower( remove_accents( trim( $link->textContent . ' ' . $link->getAttribute( 'aria-label' ) ) ) );
+		$host  = strtolower( (string) wp_parse_url( $href, PHP_URL_HOST ) );
+		if ( 'vecino.concepcion.cl' === $host || str_contains( $label, 'atencion al vecino' ) ) {
+			$item = $link->parentNode;
+			while ( $item instanceof DOMElement && ! in_array( $item->tagName, array( 'li', 'body', 'p' ), true ) ) {
+				$item = $item->parentNode;
+			}
+			// Remove a dedicated row, or only the link when the row has other content.
+			if ( $item instanceof DOMElement && 'body' !== $item->tagName && 1 === $xpath->query( './/a | .//button', $item )->length &&
+				trim( $item->textContent ) === trim( $link->textContent ) ) {
+				$item->parentNode->removeChild( $item );
+			} else {
+				$link->parentNode->removeChild( $link );
+			}
+		} elseif ( '#' === $href ) {
+			$label = $document->createElement( 'span' );
+			$label->setAttribute( 'class', 'footer-col__label' );
+			while ( $link->firstChild ) {
+				$label->appendChild( $link->firstChild );
+			}
+			$link->parentNode->replaceChild( $label, $link );
+		} elseif ( '#avisos' === $href && ! is_front_page() ) {
+			$link->setAttribute( 'href', home_url( '/#avisos' ) );
+		}
+	}
+
+	if ( $is_contact ) {
+		sitio_cero_format_footer_contact( $body, $channels );
+	}
+
+	foreach ( $body->getElementsByTagName( 'ul' ) as $list ) {
+		if ( ! $list->hasAttribute( 'role' ) ) {
+			$list->setAttribute( 'role', 'list' );
+		}
+	}
+
+	$html = '';
+	foreach ( $body->childNodes as $node ) {
+		$html .= $document->saveHTML( $node );
+	}
+	return $html;
+}
+
+/**
+ * Add icons to existing contact rows and fill a missing email from Canales.
+ *
+ * @param DOMElement $body     Root of the contact column fragment.
+ * @param array      $channels Configured contact channels.
+ */
+function sitio_cero_format_footer_contact( DOMElement $body, $channels ) {
+	$document = $body->ownerDocument;
+	$list     = $body->getElementsByTagName( 'ul' )->item( 0 );
+	$phone    = array();
+	$email    = '';
+
+	foreach ( $channels as $channel ) {
+		$url = $channel['url'] ?? '';
+		if ( str_starts_with( $url, 'tel:' ) ) {
+			$display = trim( $channel['description'] ?? '' );
+			if ( preg_match( '/^\+?[\d ().-]+$/D', $display ) && preg_replace( '/[^\d]/', '', $display ) === preg_replace( '/[^\d]/', '', $url ) ) {
+				$phone[ $url ] = $display;
+			}
+		} elseif ( '' === $email && str_starts_with( $url, 'mailto:' ) ) {
+			$email = is_email( substr( $url, 7 ) ) ? $url : '';
+		}
+	}
+
+	if ( '' !== $email && ! preg_match( '/[\w.+-]+@[\w.-]+\.[a-z]{2,}/iu', $body->textContent ) ) {
+		foreach ( $body->getElementsByTagName( 'a' ) as $link ) {
+			if ( str_starts_with( strtolower( $link->getAttribute( 'href' ) ), 'mailto:' ) ) {
+				$email = '';
+				break;
+			}
+		}
+		if ( '' !== $email ) {
+			if ( ! $list ) {
+				$list = $body->appendChild( $document->createElement( 'ul' ) );
+			}
+			$row  = $list->appendChild( $document->createElement( 'li' ) );
+			$link = $row->appendChild( $document->createElement( 'a' ) );
+			$link->setAttribute( 'href', $email );
+			$link->appendChild( $document->createTextNode( substr( $email, 7 ) ) );
+		}
+	}
+
+	if ( ! $list ) {
+		return;
+	}
+
+	foreach ( $list->childNodes as $row ) {
+		if ( ! $row instanceof DOMElement || 'li' !== $row->tagName ) {
+			continue;
+		}
+		$text = trim( $row->textContent );
+		$link = $row->getElementsByTagName( 'a' )->item( 0 );
+		$href = $link ? trim( $link->getAttribute( 'href' ) ) : '';
+		$icon = '';
+
+		if ( str_starts_with( strtolower( $href ), 'mailto:' ) || is_email( $text ) ) {
+			$icon = 'mail';
+		} elseif ( str_starts_with( strtolower( $href ), 'tel:' ) || preg_match( '/^\+?\d[\d ().-]{5,18}\d\.?$/D', $text ) ) {
+			$icon = 'call';
+			if ( isset( $phone[ $href ] ) && $link->firstChild instanceof DOMText && 1 === $link->childNodes->length &&
+				trim( $link->textContent ) === $text && preg_match( '/^\+?[\d ().-]+$/D', $text ) &&
+				preg_replace( '/[^\d]/', '', $text ) === preg_replace( '/[^\d]/', '', $phone[ $href ] ) ) {
+				$link->firstChild->data = $phone[ $href ];
+			}
+		} elseif ( preg_match( '/\b\d{1,2}:\d{2}\b/', $text ) ) {
+			$icon = 'schedule';
+		} elseif ( preg_match( '/\p{L}\s*\d/u', $text ) ) {
+			$icon = 'location_on';
+			if ( $row->firstChild instanceof DOMText && 1 === $row->childNodes->length ) {
+				$row->firstChild->data = preg_replace( '/(?<=\p{L})(\d+)(?=,|$)/u', ' $1', $text );
+			}
+		}
+
+		if ( '' === $icon ) {
+			continue;
+		}
+		if ( ! $link && $row->firstChild instanceof DOMText && 1 === $row->childNodes->length && in_array( $icon, array( 'mail', 'call' ), true ) ) {
+			$link = $document->createElement( 'a' );
+			$link->setAttribute( 'href', 'mail' === $icon ? 'mailto:' . $text : 'tel:' . preg_replace( '/[^\d+]/', '', $text ) );
+			$link->appendChild( $row->firstChild );
+			$row->appendChild( $link );
+		}
+
+		$row->setAttribute( 'class', trim( $row->getAttribute( 'class' ) . ' footer-col__contact-row' ) );
+		$symbol = $document->createElement( 'span', $icon );
+		$symbol->setAttribute( 'class', 'material-symbols-rounded' );
+		$symbol->setAttribute( 'aria-hidden', 'true' );
+		$row->insertBefore( $symbol, $row->firstChild );
+	}
+}
+// phpcs:enable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+
 function sitio_cero_get_menu_item_icon_markup( $menu_item_id, $base_class = 'acciones-bt__icon' ) {
 	$base_class = preg_replace( '/[^A-Za-z0-9_\\-]/', '', (string) $base_class );
 	if ( '' === trim( (string) $base_class ) ) {
@@ -563,15 +726,28 @@ function sitio_cero_service_tile_content( $label, $icon_markup = '' ) {
 		$icon_markup = '<span class="municipal-service-tile__icon municipal-service-tile__icon--google material-symbols-rounded" aria-hidden="true">description</span>';
 	}
 
-	$title = esc_html( wp_strip_all_tags( $label ) );
-	$text  = html_entity_decode( $title, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-	if ( preg_match( '/(*UCP)\A([\s\p{P}\p{S}]*[\p{L}\p{N}]\S*)(\s+.*[\p{L}\p{N}].*)\z/us', $text, $parts ) ) {
+	$text = html_entity_decode( esc_html( wp_strip_all_tags( $label ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	// CSS preserves these line breaks only in the compact layout.
+	$text  = trim( preg_replace( '/(*UCP)\s+/u', "\n", $text ) );
+	$title = htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+	if ( preg_match( '/(*UCP)\A(\S*[\p{L}\p{N}]\S*)\n(de)\n(\S*[\p{L}\p{N}]\S*)\z/iu', $text, $parts ) ) {
+		$first     = htmlspecialchars( $parts[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+		$connector = htmlspecialchars( $parts[2], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+		$last      = htmlspecialchars( $parts[3], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+		$title     = '<span class="municipal-service-tile__title-group">'
+			. '<span class="municipal-service-tile__title-group-content">' . $first
+			. ' <span class="municipal-service-tile__title-rest">' . $connector . '</span></span></span>'
+			. ' <span class="municipal-service-tile__title-rest municipal-service-tile__title-last">' . $last . '</span>';
+	} elseif ( preg_match( '/(*UCP)\A([\s\p{P}\p{S}]*[\p{L}\p{N}]\S*)(\s+.*[\p{L}\p{N}].*)\z/us', $text, $parts ) ) {
 		$first = htmlspecialchars( $parts[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 		$rest  = htmlspecialchars( $parts[2], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 		$title = $first . '<span class="municipal-service-tile__title-rest">' . $rest . '</span>';
 	}
 
-	return $icon_markup . '<span class="municipal-service-tile__title">' . $title . '</span>';
+	return $icon_markup
+		. '<span class="municipal-service-tile__title-box">'
+		. '<span class="municipal-service-tile__title">' . $title . '</span>'
+		. '</span>';
 }
 
 function sitio_cero_tramites_hero_menu_fallback() {
@@ -616,7 +792,7 @@ function sitio_cero_tramites_grid_menu_fallback() {
 			echo '<span class="tramites-card__sub">' . esc_html( $subtitle ) . '</span>';
 		}
 		echo '</span>';
-		echo '<span class="tramites-card__arrow" aria-hidden="true">&#x2192;</span>';
+		echo '<span class="tramites-card__arrow material-symbols-rounded" aria-hidden="true">chevron_right</span>';
 		echo '</a>';
 	}
 }
@@ -731,7 +907,7 @@ if ( ! class_exists( 'Sitio_Cero_Tramites_Grid_Menu_Walker' ) ) {
 				$item_output .= '<span class="tramites-card__sub">' . esc_html( $description ) . '</span>';
 			}
 			$item_output .= '</span>';
-			$item_output .= '<span class="tramites-card__arrow" aria-hidden="true">&#x2192;</span>';
+			$item_output .= '<span class="tramites-card__arrow material-symbols-rounded" aria-hidden="true">chevron_right</span>';
 			$item_output .= '</a>';
 
 			$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $menu_item, $depth, $args );

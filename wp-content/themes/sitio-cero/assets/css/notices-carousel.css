@@ -1,0 +1,282 @@
+#avisos.notices-carousel {
+	inline-size: 90vw;
+	max-inline-size: none;
+	box-sizing: border-box;
+	margin-inline: auto;
+	padding-block: clamp(2rem, 3vw, 3.5rem);
+	container: notices-carousel / inline-size;
+	--notice-gap: 16px;
+}
+
+#avisos.notices-carousel .municipal-home__heading {
+	margin-block-end: clamp(1rem, 1.45vw, 1.5rem);
+}
+
+.notices-carousel__stage {
+	position: relative;
+}
+
+.notices-carousel__track {
+	--visible: 1;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: calc((100% - (var(--visible) - 1) * var(--notice-gap)) / var(--visible));
+	gap: var(--notice-gap);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+}
+
+.notices-carousel__track--enhanced {
+	scrollbar-width: none;
+}
+
+.notices-carousel__track:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 3px;
+}
+
+.notices-carousel__card {
+	position: relative;
+	display: block;
+	min-inline-size: 0;
+	aspect-ratio: 2 / 1;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--color-white);
+	scroll-snap-align: start;
+}
+
+.notices-carousel__surface {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	border-radius: inherit;
+}
+
+#avisos .notices-carousel__surface:focus-visible {
+	outline-offset: -4px;
+}
+
+.notices-carousel__image--alternate {
+	position: absolute;
+	inset: 0;
+}
+
+.notices-carousel__grid-anchor {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	pointer-events: none;
+}
+
+.notices-carousel__media {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.notices-carousel__image--alternate {
+	opacity: 0;
+}
+
+.notices-carousel__surface:is(:hover, :focus-visible) .notices-carousel__image--alternate {
+	opacity: 1;
+}
+
+.notices-carousel__image {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+}
+
+.notices-carousel__card--text {
+	background: var(--color-brand);
+	color: var(--color-white);
+}
+
+.notices-carousel__card--text .notices-carousel__surface {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.35rem;
+	padding: clamp(0.7rem, 1vw, 1rem);
+}
+
+#avisos .notices-carousel__title {
+	margin: 0;
+	font-family: 'Montserrat', 'Segoe UI', sans-serif;
+	font-size: clamp(0.98rem, 0.55rem + 0.55vw, 1.2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.16;
+	text-transform: none;
+	text-wrap: pretty;
+}
+
+.notices-carousel__description {
+	margin: 0;
+	font-family: 'Raleway', 'Segoe UI', sans-serif;
+	font-size: 0.87rem;
+	font-weight: 400;
+	line-height: 1.28;
+	color: var(--home-accent);
+}
+
+.notices-carousel__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	align-self: flex-end;
+	margin-block-start: auto;
+	font-family: 'Montserrat', 'Segoe UI', sans-serif;
+	font-size: 0.79rem;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.notices-carousel__cta .material-symbols-rounded {
+	font-size: 1.02rem;
+}
+
+.notices-carousel__arrow:not([hidden]) {
+	position: absolute;
+	inset-block-start: calc(100% + 8px);
+	display: grid;
+	place-items: center;
+	inline-size: 44px;
+	block-size: 44px;
+	padding: 0;
+	border: 1px solid var(--color-brand);
+	border-radius: 50%;
+	background: var(--color-white);
+	color: var(--color-brand);
+	cursor: pointer;
+}
+
+.notices-carousel__arrow--prev {
+	inset-inline-start: 0;
+}
+
+.notices-carousel__arrow--next {
+	inset-inline-end: 0;
+}
+
+.notices-carousel__arrow .material-symbols-rounded {
+	font-size: 1.35rem;
+}
+
+.notices-carousel__arrow[aria-disabled="true"] {
+	border-color: var(--home-line);
+	background: transparent;
+	color: var(--home-muted);
+	cursor: default;
+}
+
+.notices-carousel__arrow[aria-disabled="false"]:hover {
+	background: var(--color-brand);
+	color: var(--color-white);
+}
+
+.notices-carousel__pagination:not([hidden]) {
+	display: flex;
+	justify-content: safe center;
+	align-items: center;
+	gap: 4px;
+	inline-size: calc(100% - 104px);
+	min-block-size: 44px;
+	margin-block-start: 8px;
+	margin-inline: auto;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.notices-carousel__dot {
+	display: grid;
+	place-items: center;
+	flex: 0 0 26px;
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 1rem;
+	background: transparent;
+	cursor: pointer;
+}
+
+.notices-carousel__dot:focus-visible {
+	outline-offset: -2px;
+}
+
+.notices-carousel__dot::before {
+	content: '';
+	inline-size: 9px;
+	block-size: 9px;
+	border-radius: 1rem;
+	background-color: #9a8a8d;
+}
+
+.notices-carousel__dot[aria-current="true"]::before {
+	inline-size: 24px;
+	background-color: var(--home-maroon);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.notices-carousel__track {
+		scroll-behavior: smooth;
+	}
+}
+
+@container notices-carousel (inline-size >= 37rem) {
+	.notices-carousel__track { --visible: 2; }
+}
+
+@container notices-carousel (inline-size >= 51rem) {
+	.notices-carousel__track { --visible: 3; }
+}
+
+@container notices-carousel (inline-size >= 55rem) {
+	.notices-carousel__pagination:not([hidden]) {
+		inline-size: 100%;
+	}
+
+	.notices-carousel__arrow:not([hidden]) {
+		inset-block-start: 50%;
+		translate: 0 -50%;
+	}
+
+	.notices-carousel__arrow--prev {
+		inset-inline-start: calc(-1 * min(3.5rem, 4.7vw));
+	}
+
+	.notices-carousel__arrow--next {
+		inset-inline-end: calc(-1 * min(3.5rem, 4.7vw));
+	}
+}
+
+@container notices-carousel (inline-size >= 68rem) {
+	.notices-carousel__track { --visible: 4; }
+}
+
+@container notices-carousel (inline-size >= 96rem) {
+	.notices-carousel__track { --visible: 5; }
+}
+
+.notices-carousel__card--text:has(a) :is(.notices-carousel__title, .notices-carousel__description) {
+	display: -webkit-box;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.notices-carousel__card--text:not(:has(a)) {
+	aspect-ratio: auto;
+	min-block-size: calc((100cqi - (var(--visible) - 1) * var(--notice-gap)) / var(--visible) / 2);
+	overflow-wrap: anywhere;
+}
+
+.notices-carousel__card--text:not(:has(a)) .notices-carousel__surface {
+	block-size: auto;
+}

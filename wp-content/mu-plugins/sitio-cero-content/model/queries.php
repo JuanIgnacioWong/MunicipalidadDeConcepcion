@@ -153,6 +153,7 @@ function sitio_cero_get_footer_columns( $limit = 4 ) {
 
 			$columns[] = array(
 				'title'   => $title,
+				'slug'    => $post->post_name,
 				'content' => apply_filters( 'the_content', $raw_content ),
 			);
 		}

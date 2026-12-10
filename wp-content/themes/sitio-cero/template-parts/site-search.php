@@ -9,8 +9,10 @@ defined( 'ABSPATH' ) || exit;
 
 $inline      = 'inline' === ( $args['placement'] ?? '' );
 $input_id    = $inline ? 'municipal-home-search' : 'site-header-search-input';
-$label       = $inline ? __( 'Busca trámites, servicios o noticias.', 'sitio-cero' ) : __( 'Buscar en el sitio', 'sitio-cero' );
-$placeholder = $inline ? __( 'Ej. permiso de circulación', 'sitio-cero' ) : __( 'Buscar noticias, direcciones, avisos...', 'sitio-cero' );
+$copy        = $inline ? ( $args['copy'] ?? array() ) : array();
+$label       = $copy['label'] ?? ( $inline ? __( 'Busca trámites, servicios o noticias.', 'sitio-cero' ) : __( 'Buscar en el sitio', 'sitio-cero' ) );
+$placeholder = $copy['placeholder'] ?? ( $inline ? __( 'Ej. permiso de circulación', 'sitio-cero' ) : __( 'Buscar noticias, direcciones, avisos...', 'sitio-cero' ) );
+$submit      = $copy['submit'] ?? __( 'Buscar', 'sitio-cero' );
 ?>
 <search
 	class="<?php echo $inline ? 'municipal-home__search-shell' : 'site-header-search-shell'; ?>"
@@ -62,7 +64,7 @@ $placeholder = $inline ? __( 'Ej. permiso de circulación', 'sitio-cero' ) : __(
 				<?php if ( $inline ) : ?>
 					<span class="material-symbols-rounded" aria-hidden="true">search</span>
 				<?php endif; ?>
-				<?php esc_html_e( 'Buscar', 'sitio-cero' ); ?>
+			<?php echo esc_html( $submit ); ?>
 			</button>
 		</div>
 	</form>

@@ -3151,6 +3151,9 @@
     "model/queries",
     "model/search",
     "model/collections",
+    "model/hero-municipal",
+    "model/hero-principal",
+    "model/tramites",
     "model/post-types",
     "model/initial-content",
     "model/installation",
@@ -3159,6 +3162,10 @@
     "admin/actions",
     "admin/forms",
     "admin/assets",
-    "admin/listings"
+    "admin/listings",
+    "admin/hero-media",
+    "admin/hero-municipal",
+    "admin/hero-principal",
+    "admin/tramites"
   ]
 }
