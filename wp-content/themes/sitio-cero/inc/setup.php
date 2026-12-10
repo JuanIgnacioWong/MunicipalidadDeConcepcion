@@ -39,9 +39,7 @@ function sitio_cero_assets() {
 	if ( sitio_cero_public_uses_dashicons() ) {
 		wp_enqueue_style( 'dashicons' );
 	}
-	$montserrat_weights = is_front_page() ? '100;400;600;700' : '100;600;700';
-	$news_font          = is_front_page() ? '&family=Raleway:wght@400' : '';
-	wp_enqueue_style( 'sitio-cero-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@' . $montserrat_weights . '&family=Poppins:wght@100;300;700' . $news_font . '&family=Source+Sans+3:wght@400;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap', array(), null );
+	wp_enqueue_style( 'sitio-cero-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;600;700&family=Poppins:wght@100;300;700&family=Raleway:wght@400&family=Source+Sans+3:wght@400;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap', array(), null );
 	wp_register_style( 'sitio-cero-material-symbols', false, array( 'sitio-cero-fonts' ), null );
 	wp_enqueue_style( 'sitio-cero-material-symbols' );
 

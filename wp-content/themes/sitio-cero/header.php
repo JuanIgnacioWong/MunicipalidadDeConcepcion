@@ -9,8 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $is_municipal_home = is_front_page();
 $is_participation  = is_singular( 'participacion_c' );
-$use_redesign      = $is_municipal_home || $is_participation;
-$page_classes      = $use_redesign ? array( 'municipal-redesign' ) : array();
+$page_classes      = $is_municipal_home || $is_participation ? array( 'municipal-redesign' ) : array();
 if ( $is_municipal_home ) {
 	$page_classes[] = 'municipal-home-page';
 }
@@ -126,25 +125,9 @@ if ( $is_municipal_home ) {
 	</div>
 </div>
 
-<?php
-if ( ! $is_participation && function_exists( 'sitio_cero_render_breadcrumbs' ) ) {
-	sitio_cero_render_breadcrumbs();
-}
-?>
-
-<?php if ( ! $use_redesign ) : ?>
-	<div class="site-brandbar">
-		<div class="container site-brandbar__inner">
-			<?php get_template_part( 'template-parts/brand-logo' ); ?>
-		</div>
-	</div>
-<?php endif; ?>
-
 <header class="site-header">
 	<div class="container site-header__inner">
-		<?php if ( $use_redesign ) : ?>
-			<?php get_template_part( 'template-parts/brand-logo' ); ?>
-		<?php endif; ?>
+		<?php get_template_part( 'template-parts/brand-logo' ); ?>
 		<button
 			class="nav-toggle"
 			type="button"
@@ -182,3 +165,8 @@ if ( ! $is_participation && function_exists( 'sitio_cero_render_breadcrumbs' ) )
 		</div>
 	</div>
 </header>
+
+<?php
+if ( ! $is_participation && function_exists( 'sitio_cero_render_breadcrumbs' ) ) {
+	sitio_cero_render_breadcrumbs();
+}
