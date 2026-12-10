@@ -1,0 +1,15 @@
+.sitio-cero-concejo-image-preview { margin-top:8px; border:1px dashed #ccd0d4; border-radius:6px; background:#f6f7f7; min-height:120px; display:flex; align-items:center; justify-content:center; padding:6px; }
+		.sitio-cero-concejo-image-preview__img { max-height:160px; max-width:100%; height:auto; width:auto; display:block; }
+		.sitio-cero-concejo-image-placeholder { font-size:12px; color:#646970; }
+
+.sitio-cero-bio-signers { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sitio-cero-bio-signers__field { margin:0; }
+.sitio-cero-concejo-table { max-width:100%; }
+.sitio-cero-concejo-table__name { width:26%; }
+.sitio-cero-concejo-table__email { width:20%; }
+.sitio-cero-concejo-table__social { width:30%; }
+.sitio-cero-concejo-table__image { width:24%; }
+.sitio-cero-concejo-social { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.sitio-cero-concejo-social__field { display:flex; flex-direction:column; gap:4px; font-size:12px; }
+.sitio-cero-concejo-image-preview .is-hidden { display:none; }
+.sitio-cero-agenda-canal-row { border:1px solid #dcdcde; padding:12px; margin:0 0 10px 0; }

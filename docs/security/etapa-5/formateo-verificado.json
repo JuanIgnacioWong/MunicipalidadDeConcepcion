@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "compared": 15,
+    "identical_render": true,
+    "differences": []
+  },
+  "public": {
+    "compared": 11,
+    "identical_render": true,
+    "differences": []
+  },
+  "scope": "Formatting acceptance, not equivalence proof for all stage5 behavior. PHP token fingerprint and rendered output are complementary.",
+  "php_instruction_changes_accepted_by_formatter": 0,
+  "php_formatter_restricted_to_php_extension": true
+}

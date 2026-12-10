@@ -1,3 +1,7 @@
+(function () {
+    const scTranslate = (message, domain) => window.wp?.i18n ? window.wp.i18n.__(message, domain) : message;
+    const scFormat = (format, ...values) => window.wp?.i18n ? window.wp.i18n.sprintf(format, ...values) : format.replace(/%[sd]/g, () => String(values.shift()));
+    const scEscape = (value) => window.wp?.escapeHtml ? window.wp.escapeHtml.escapeAttribute(value) : String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 (function ($) {
     'use strict';
 
@@ -7,14 +11,14 @@
     const getConfig = () => {
         if (typeof sitioCeroAvisoGrilla === 'undefined') {
             return {
-                frameTitle: 'Selecciona una imagen',
-                frameButton: 'Usar imagen'
+                frameTitle: scTranslate("Selecciona una imagen", 'sitio-cero'),
+                frameButton: scTranslate("Usar imagen", 'sitio-cero')
             };
         }
 
         return {
-            frameTitle: sitioCeroAvisoGrilla.frameTitle || 'Selecciona una imagen',
-            frameButton: sitioCeroAvisoGrilla.frameButton || 'Usar imagen'
+            frameTitle: sitioCeroAvisoGrilla.frameTitle || scTranslate("Selecciona una imagen", 'sitio-cero'),
+            frameButton: sitioCeroAvisoGrilla.frameButton || scTranslate("Usar imagen", 'sitio-cero')
         };
     };
 
@@ -76,11 +80,11 @@
         }
 
         if (url !== '') {
-            $img.attr('src', url).show();
-            $placeholder.hide();
+            $img.attr('src', url).css('display', '').removeClass('is-hidden');
+            $placeholder.css('display', '').addClass('is-hidden');
         } else {
-            $img.attr('src', '').hide();
-            $placeholder.show();
+            $img.attr('src', '').css('display', '').addClass('is-hidden');
+            $placeholder.css('display', '').removeClass('is-hidden');
         }
     };
 
@@ -97,8 +101,8 @@
 
         if ($img.length > 0) {
             $img.on('error', () => {
-                $img.hide();
-                $placeholder.show();
+                $img.css('display', '').addClass('is-hidden');
+                $placeholder.css('display', '').removeClass('is-hidden');
             });
         }
 
@@ -128,3 +132,5 @@
         });
     });
 })(jQuery);
+
+})();

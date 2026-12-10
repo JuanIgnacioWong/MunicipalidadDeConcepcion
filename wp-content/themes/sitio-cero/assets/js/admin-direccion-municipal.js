@@ -1,9 +1,13 @@
+(function () {
+    const scTranslate = (message, domain) => window.wp?.i18n ? window.wp.i18n.__(message, domain) : message;
+    const scFormat = (format, ...values) => window.wp?.i18n ? window.wp.i18n.sprintf(format, ...values) : format.replace(/%[sd]/g, () => String(values.shift()));
+    const scEscape = (value) => window.wp?.escapeHtml ? window.wp.escapeHtml.escapeAttribute(value) : String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 (function ($) {
     'use strict';
 
     const config = window.sitioCeroDireccionMunicipal || {};
-    const resourceBlockLabel = String(config.resourceBlockLabel || 'Bloque');
-    const sectionLabel = String(config.sectionLabel || 'Seccion');
+    const resourceBlockLabel = String(config.resourceBlockLabel || scTranslate("Bloque", 'sitio-cero'));
+    const sectionLabel = String(config.sectionLabel || scTranslate("Seccion", 'sitio-cero'));
 
     const initPhones = () => {
         $('[data-phones-list]').each((_, listElement) => {
@@ -262,3 +266,5 @@
         initSections();
     });
 })(jQuery);
+
+})();

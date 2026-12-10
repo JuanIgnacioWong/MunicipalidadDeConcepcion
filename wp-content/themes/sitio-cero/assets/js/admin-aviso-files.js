@@ -1,3 +1,7 @@
+(function () {
+    const scTranslate = (message, domain) => window.wp?.i18n ? window.wp.i18n.__(message, domain) : message;
+    const scFormat = (format, ...values) => window.wp?.i18n ? window.wp.i18n.sprintf(format, ...values) : format.replace(/%[sd]/g, () => String(values.shift()));
+    const scEscape = (value) => window.wp?.escapeHtml ? window.wp.escapeHtml.escapeAttribute(value) : String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 (function ($) {
     'use strict';
 
@@ -197,9 +201,9 @@
 
             if (!mediaFrame) {
                 mediaFrame = wp.media({
-                    title: config.frameTitle || 'Selecciona archivos',
+                    title: config.frameTitle || scTranslate("Selecciona archivos", 'sitio-cero'),
                     button: {
-                        text: config.frameButton || 'Agregar archivos'
+                        text: config.frameButton || scTranslate("Agregar archivos", 'sitio-cero')
                     },
                     multiple: true
                 });
@@ -241,3 +245,5 @@
         initWithin(document);
     });
 })(jQuery);
+
+})();

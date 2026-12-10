@@ -1,0 +1,45 @@
+{
+    "translation-revision-date": "2026-11-17 00:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/admin-seo-live.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Sin titulo SEO. Agrega uno para mejorar relevancia.": [
+                "No SEO title. Add one to improve relevance."
+            ],
+            "Titulo corto (%d). Ideal: 30-60.": [
+                "Short title (%d). Ideal: 30-60."
+            ],
+            "Titulo optimo (%d).": [
+                "Optimal title (%d)."
+            ],
+            "Titulo algo largo (%d). Ideal: 30-60.": [
+                "Title slightly long (%d). Ideal: 30-60."
+            ],
+            "Titulo muy largo (%d).": [
+                "Title too long (%d)."
+            ],
+            "Sin meta descripcion. Agrega un resumen de 70-160.": [
+                "No meta description. Add a summary of 70-160 characters."
+            ],
+            "Descripcion corta (%d). Ideal: 70-160.": [
+                "Short description (%d). Ideal: 70-160."
+            ],
+            "Descripcion optima (%d).": [
+                "Optimal description (%d)."
+            ],
+            "Descripcion algo larga (%d). Ideal: 70-160.": [
+                "Description slightly long (%d). Ideal: 70-160."
+            ],
+            "Descripcion muy larga (%d).": [
+                "Description too long (%d)."
+            ]
+        }
+    }
+}

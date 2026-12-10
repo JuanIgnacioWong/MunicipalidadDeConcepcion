@@ -1,0 +1,113 @@
+{
+  "policy": "Generated compatibility copies; edit canonical MU assets and rerun this command. Existing URLs are preserved.",
+  "assets": [
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-aviso-files.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-aviso-files.css",
+      "source_sha256": "e535d8511f6d666083c4f6692f956cb56408dd72cba73629e00f8d41c0df2954",
+      "generated_sha256": "e535d8511f6d666083c4f6692f956cb56408dd72cba73629e00f8d41c0df2954"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-direccion-municipal.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-direccion-municipal.css",
+      "source_sha256": "891fb5f960653a240d853236a03633a1c5218ab0856bc8154c0486bb18a6ea6c",
+      "generated_sha256": "891fb5f960653a240d853236a03633a1c5218ab0856bc8154c0486bb18a6ea6c"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-menu-icons.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-menu-icons.css",
+      "source_sha256": "e3ce1c9bda5d917405fc4169672cc99d569f5ecf33680398c2910e9b988cc036",
+      "generated_sha256": "e3ce1c9bda5d917405fc4169672cc99d569f5ecf33680398c2910e9b988cc036"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-noticia-gallery.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-noticia-gallery.css",
+      "source_sha256": "a945709ce6c1a1f330e7092f15e25fea62ad463dbed3d36068c53de47b46ef2c",
+      "generated_sha256": "a945709ce6c1a1f330e7092f15e25fea62ad463dbed3d36068c53de47b46ef2c"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-participacion-ciudadana.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-participacion-ciudadana.css",
+      "source_sha256": "46449434aecb278a6b283b7e3a06bbd4fc560b313584e0d331c609736e4b3b77",
+      "generated_sha256": "46449434aecb278a6b283b7e3a06bbd4fc560b313584e0d331c609736e4b3b77"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-plan-regulador.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-plan-regulador.css",
+      "source_sha256": "b534f04264f99b8b12f77302f7e5909abd1dbbd7150804928cbd76b5149953f8",
+      "generated_sha256": "b534f04264f99b8b12f77302f7e5909abd1dbbd7150804928cbd76b5149953f8"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-seo-live.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-seo-live.css",
+      "source_sha256": "f35df7cf7526f2abe6ad831b05becdf17815a587c5ffa0bea499013ca30d1b81",
+      "generated_sha256": "f35df7cf7526f2abe6ad831b05becdf17815a587c5ffa0bea499013ca30d1b81"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/css/admin-topbar-sort.css",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-topbar-sort.css",
+      "source_sha256": "684ded2187b3efdf2b281b91eb66a453d652a252e35b5f353822d2493d1461b4",
+      "generated_sha256": "684ded2187b3efdf2b281b91eb66a453d652a252e35b5f353822d2493d1461b4"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-aviso-files.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-aviso-files.js",
+      "source_sha256": "52c3ecb2abde8109e57694b29613745633ecbe03cb16f75aa647bb6eb31e1f63",
+      "generated_sha256": "7b961bee2dd228b8657d7e12652048c05122b977c2857c5d0e6695931a7cbc06"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-aviso-grilla.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-aviso-grilla.js",
+      "source_sha256": "dde02b5cc212c06cc97dc22cee560f4b14412db1002c07f9bdd4b72cbf0408a8",
+      "generated_sha256": "30794826f14096e6db827edc74d700c599ab12e1b4ac4b0a3a72bb6bb1c2496e"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-concursos-publicos.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-concursos-publicos.js",
+      "source_sha256": "05150e982d3b25eaad1d096175d249cdddc7542574e52311f5a3b2cfa526c1df",
+      "generated_sha256": "864540cb8eb98da88fd427f2d6fa83d1553aa0e2232fd4eea8ac12969dc8cd40"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-direccion-municipal.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-direccion-municipal.js",
+      "source_sha256": "2378e6dc652440e953324f04102ab3c7956871b52950b5a1f83f4bc3255b737b",
+      "generated_sha256": "85ad4036bd4d7d0594a849e860b8f8e93ef13736c0c3c38de1e63e0f6ece6881"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-lamina-sort.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-lamina-sort.js",
+      "source_sha256": "cba10466d390bf05cdadf5ad5baad9140e5fe34097ae596b05555d33f4ccb47d",
+      "generated_sha256": "71c83fea79f7e89c3d407abd3ea6b6563c8c5c0d8e6d27c142e908acde66c334"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-noticia-gallery.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-noticia-gallery.js",
+      "source_sha256": "c551da566fb95ba9fa8a66a133909b5a63c6e668b6b362ae6e6c3aa06a867367",
+      "generated_sha256": "52c737e0fb851e5f89f128d5fed54a5d27ee0730a7e87b8bedeefe09aa208133"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-participacion-ciudadana.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-participacion-ciudadana.js",
+      "source_sha256": "24acae4e2fb0e39829a29898aa62052711063e7c27fe041bd45f174c59e9204f",
+      "generated_sha256": "24acae4e2fb0e39829a29898aa62052711063e7c27fe041bd45f174c59e9204f"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-plan-regulador.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-plan-regulador.js",
+      "source_sha256": "133f65cffcafb5a44bec262e2399454e5b1b2e955d4c8ed26e8d8dbfd5ff32ff",
+      "generated_sha256": "a0d2a7913f22ec36aa40f8c79f3d0a49cf5debbcefd86c9d3f942fcfa35e24f8"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-seo-live.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-seo-live.js",
+      "source_sha256": "afcfa3c50bd3a2f9c1ed922a40006194262d7bb993f58b712d27fb931dab4297",
+      "generated_sha256": "ac2cbaac4cb64625fa8e902b7041f654ff38399709bf8e25b97632ffedc3f0d1"
+    },
+    {
+      "legacy": "wp-content/themes/sitio-cero/assets/js/admin-topbar-sort.js",
+      "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-topbar-sort.js",
+      "source_sha256": "251ce861253b43dd83fdda01d94c572cc9345353516ce6312aa0f5f0ac1641db",
+      "generated_sha256": "2b2c71662886dc3d82070f518c873d06f08c0f47ad11727b3c1cd41bc85a2658"
+    }
+  ]
+}

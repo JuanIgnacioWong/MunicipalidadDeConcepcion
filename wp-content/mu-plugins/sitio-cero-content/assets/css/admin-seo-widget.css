@@ -1,0 +1,13 @@
+.sitio-cero-seo-widget__score { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+		.sitio-cero-seo-widget__badge { font-weight:700; font-size:12px; padding:2px 8px; border-radius:999px; color:#fff; }
+		.sitio-cero-seo-widget__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:8px 0 10px; }
+		.sitio-cero-seo-widget__metric { background:#f6f8fb; border:1px solid #e3e8f1; border-radius:8px; padding:8px; }
+		.sitio-cero-seo-widget__metric strong { display:block; font-size:13px; color:#0f2343; }
+		.sitio-cero-seo-widget__metric span { font-size:12px; color:#4e627d; }
+		.sitio-cero-seo-widget__list { margin:6px 0 0 16px; }
+		.sitio-cero-seo-widget__list li { margin:0 0 4px; }
+		.sitio-cero-seo-widget__distribution { margin-top:8px; border-top:1px solid #e3e8f1; padding-top:8px; }
+
+.sitio-cero-seo-widget__badge--saludable { background:#0a7f37; }
+.sitio-cero-seo-widget__badge--medio { background:#a16800; }
+.sitio-cero-seo-widget__badge--critico { background:#b42318; }

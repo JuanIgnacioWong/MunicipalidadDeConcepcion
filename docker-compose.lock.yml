@@ -1,0 +1,7 @@
+# Optional immutable reproduction of the verified local images.
+# Read-only validation does not recreate the existing installation.
+services:
+  wordpress:
+    image: wordpress@sha256:bb4b56895aa3afd18788951b09279ecf7a81bc9e64ed33ae304810f10742521f
+  db:
+    image: mysql@sha256:99d774bf02a48a1bb1c599920d2571946d31e5940b854b02737d5e95c184358f

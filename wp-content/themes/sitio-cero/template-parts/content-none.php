@@ -1,4 +1,13 @@
+<?php
+/**
+ * Render the content none template.
+ *
+ * @package Sitio_Cero
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
 <section class="empty-state">
-    <h3><?php esc_html_e('Todavía no hay contenido publicado.', 'sitio-cero'); ?></h3>
-    <p><?php esc_html_e('Crea una entrada o página desde el panel para ver resultados aquí.', 'sitio-cero'); ?></p>
+	<h3><?php esc_html_e( 'Todavía no hay contenido publicado.', 'sitio-cero' ); ?></h3>
+	<p><?php esc_html_e( 'Crea una entrada o página desde el panel para ver resultados aquí.', 'sitio-cero' ); ?></p>
 </section>
