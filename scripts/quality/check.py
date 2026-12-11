@@ -60,7 +60,7 @@ def main():
             relative = str(Path(path).resolve().relative_to(ROOT))
             for message in details['messages']:
                 counts['|'.join([relative, message['source'], message['type']])] += 1
-        baseline = json.loads((ROOT / 'docs/security/etapa-5/wpcs-baseline.json').read_text())['counts']
+        baseline = json.loads((ROOT / 'resources/quality/wpcs-baseline.json').read_text())['counts']
         increases = {key: value - baseline.get(key, 0) for key, value in counts.items() if value > baseline.get(key, 0)}
         print('Full WPCS: ' + str(data['totals']['errors']) + ' errors, ' + str(data['totals']['warnings']) + ' warnings; increases=' + str(sum(increases.values())), flush=True)
         if increases or (args.strict_standards and counts):

@@ -1,5 +1,7 @@
 # Etapa 2 — integridad del contenido y acciones administrativas
 
+> Documento histórico. Conserva resultados y límites de su fecha original; no describe automáticamente el estado actual. Consultar el [archivo documental](../README.md) para localizar evidencias privadas y las guías vigentes.
+
 Fecha: 16 de noviembre de 2026. Alcance: **entorno local `concepcioncl`**, en este repositorio.
 
 ## Objetivo y alcance
