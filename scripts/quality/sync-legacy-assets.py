@@ -28,5 +28,5 @@ for folder in ['css','js']:
 if args.check:
  if errors:raise SystemExit('Compatibility assets differ: '+', '.join(errors))
 else:
- target=ROOT/'docs/security/compatibilidad-assets.json';target.write_text(json.dumps({'policy':'Generated compatibility copies; edit canonical MU assets and rerun this command. Existing URLs are preserved.','assets':records},indent=2)+'\n')
+ target=ROOT/'resources/quality/compatibilidad-assets.json';target.write_text(json.dumps({'policy':'Generated compatibility copies; edit canonical MU assets and rerun this command. Existing URLs are preserved.','assets':records},indent=2)+'\n')
 print(str(len(records))+' compatibility assets '+('verified' if args.check else 'synchronized')+'.')
