@@ -12,7 +12,7 @@ Revisión documental: 11 de diciembre de 2026, basada en el código y los script
 | Servidor web | Instalación WordPress operativa, HTTPS y rutas permanentes funcionales. |
 | Archivos | Permisos de lectura para tema/MU-plugins y permisos de escritura de medios administrados por WordPress. |
 | Publicación por scripts | Bash, PHP CLI 8.2+, `rsync`, `tar`, `mktemp` y herramientas estándar usadas por `scripts/cpanel/`. |
-| Publicación desde cPanel | Git Version Control con soporte para `.cpanel.yml`, acceso al repositorio y destino existente validado. |
+| Publicación desde cPanel | Integración pendiente: al preparar el despliegue, reincorporar `.cpanel.yml` y confirmar Git Version Control, acceso al repositorio y destino existente. |
 | Recuperación | Una ubicación privada fuera del sitio público para respaldos y un procedimiento de restauración ensayado. |
 
 La cabecera del tema conserva metadatos de compatibilidad antiguos. Los mínimos declarados no certifican todas las combinaciones de WordPress, PHP y plugins. Las versiones observadas en noviembre de 2026 están en [el registro histórico](archive/security/versiones.json).

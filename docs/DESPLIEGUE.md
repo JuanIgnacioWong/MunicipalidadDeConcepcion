@@ -34,6 +34,8 @@ Conserva BD, `wp-config.php`, núcleo, uploads y componentes ajenos. Las migraci
 
 ## cPanel y comprobaciones posteriores
 
-`.cpanel.yml` conserva el destino heredado `REDACTED_PRIVATE_PATH`. Confirmar cuenta, dominio y ruta antes de ejecutar sus tareas. La reorganización no valida ese destino ni publica cambios en el servidor.
+`.cpanel.yml` se retiró del repositorio el 11 de diciembre de 2026. La integración de despliegue con cPanel queda pendiente hasta preparar la publicación. Los scripts de empaquetado, simulación y publicación manual permanecen disponibles.
+
+Al preparar el despliegue, reincorporar un `.cpanel.yml` genérico que invoque el script y cargar el destino desde una configuración privada del servidor, fuera del repositorio y de la carpeta pública. Confirmar cuenta, dominio, ruta y respaldo antes de ejecutar sus tareas. La ruta anterior permanece en el historial de Git; esta retirada no reescribe commits anteriores.
 
 Comprobar portada, búsqueda, navegación, formularios administrativos, medios, permisos y cachés después de publicar. Para recuperación, seguir [operación y calidad](OPERACION-Y-CALIDAD.md). Consultar las capacidades por confirmar en [requisitos de hosting](REQUERIMIENTOS-HOSTING-CPANEL-BHM.md).

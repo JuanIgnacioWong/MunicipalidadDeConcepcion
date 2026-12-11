@@ -44,7 +44,7 @@ El check revisa sintaxis, compatibilidad de assets, Composer, patrones de secret
 bash scripts/cpanel/package-code.sh
 ```
 
-El paquete se guarda en `.private/packages/` y contiene exclusivamente el tema y los MU-plugins propios. Publicarlos juntos. La [guía de despliegue](docs/DESPLIEGUE.md) detalla simulación, respaldo y verificaciones. El destino de `.cpanel.yml` requiere confirmación antes de usarlo en un servidor.
+El paquete se guarda en `.private/packages/` y contiene exclusivamente el tema y los MU-plugins propios. Publicarlos juntos. La [guía de despliegue](docs/DESPLIEGUE.md) detalla simulación, respaldo y verificaciones. `.cpanel.yml` se retiró del repositorio y se reincorporará al preparar el despliegue, con el destino definido en una configuración privada del servidor.
 
 ## Documentación
 

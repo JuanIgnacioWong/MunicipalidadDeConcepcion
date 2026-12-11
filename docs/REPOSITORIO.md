@@ -16,6 +16,7 @@ Un archivo debe quedar en Git si permite ejecutar el código propio, reconstruir
 | Compose, superposición de imágenes y `.env.example` | Mantener | Describen el entorno sin credenciales. |
 | Configuración de `projects/sitio-cero/` | Mantener | Instalación independiente; no se ha demostrado que pueda retirarse. |
 | Scripts de publicación, recuperación y pruebas | Mantener | Verifican publicación y conservación de datos. |
+| `.cpanel.yml` | Retirado hasta preparar el despliegue | Reincorporar una configuración genérica con el destino definido de forma privada en el servidor. |
 | `package-full-deploy.sh` | Mantener como alias heredado | Redirige al paquete de código; una prueba comprueba que no incluya BD ni configuración. |
 | Manifiesto de assets y línea base WPCS | Mantener en `resources/quality/` | Son entradas de las herramientas, no reportes descartables. |
 | Guías y contrato de campos | Mantener en `docs/` | Documentación de mantenimiento. |
