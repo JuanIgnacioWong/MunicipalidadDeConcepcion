@@ -9,8 +9,7 @@ Thumbs.db
 
 # Local backups and logs (never deployment inputs)
 backups/
-deploy/full/*
-!deploy/full/.gitkeep
+/deploy/
 *.sql
 *.sql.gz
 *.sql.enc
@@ -33,3 +32,33 @@ vendor/
 __pycache__/
 *.py[cod]
 .phpcs-cache
+
+# WordPress runtime and third-party components live in the installation
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/.htaccess
+/license.txt
+/readme.html
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/mu-plugins/
+/wp-content/themes/*
+!/wp-content/themes/sitio-cero/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/cpt-menu-alpha-order.php
+!/wp-content/mu-plugins/sitio-cero-content.php
+!/wp-content/mu-plugins/sitio-cero-content/
+
+# Root-level delivery archives and workstation preferences
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
+/.conductor/
+/.idea/
+/.vscode/
+.pytest_cache/
+.ruff_cache/

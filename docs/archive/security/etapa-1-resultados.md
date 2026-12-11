@@ -1,5 +1,7 @@
 # Etapa 1 — resultados y seguimiento
 
+> Documento histórico. Conserva resultados y límites de su fecha original; no describe automáticamente el estado actual. Consultar el [archivo documental](../README.md) para localizar evidencias privadas y las guías vigentes.
+
 Fecha: 16 de noviembre de 2026. Alcance autorizado: **solo el entorno local de este repositorio**.
 
 ## Estado de cierre

@@ -1,5 +1,7 @@
 # Etapa 4 — rendimiento, frontend y accesibilidad
 
+> Documento histórico. Conserva resultados y límites de su fecha original; no describe automáticamente el estado actual. Consultar el [archivo documental](../README.md) para localizar evidencias privadas y las guías vigentes.
+
 Fecha: 17 de noviembre de 2026. Alcance: **solo el entorno local `concepcioncl`, `http://localhost:8080`**.
 
 La implementación está aplicada y comprobada localmente. Se mantienen el contenido institucional, las URLs, los CPT, las meta keys, los documentos, la configuración pública y las identidades de los contenedores. No hubo importación SQL, seeds ni creación de usuarios en el entorno original. El hosting no se intervino.
@@ -40,7 +42,7 @@ Conjunto ampliado: **360 noticias, 45 láminas, 45 avisos y 45 concursos adicion
 | Concursos, consultas SQL | 34 | 39 | Conteos de paginación y comprobación de assets. |
 | Concursos, consultas sin límite | 2 | 0 | Diez registros por estado y página. |
 
-Con el contenido original, el informe SEO pasa de 63 a 16 consultas en frío y la búsqueda de ocho términos de 83 a 31. El informe completo conserva el mismo hash antes y después en ambos conjuntos; los valores y hashes se publican en [mediciones.json](REDACTED_PRIVATE_PATH).
+Con el contenido original, el informe SEO pasa de 63 a 16 consultas en frío y la búsqueda de ocho términos de 83 a 31. El informe completo conserva el mismo hash antes y después en ambos conjuntos; los valores y hashes se publican en mediciones.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-4/mediciones.json`).
 
 Las consultas completas de navegación/configuración —por ejemplo topbar y direcciones del menú— se mantienen donde son necesarias para mostrar todos los enlaces. No se ha sustituido ese contenido por un recorte silencioso.
 
@@ -48,14 +50,14 @@ Las consultas completas de navegación/configuración —por ejemplo topbar y di
 
 | Área | Archivos principales |
 |---|---|
-| Entrada, consulta, orden y sugerencias de búsqueda | [model/search.php](REDACTED_PRIVATE_PATH), [search.php](REDACTED_PRIVATE_PATH) y `header.php` |
-| Colecciones, estados y página inexistente | [model/collections.php](REDACTED_PRIVATE_PATH), [inc/performance.php](REDACTED_PRIVATE_PATH) y `front-page.php` |
-| Informe SEO e invalidación | [admin/listings.php](REDACTED_PRIVATE_PATH) |
-| Concursos compartidos | [concursos-list.php](REDACTED_PRIVATE_PATH), `archive-concurso_publico.php` y `page-concursos-publicos.php` |
-| Imágenes y galería | [front-page.php](REDACTED_PRIVATE_PATH), [single.php](REDACTED_PRIVATE_PATH) |
-| Fuentes, iconos y versiones de assets | [inc/setup.php](REDACTED_PRIVATE_PATH), [inc/performance.php](REDACTED_PRIVATE_PATH), `main.css` y `inc/presentation.php` |
-| Pausa, foco, teclado y movimiento reducido | [main.js](REDACTED_PRIVATE_PATH), [concursos-publicos.js](REDACTED_PRIVATE_PATH) |
-| Etiquetas y duplicación de filas | [admin-field-labels.js](REDACTED_PRIVATE_PATH), [admin/assets.php](REDACTED_PRIVATE_PATH) |
+| Entrada, consulta, orden y sugerencias de búsqueda | [model/search.php](../../../wp-content/mu-plugins/sitio-cero-content/model/search.php#L5), [search.php](../../../wp-content/themes/sitio-cero/search.php#L4) y `header.php` |
+| Colecciones, estados y página inexistente | [model/collections.php](../../../wp-content/mu-plugins/sitio-cero-content/model/collections.php#L11), [inc/performance.php](../../../wp-content/themes/sitio-cero/inc/performance.php#L5) y `front-page.php` |
+| Informe SEO e invalidación | [admin/listings.php](../../../wp-content/mu-plugins/sitio-cero-content/admin/listings.php#L185) |
+| Concursos compartidos | [concursos-list.php](../../../wp-content/themes/sitio-cero/template-parts/concursos-list.php#L1), `archive-concurso_publico.php` y `page-concursos-publicos.php` |
+| Imágenes y galería | [front-page.php](../../../wp-content/themes/sitio-cero/front-page.php#L78), [single.php](../../../wp-content/themes/sitio-cero/single.php#L166) |
+| Fuentes, iconos y versiones de assets | [inc/setup.php](../../../wp-content/themes/sitio-cero/inc/setup.php#L33), [inc/performance.php](../../../wp-content/themes/sitio-cero/inc/performance.php#L27), `main.css` y `inc/presentation.php` |
+| Pausa, foco, teclado y movimiento reducido | [main.js](../../../wp-content/themes/sitio-cero/assets/js/main.js#L3), [concursos-publicos.js](../../../wp-content/themes/sitio-cero/assets/js/concursos-publicos.js#L8) |
+| Etiquetas y duplicación de filas | [admin-field-labels.js](../../../wp-content/mu-plugins/sitio-cero-content/assets/js/admin-field-labels.js#L1), [admin/assets.php](../../../wp-content/mu-plugins/sitio-cero-content/admin/assets.php#L469) |
 
 También se corrigió un problema encontrado al probar el buscador: el hover/foco lo abría y el click podía volver a marcarlo como oculto mientras CSS lo mantenía visible. Ahora la visibilidad, `aria-hidden`, `aria-expanded`, `inert` y el foco responden al mismo estado. Menús y buscador reciben foco al abrir, sin esperar a una transición de visibilidad.
 
@@ -91,7 +93,7 @@ python3 scripts/tests/test_stage4.py --isolated \
   --snapshot .private/etapa-4-20261117T145044Z
 ```
 
-El comprobador valida el respaldo, restaura base y archivos, copia el código actual, ejecuta [stage4-integration.php](REDACTED_PRIVATE_PATH), elimina sus contenedores/red y verifica que el entorno original conserva tablas, configuración e identidades. No publica puertos ni monta volúmenes del sitio original. Sus resultados se guardan bajo `.private/`.
+El comprobador valida el respaldo, restaura base y archivos, copia el código actual, ejecuta [stage4-integration.php](../../../scripts/tests/stage4-integration.php), elimina sus contenedores/red y verifica que el entorno original conserva tablas, configuración e identidades. No publica puertos ni monta volúmenes del sitio original. Sus resultados se guardan bajo `.private/`.
 
 Checklist manual de aceptación editorial:
 
@@ -105,7 +107,7 @@ Checklist manual de aceptación editorial:
 - [ ] Aceptación visual del usuario y recorrido del editor real dentro de una sesión de `wp-admin`.
 - [ ] Validación del hosting, otros navegadores y métricas de usuarios reales.
 
-Capturas: [antes escritorio](REDACTED_PRIVATE_PATH), [después escritorio](REDACTED_PRIVATE_PATH), [antes móvil](REDACTED_PRIVATE_PATH) y [después móvil](REDACTED_PRIVATE_PATH). Son evidencia de revisión visual, no una comparación de píxeles idénticos.
+Capturas: antes escritorio (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-4/antes-escritorio.jpg`), después escritorio (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-4/despues-escritorio.jpg`), antes móvil (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-4/antes-movil.jpg`) y después móvil (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-4/despues-movil.jpg`). Son evidencia de revisión visual, no una comparación de píxeles idénticos.
 
 ## Límites
 

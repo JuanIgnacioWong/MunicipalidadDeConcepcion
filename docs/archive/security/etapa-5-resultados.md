@@ -1,5 +1,7 @@
 # Etapa 5 — calidad, documentación y reauditoría
 
+> Documento histórico. Conserva resultados y límites de su fecha original; no describe automáticamente el estado actual. Consultar el [archivo documental](../README.md) para localizar evidencias privadas y las guías vigentes.
+
 Fecha: 17 de noviembre de 2026. Aplicado **solo al entorno local `concepcioncl`, `http://localhost:8080`**.
 
 La etapa está implementada y comprobada en su alcance local. Se conservaron contenidos, datos, URLs y comportamiento público probado. El cierre mantiene dos pendientes explícitos: **S01, exposición histórica y otros entornos**, y **Q13, cumplimiento completo de WPCS**. No se declara riesgo global cero ni validación de producción.
@@ -14,7 +16,7 @@ La etapa está implementada y comprobada en su alcance local. Se conservaron con
 | 5.4 | ✔ | Dominio `sitio-cero` compartido por PHP y JS; traducciones encoladas con sus dependencias y catálogos. | POT de 860 entradas, 83 traducciones inglesas de interfaz y 11 JSON JS. WordPress cambia a `en_US`, carga traducción/plural y restaura el idioma. Filas nuevas muestran inglés en navegador. Reconstrucción de 14 archivos idéntica byte a byte. Inglés completo y traducción de la BD quedan fuera del alcance. |
 | 5.5 | ✔ | Guards `ABSPATH` en los PHP de ejecución WordPress pendientes. | Los 37 PHP propios devuelven cuerpo vacío al acceso directo; diez cuerpos públicos conservan contenido/estructura normalizada. |
 | 5.6 | ◐ | WPCS instalado y fijado, ruleset versionado, formateo PHP controlado y deuda completa publicada. | De 30.262 errores/1.359 avisos a **458/81**. El formateo rechazaba cambios de instrucciones; 15 meta boxes y 11 páginas comparados antes/después sin diferencias de render normalizado. Quedan diagnósticos: no es cumplimiento completo. El gate detecta aumentos por archivo/regla/tipo. |
-| 5.7 | ✔ | Manual de arquitectura, campos, permisos, instalación/migración explícita, publicación, calidad y recuperación. | [OPERACION-Y-CALIDAD.md](../OPERACION-Y-CALIDAD.md), contratos de etapa 3 y comandos comprobados. Un operador independiente aún debe validar su ejecución/aceptación en su entorno. |
+| 5.7 | ✔ | Manual de arquitectura, campos, permisos, instalación/migración explícita, publicación, calidad y recuperación. | [OPERACION-Y-CALIDAD.md](../../OPERACION-Y-CALIDAD.md), contratos de etapa 3 y comandos comprobados. Un operador independiente aún debe validar su ejecución/aceptación en su entorno. |
 | 5.8 | ✔ | Herramientas fijadas por Composer, versiones observadas, superposición Docker inmutable opcional e ignore de generados. | Composer valida el lock; Compose valida sin recrear. Cinco `.DS_Store` retirados solo del índice, con archivos físicos y hashes conservados. No se tocaron los artefactos previos del usuario. |
 | 5.9 | ✔ | Batería consolidada de regresión y gate repetible. | **1.567 comprobaciones de integración**, 23 JS y 30 de publicación/empaquetado. Lint: 44 PHP, 24 JS, tres shell y 13 Python. Los 44 PHP también pasan con el runtime PHP 8.2.30. Escaneo actual de patrones de secretos: cero coincidencias. |
 | 5.10 | ✔ con pendientes | Reauditoría de los 25 IDs originales, con archivo/línea actual y siguiente acción. | [etapa-5-reauditoria.md](etapa-5-reauditoria.md). S01 permanece abierto globalmente; Q13 parcial; Q12 conserva la API y requiere comprobar consumidores externos antes de retirar código. |
@@ -50,11 +52,11 @@ Comprobación final sobre el original:
 - Búsqueda enviada desde la cabecera y menú móvil abierto/cerrado. Portada visualmente revisada en escritorio/móvil y sin errores de consola observados.
 - Contenedores y redes desechables retirados al finalizar; instalación original conservada. Sin commit, push ni publicación al hosting.
 
-Evidencia agregada: [regresion.json](etapa-5/regresion.json), [verificacion-local.json](etapa-5/verificacion-local.json), [agenda-navegador.json](etapa-5/agenda-navegador.json), [comparacion-visual.json](etapa-5/comparacion-visual.json) y [catalogos-verificados.json](etapa-5/catalogos-verificados.json). Los casos individuales, respaldos y datos de prueba permanecen privados.
+Evidencia agregada: regresion.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/regresion.json`), verificacion-local.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/verificacion-local.json`), agenda-navegador.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/agenda-navegador.json`), comparacion-visual.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/comparacion-visual.json`) y catalogos-verificados.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/catalogos-verificados.json`). Los casos individuales, respaldos y datos de prueba permanecen privados.
 
 ## WPCS y secretos: límites del cierre
 
-Se ejecuta el ruleset completo de WordPress, sin exclusión general de seguridad. La única adaptación del verificador de nonce reconoce `sitio_cero_validate_editor_request`, cuya conducta se prueba con entradas reales. Los **458 errores y 81 avisos** pendientes están en [wpcs-diagnosticos.json](etapa-5/wpcs-diagnosticos.json), con archivo/línea/regla, y sus contadores en [wpcs-baseline.json](etapa-5/wpcs-baseline.json). Predomina documentación de funciones; también quedan mensajes estáticos de entrada/salida y consultas que deben revisarse en contexto. Un mensaje del linter no se convierte automáticamente en vulnerabilidad confirmada ni queda descartado por las pruebas. `composer standards` sigue devolviendo error por esa deuda. La configuración se apoya en [WPCS oficial](https://github.com/WordPress/WordPress-Coding-Standards/releases).
+Se ejecuta el ruleset completo de WordPress, sin exclusión general de seguridad. La única adaptación del verificador de nonce reconoce `sitio_cero_validate_editor_request`, cuya conducta se prueba con entradas reales. Los **458 errores y 81 avisos** pendientes están en wpcs-diagnosticos.json (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/wpcs-diagnosticos.json`), con archivo/línea/regla, y sus contadores en [wpcs-baseline.json](../../../resources/quality/wpcs-baseline.json). Predomina documentación de funciones; también quedan mensajes estáticos de entrada/salida y consultas que deben revisarse en contexto. Un mensaje del linter no se convierte automáticamente en vulnerabilidad confirmada ni queda descartado por las pruebas. `composer standards` sigue devolviendo error por esa deuda. La configuración se apoya en [WPCS oficial](https://github.com/WordPress/WordPress-Coding-Standards/releases).
 
 El escáner no encontró patrones de credenciales en árbol/índice actuales. Detectó **seis coincidencias históricas** en las cuatro rutas de configuración conocidas. Tres paquetes antiguos siguen siendo alcanzables desde HEAD aunque estén retirados del índice actual. Los valores no se imprimen ni se publican. No se revocaron credenciales externas ni se reescribió el historial compartido. **S01 requiere otra intervención coordinada y continúa abierto.** El escaneo es por patrones y no cubre exhaustivamente todos los blobs ni todos los comprimidos del historial.
 
@@ -67,7 +69,7 @@ python3 -B scripts/tests/test_stage5.py --isolated \
   --snapshot .private/etapa-5-20261117T185629Z
 ```
 
-El último comando requiere el paquete privado de recuperación de este checkout y Docker. El procedimiento, permisos, expectativas de salida y recuperación están explicados en el [manual operativo](../OPERACION-Y-CALIDAD.md). Los comandos de prueba no publican al hosting.
+El último comando requiere el paquete privado de recuperación de este checkout y Docker. El procedimiento, permisos, expectativas de salida y recuperación están explicados en el [manual operativo](../../OPERACION-Y-CALIDAD.md). Los comandos de prueba no publican al hosting.
 
 ## Aceptación editorial pendiente
 
@@ -81,4 +83,4 @@ La revisión local cubre el código propio intervenido, no una auditoría integr
 
 Vista local después del cambio:
 
-![Portada local verificada en escritorio](etapa-5/despues-escritorio.jpg)
+Portada local verificada en escritorio (evidencia local: `.private/repository-cleanup-20261211/removed/docs/security/etapa-5/despues-escritorio.jpg`)

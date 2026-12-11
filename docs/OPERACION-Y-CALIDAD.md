@@ -1,6 +1,6 @@
 # Operación y calidad de Sitio Cero
 
-Procedimiento local verificado el 17 de noviembre de 2026. El sitio principal es `http://localhost:8080`, proyecto Docker `concepcioncl`. La instalación secundaria de `projects/sitio-cero/` tiene un ciclo de vida independiente. No ejecutar operaciones de recuperación o publicación sobre un destino inferido del nombre de una carpeta.
+Guía reorganizada el 11 de diciembre de 2026. Las auditorías originales están fechadas en el [archivo histórico](archive/README.md); no sustituyen una verificación actual. El sitio principal es `http://localhost:8080`, proyecto Docker `concepcioncl`. La instalación secundaria de `projects/sitio-cero/` tiene un ciclo de vida independiente. No ejecutar operaciones de recuperación o publicación sobre un destino inferido del nombre de una carpeta.
 
 ## Arquitectura y contratos
 
@@ -10,11 +10,11 @@ Procedimiento local verificado el 17 de noviembre de 2026. El sitio principal es
 | `wp-content/mu-plugins/sitio-cero-content.php` | Cargador del modelo; protege la transición desde el tema anterior. |
 | `sitio-cero-content/model/` | CPT, consultas, normalizadores, seguridad, instalación explícita y registro de metadatos. |
 | `sitio-cero-content/admin/` | Formularios, guardado, ordenación, assets y listados. |
-| `sitio-cero-content/config/fields.json` | Contratos de 15 manejadores y 93 claves de metadatos; lista de módulos permitidos. |
+| `sitio-cero-content/config/fields.json` | Contratos de 17 manejadores y 97 claves de metadatos; lista de 25 módulos permitidos. |
 | `sitio-cero-content/assets/` | Fuente canónica de los assets administrativos. |
 | `sitio-cero-content/languages/` | Catálogos PHP/JS compartidos con el tema, dominio `sitio-cero`. |
 
-El inventario de campos y permisos está en [etapa-3-campos.md](security/etapa-3-campos.md). Mantener nombres de CPT, taxonomías, meta keys, campos de formularios, índices y rutas: son contratos de datos existentes. Los metadatos registrados usan `show_in_rest=false`; activar su exposición requiere diseñar y probar el esquema y la autorización. Cambiar el tema conserva el modelo, aunque su presentación depende del nuevo tema.
+El inventario de campos y permisos está en [contrato de campos](CONTRATO-DE-CAMPOS.md). Mantener nombres de CPT, taxonomías, meta keys, campos de formularios, índices y rutas: son contratos de datos existentes. Los metadatos registrados usan `show_in_rest=false`; activar su exposición requiere diseñar y probar el esquema y la autorización. Cambiar el tema conserva el modelo, aunque su presentación depende del nuevo tema.
 
 | Operación | Capacidad y controles existentes |
 |---|---|
@@ -28,7 +28,7 @@ No modificar roles globales para sortear una respuesta 403: reproducir primero e
 
 ## Instalar herramientas y repetir los checks
 
-Requisitos: PHP CLI 8.2+, Composer 2, Node con sintaxis moderna, Python 3.12+, `rsync`, Bash y OpenSSL. Docker es necesario para la integración. Las versiones observadas y las referencias de imágenes están en [versiones.json](security/etapa-5/versiones.json). Composer solo instala herramientas de desarrollo; el WordPress publicado no carga `vendor/autoload.php` ni necesita Composer.
+Requisitos: PHP CLI 8.2+, Composer 2, Node con sintaxis moderna, Python 3.12+, `rsync`, Bash y OpenSSL. Docker es necesario para la integración. Las versiones observadas en la auditoría de noviembre de 2026 y las referencias de imágenes están en [versiones.json](archive/security/versiones.json). Composer solo instala herramientas de desarrollo; el WordPress publicado no carga `vendor/autoload.php` ni necesita Composer.
 
 Desde la raíz de una copia limpia:
 
@@ -38,18 +38,18 @@ composer validate --no-check-publish
 composer quality
 ```
 
-`composer.lock` fija las versiones efectivas: WPCS 3.4.1, PHPCS 3.13.6 y WP-CLI 2.12.0. No sustituir `install` por `update` al reproducir los resultados. La integración local ejecuta PHP 8.2.30; también se hizo lint con PHP 8.5.7. No se afirma compatibilidad con todas las versiones intermedias.
+`composer.lock` fija las versiones efectivas: WPCS 3.4.1, PHPCS 3.13.6 y WP-CLI 2.12.0. No sustituir `install` por `update` al reproducir los resultados. La auditoría de noviembre de 2026 registró PHP 8.2.30 en integración y lint con PHP 8.5.7. No se afirma compatibilidad con todas las versiones intermedias.
 
-El check valida sintaxis PHP/JS/Python/shell, guards, compatibilidad de assets, Composer, patrones de secretos, 23 casos JS, 30 casos de publicación/empaquetado y WPCS completo. Sus fixtures de empaquetado se crean en carpetas temporales propias; no publican el sitio. No escribe el código ni modifica la BD del WordPress original.
+El check valida sintaxis PHP/JS/Python/shell, guards, compatibilidad de assets, Composer, patrones de secretos, pruebas JavaScript, publicación/empaquetado y WPCS completo. Sus fixtures de empaquetado se crean en carpetas temporales propias; no publican el sitio. No escribe el código ni modifica la BD del WordPress original.
 
-**WPCS tiene deuda existente.** La línea base registra 458 errores y 81 avisos por archivo, regla y tipo. El check falla si aumenta alguno de esos contadores o aparece una regla nueva. Una disminución no autoriza ignorar la revisión de seguridad. La salida `passed_with_documented_wpcs_debt` significa que pasó este control de regresión, no cumplimiento íntegro de WPCS. Para obtener el informe sin tolerancia:
+**WPCS tiene deuda existente.** La [línea base](../resources/quality/wpcs-baseline.json) registra el umbral histórico de 458 errores y 81 avisos por archivo, regla y tipo; el total actual se obtiene al ejecutar el check. El check falla si aumenta alguno de esos contadores o aparece una regla nueva. Una disminución no autoriza ignorar la revisión de seguridad. La salida `passed_with_documented_wpcs_debt` significa que pasó este control de regresión, no cumplimiento íntegro de WPCS. Para obtener el informe sin tolerancia:
 
 ```sh
 composer standards
 python3 -B scripts/quality/check.py --strict-standards
 ```
 
-Ambos devuelven error mientras exista deuda. No actualizar automáticamente `wpcs-baseline.json` para hacer pasar un cambio. Revisar cada diagnóstico, resolver primero seguridad y después documentación/estilo, y reducir la línea base en el mismo cambio. Los resultados publicados incluyen líneas y reglas en `docs/security/etapa-5/wpcs-diagnosticos.json`. Las pruebas reales verifican el guard central; `phpcs.xml.dist` lo declara como verificador de nonce, sin declararlo sanitizador general.
+Ambos devuelven error mientras exista deuda. No actualizar automáticamente `wpcs-baseline.json` para hacer pasar un cambio. Revisar cada diagnóstico, resolver primero seguridad y después documentación/estilo, y reducir la línea base en el mismo cambio. Para obtener los diagnósticos actuales con archivo y regla, ejecutar `vendor/bin/phpcs --standard=phpcs.xml.dist --report=full`. Los reportes de la auditoría original están en el archivo privado descrito en [archivo histórico](archive/README.md). Las pruebas reales verifican el guard central; `phpcs.xml.dist` lo declara como verificador de nonce, sin declararlo sanitizador general.
 
 Para la integración completa, un operador autorizado necesita el **paquete privado de recuperación completo**, incluida su llave, JSON de inventario y `runtime-helper.py`. Estos materiales no forman parte del repositorio público:
 
@@ -73,12 +73,13 @@ Editar los assets administrativos del MU-plugin. Las 18 rutas antiguas del tema 
 ```sh
 python3 -B scripts/quality/sync-legacy-assets.py
 python3 -B scripts/quality/sync-legacy-assets.py --check
+mkdir -p .private
 python3 -B scripts/quality/build-translations.py
 ```
 
-Las copias JS antiguas incorporan un fallback de traducción/escape para páginas anteriores sin paquetes `wp-i18n`/`wp-escape-html`. El manifiesto `compatibilidad-assets.json` identifica fuente y resultado. No editarlas a mano.
+Las copias JS antiguas incorporan un fallback de traducción/escape para páginas anteriores sin paquetes `wp-i18n`/`wp-escape-html`. El [manifiesto de compatibilidad](../resources/quality/compatibilidad-assets.json) identifica fuente y resultado. No editarlas a mano.
 
-El español de la instalación se conserva. `resources/translations/en_US.json` contiene 83 traducciones de interfaz intervenida, dentro de un POT de 860 entradas. El inglés es **parcial**: el contenido de la BD y los textos restantes no se traducen automáticamente. Mantener los identificadores de iconos, nombres de campos y URLs fuera de gettext. El módulo `model/i18n.php` añade dependencias, versión y catálogo solo a los scripts encolados propios. WordPress resuelve el hash de las traducciones JS respecto de `assets/js/`, no de `wp-content/`.
+El español de la instalación se conserva. `resources/translations/en_US.json` contiene las traducciones de interfaz mantenidas por el proyecto; el POT reúne los textos extraídos del código. El inglés es **parcial**: el contenido de la BD y los textos restantes no se traducen automáticamente. Mantener los identificadores de iconos, nombres de campos y URLs fuera de gettext. El módulo `model/i18n.php` añade dependencias, versión y catálogo solo a los scripts encolados propios. WordPress resuelve el hash de las traducciones JS respecto de `assets/js/`, no de `wp-content/`.
 
 El compilador usa WP-CLI/Gettext fijados por Composer. En PHP 8.5 esa dependencia antigua emite una deprecación de cast; la supresión de `E_DEPRECATED` se limita al compilador de catálogos. El lint del código propio conserva todos los diagnósticos. Fuentes: [internacionalización de WordPress](https://developer.wordpress.org/apis/internationalization/) y [wp_set_script_translations](https://developer.wordpress.org/reference/functions/wp_set_script_translations/).
 
@@ -88,9 +89,9 @@ Para formatear, preparar primero una copia dentro de `.private/`, nunca el códi
 
 ## Publicación, instalación y migraciones
 
-El flujo existente está descrito en README. `scripts/cpanel/deploy.sh --dry-run` comprueba el destino sin publicar. La publicación real solo copia tema y MU-plugin propios, con respaldo privado previo; rechaza importación SQL, snapshots completos y enlaces simbólicos. Antes de una publicación externa confirmar el destino y probar PHP web, respaldo y recuperación allí. **Esta etapa no intervino hosting.**
+El flujo está descrito en la [guía de despliegue](DESPLIEGUE.md). `scripts/cpanel/deploy.sh --dry-run` comprueba el destino sin publicar. La publicación real solo copia tema y MU-plugin propios, con respaldo privado previo; rechaza importación SQL, snapshots completos y enlaces simbólicos. Antes de una publicación externa confirmar el destino y probar PHP web, respaldo y recuperación allí. La reorganización del repositorio no valida ni interviene hosting.
 
-La página **Herramientas → Configuración inicial** ejecuta operaciones independientes y explícitas. Los ejemplos se crean en borrador y se preserva contenido existente, incluso papelera. No reiniciar opciones de versión ni ejecutar seeds desde `init` para corregir una página. La migración de Participación y la actualización de rutas se realizan desde esa página, tras respaldo y ensayo aislado. Esta etapa no requirió migración de datos ni creó contenido.
+La página **Herramientas → Configuración inicial** ejecuta operaciones independientes y explícitas. Los ejemplos se crean en borrador y se preserva contenido existente, incluso papelera. No reiniciar opciones de versión ni ejecutar seeds desde `init` para corregir una página. La migración de Participación y la actualización de rutas se realizan desde esa página, tras respaldo y ensayo aislado. La reorganización documental no requiere migraciones de datos ni creación de contenido.
 
 ## Recuperación sin perder contenido nuevo
 
@@ -100,10 +101,12 @@ La página **Herramientas → Configuración inicial** ejecuta operaciones indep
 4. Reiniciar de forma controlada la caché de PHP del servicio afectado y comprobar portada, búsqueda, menús, editores, guardado y permisos. Comparar conteos/checksums institucionales y enlaces contra la línea base.
 5. Para corrupción de datos, restaurar primero en una copia aislada. Reconciliar las ediciones posteriores y aprobar el destino antes de cualquier importación real. Nunca borrar volúmenes como método de recuperación.
 
-El respaldo de esta etapa está en `.private/etapa-5-20261117T185629Z/`: SQL, archivos WordPress y código cifrados, HMAC y llave privada. La restauración del paquete WordPress/BD fue comprobada en una copia desechable. Mantener llave y copia protegida en ubicaciones independientes; no publicar `.private/`.
+El respaldo histórico de etapa 5 se encuentra, en el equipo donde se generó, en `.private/etapa-5-20261117T185629Z/`: SQL, archivos WordPress y código cifrados, HMAC y llave privada. La restauración del paquete WordPress/BD fue comprobada en una copia desechable. Mantener llave y copia protegida en ubicaciones independientes; no publicar `.private/`.
 
 ## Limpieza y límites conocidos
 
-`output/`, `outputs/`, `tmp/`, cachés, `vendor/`, backups y configuración privada quedan ignorados. Cinco `.DS_Store` fueron retirados solo del índice; sus archivos físicos se conservan. No se han eliminado funciones públicas por ausencia de referencias internas: `sitio_cero_get_participacion_ciudadana_content()` y `sitio_cero_sanitize_css_shorthand()` siguen disponibles. Su posible uso externo queda **A verificar** en plugins, temas hijos o integraciones del destino antes de retirarlas. También se preservan contenido HTML y assets con referencias dinámicas.
+La [política del repositorio](REPOSITORIO.md) define los archivos incluidos y excluidos, la ubicación de evidencias locales y las excepciones de compatibilidad. Las guías vigentes permanecen en `docs/`; los informes fechados están en `docs/archive/`. Los manifiestos que consumen las herramientas se mantienen en `resources/quality/`.
 
-Los patrones de secretos no encontraron coincidencias en árbol e índice actuales. Persisten coincidencias en versiones históricas de configuración y tres paquetes antiguos alcanzables en HEAD. El escaneo histórico cubre las cuatro rutas conocidas de la auditoría; no es una certificación de todos los blobs/archivos comprimidos. S01 permanece abierto hasta coordinar revocación externa y limpieza del historial compartido. No se reescribió Git ni se verificó el servidor.
+No retirar funciones públicas por ausencia de referencias internas: `sitio_cero_get_participacion_ciudadana_content()` y `sitio_cero_sanitize_css_shorthand()` siguen disponibles. Comprobar consumidores externos, temas hijos e integraciones antes de retirarlas. También se preservan contenido HTML y assets con referencias dinámicas.
+
+La auditoría de noviembre de 2026 documentó coincidencias de credenciales en versiones históricas de configuración y paquetes antiguos alcanzables desde Git. El escaneo histórico cubre las cuatro rutas conocidas, sin certificar todos los blobs o comprimidos. S01 permanece abierto hasta coordinar revocación externa y limpieza del historial compartido. Reorganizar archivos no elimina los secretos de commits anteriores ni verifica el servidor.

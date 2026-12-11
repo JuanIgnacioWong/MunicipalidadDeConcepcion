@@ -1,5 +1,7 @@
 # Etapa 3 — seguridad del código y separación del modelo
 
+> Documento histórico. Conserva resultados y límites de su fecha original; no describe automáticamente el estado actual. Consultar el [archivo documental](../README.md) para localizar evidencias privadas y las guías vigentes.
+
 Fecha de inicio: 16 de noviembre de 2026. Alcance: **solo `concepcioncl`, en local**. No se publicó ni se accedió al hosting.
 
 ## Resultado
@@ -8,7 +10,7 @@ El modelo y la administración de contenido se trasladaron al MU-plugin `wp-cont
 
 `functions.php` pasa de 12.089 a 5 líneas: carga configuración del tema y presentación. Los datos, normalizadores, instalación explícita, formularios, guardados y ordenaciones tienen módulos propios. La copia antigua del ordenador de menús se convierte en un puente de compatibilidad que delega en una sola implementación.
 
-El contrato ejecutable documenta **157 nombres de entrada** —incluidos nonces y marcadores internos— y **93 meta keys únicas**, con forma, tipo, sanitización, autorización, exposición REST y revisiones. El detalle está en [etapa-3-campos.md](etapa-3-campos.md).
+El contrato ejecutable documenta **157 nombres de entrada** —incluidos nonces y marcadores internos— y **93 meta keys únicas**, con forma, tipo, sanitización, autorización, exposición REST y revisiones. El detalle está en [etapa-3-campos.md](../../CONTRATO-DE-CAMPOS.md).
 
 ## Checklist de las diez subetapas
 
