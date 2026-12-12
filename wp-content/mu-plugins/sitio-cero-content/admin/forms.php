@@ -85,6 +85,50 @@ function sitio_cero_add_participacion_ciudadana_metaboxes() {
 }
 add_action( 'add_meta_boxes', 'sitio_cero_add_participacion_ciudadana_metaboxes' );
 
+/**
+ * Render a quick-link row in the existing editorial repeater.
+ *
+ * @param array $action Stored link, or an empty row for the add template.
+ */
+function sitio_cero_render_participacion_quicklink_row( $action = array() ) {
+	?>
+	<div class="sitio-cero-pc-row sitio-cero-pc-row--quicklink" data-pc-row>
+		<div class="sitio-cero-pc-field">
+			<label><strong><?php esc_html_e( 'Texto', 'sitio-cero' ); ?></strong>
+				<input type="text" class="widefat" name="sitio_cero_pc_hero_action_label[]" value="<?php echo esc_attr( (string) ( $action['label'] ?? '' ) ); ?>">
+			</label>
+		</div>
+		<div class="sitio-cero-pc-field">
+			<label><strong><?php esc_html_e( 'URL', 'sitio-cero' ); ?></strong>
+				<input type="text" inputmode="url" class="widefat" name="sitio_cero_pc_hero_action_url[]" value="<?php echo esc_attr( (string) ( $action['url'] ?? '' ) ); ?>">
+			</label>
+		</div>
+		<div class="sitio-cero-pc-field">
+			<label><strong><?php esc_html_e( 'Destino', 'sitio-cero' ); ?></strong>
+				<select class="widefat" name="sitio_cero_pc_hero_action_target[]">
+					<option value=""<?php selected( '', $action['target'] ?? '' ); ?>><?php esc_html_e( 'Misma pestaña', 'sitio-cero' ); ?></option>
+					<option value="_blank"<?php selected( '_blank', $action['target'] ?? '' ); ?>><?php esc_html_e( 'Nueva pestaña', 'sitio-cero' ); ?></option>
+				</select>
+			</label>
+		</div>
+		<div class="sitio-cero-pc-field">
+			<label><strong><?php esc_html_e( 'Icono', 'sitio-cero' ); ?></strong>
+				<select class="widefat" name="sitio_cero_pc_hero_action_icon[]">
+					<?php foreach ( sitio_cero_get_participacion_link_icons() as $value => $label ) : ?>
+						<option value="<?php echo esc_attr( $value ); ?>"<?php selected( $value, $action['icon'] ?? '' ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		</div>
+		<div class="sitio-cero-pc-row-actions">
+			<button type="button" class="button" data-pc-move="up"><?php esc_html_e( 'Subir', 'sitio-cero' ); ?></button>
+			<button type="button" class="button" data-pc-move="down"><?php esc_html_e( 'Bajar', 'sitio-cero' ); ?></button>
+			<button type="button" class="button-link-delete" data-pc-remove><?php esc_html_e( 'Quitar', 'sitio-cero' ); ?></button>
+		</div>
+	</div>
+	<?php
+}
+
 function sitio_cero_render_participacion_ciudadana_metabox( $post ) {
 	wp_nonce_field( 'sitio_cero_save_participacion_ciudadana_meta', 'sitio_cero_participacion_ciudadana_meta_nonce' );
 	sitio_cero_form_marker( 'sitio_cero_pc_hero_actions_present' );
@@ -155,50 +199,17 @@ function sitio_cero_render_participacion_ciudadana_metabox( $post ) {
 			</p>
 		</div>
 
-		<h4><?php esc_html_e( 'Accesos directos (píldoras)', 'sitio-cero' ); ?></h4>
+		<h4><?php esc_html_e( 'Accesos directos (tarjetas)', 'sitio-cero' ); ?></h4>
+		<p><?php esc_html_e( 'Agrega accesos, elige su icono y cambia el orden con Subir o Bajar. Una lista vacía oculta la sección.', 'sitio-cero' ); ?></p>
 		<div class="sitio-cero-pc-repeater" data-pc-repeater>
 			<div class="sitio-cero-pc-list" data-pc-list>
 				<?php foreach ( $hero_actions as $action ) : ?>
-					<div class="sitio-cero-pc-row" data-pc-row>
-						<div class="sitio-cero-pc-field">
-							<label><strong><?php esc_html_e( 'Texto', 'sitio-cero' ); ?></strong></label>
-							<input type="text" class="widefat" name="sitio_cero_pc_hero_action_label[]" value="<?php echo esc_attr( (string) ( $action['label'] ?? '' ) ); ?>">
-						</div>
-						<div class="sitio-cero-pc-field">
-							<label><strong><?php esc_html_e( 'URL', 'sitio-cero' ); ?></strong></label>
-							<input type="url" class="widefat" name="sitio_cero_pc_hero_action_url[]" value="<?php echo esc_url( (string) ( $action['url'] ?? '' ) ); ?>">
-						</div>
-						<div class="sitio-cero-pc-field">
-							<label><strong><?php esc_html_e( 'Destino', 'sitio-cero' ); ?></strong></label>
-							<select class="widefat" name="sitio_cero_pc_hero_action_target[]">
-								<option value=""<?php selected( '', $action['target'] ?? '' ); ?>><?php esc_html_e( 'Misma pestaña', 'sitio-cero' ); ?></option>
-								<option value="_blank"<?php selected( '_blank', $action['target'] ?? '' ); ?>><?php esc_html_e( 'Nueva pestaña', 'sitio-cero' ); ?></option>
-							</select>
-						</div>
-						<button type="button" class="button-link-delete" data-pc-remove><?php esc_html_e( 'Quitar', 'sitio-cero' ); ?></button>
-					</div>
+					<?php sitio_cero_render_participacion_quicklink_row( $action ); ?>
 				<?php endforeach; ?>
 			</div>
 			<button type="button" class="button button-secondary" data-pc-add><?php esc_html_e( 'Agregar acceso', 'sitio-cero' ); ?></button>
 			<template data-pc-template>
-				<div class="sitio-cero-pc-row" data-pc-row>
-					<div class="sitio-cero-pc-field">
-						<label><strong><?php esc_html_e( 'Texto', 'sitio-cero' ); ?></strong></label>
-						<input type="text" class="widefat" name="sitio_cero_pc_hero_action_label[]" value="">
-					</div>
-					<div class="sitio-cero-pc-field">
-						<label><strong><?php esc_html_e( 'URL', 'sitio-cero' ); ?></strong></label>
-						<input type="url" class="widefat" name="sitio_cero_pc_hero_action_url[]" value="">
-					</div>
-					<div class="sitio-cero-pc-field">
-						<label><strong><?php esc_html_e( 'Destino', 'sitio-cero' ); ?></strong></label>
-						<select class="widefat" name="sitio_cero_pc_hero_action_target[]">
-							<option value=""><?php esc_html_e( 'Misma pestaña', 'sitio-cero' ); ?></option>
-							<option value="_blank"><?php esc_html_e( 'Nueva pestaña', 'sitio-cero' ); ?></option>
-						</select>
-					</div>
-					<button type="button" class="button-link-delete" data-pc-remove><?php esc_html_e( 'Quitar', 'sitio-cero' ); ?></button>
-				</div>
+				<?php sitio_cero_render_participacion_quicklink_row(); ?>
 			</template>
 		</div>
 

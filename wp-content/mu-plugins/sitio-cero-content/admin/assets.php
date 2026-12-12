@@ -346,7 +346,10 @@ function sitio_cero_enqueue_participacion_ciudadana_admin_assets( $hook_suffix )
 		return;
 	}
 
-	$version = wp_get_theme()->get( 'Version' );
+	$version = (string) max(
+		filemtime( SITIO_CERO_CONTENT_PATH . '/assets/css/admin-participacion-ciudadana.css' ),
+		filemtime( SITIO_CERO_CONTENT_PATH . '/assets/js/admin-participacion-ciudadana.js' )
+	);
 
 	wp_enqueue_style(
 		'sitio-cero-admin-participacion-ciudadana',

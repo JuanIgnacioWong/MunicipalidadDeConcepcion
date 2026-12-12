@@ -28,8 +28,8 @@
     {
       "legacy": "wp-content/themes/sitio-cero/assets/css/admin-participacion-ciudadana.css",
       "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/css/admin-participacion-ciudadana.css",
-      "source_sha256": "46449434aecb278a6b283b7e3a06bbd4fc560b313584e0d331c609736e4b3b77",
-      "generated_sha256": "46449434aecb278a6b283b7e3a06bbd4fc560b313584e0d331c609736e4b3b77"
+      "source_sha256": "c656a4c4f56e0659fe6e3772318b7f2a649a312649bf97f2b3927229c04160a7",
+      "generated_sha256": "c656a4c4f56e0659fe6e3772318b7f2a649a312649bf97f2b3927229c04160a7"
     },
     {
       "legacy": "wp-content/themes/sitio-cero/assets/css/admin-plan-regulador.css",
@@ -88,8 +88,8 @@
     {
       "legacy": "wp-content/themes/sitio-cero/assets/js/admin-participacion-ciudadana.js",
       "canonical": "wp-content/mu-plugins/sitio-cero-content/assets/js/admin-participacion-ciudadana.js",
-      "source_sha256": "24acae4e2fb0e39829a29898aa62052711063e7c27fe041bd45f174c59e9204f",
-      "generated_sha256": "24acae4e2fb0e39829a29898aa62052711063e7c27fe041bd45f174c59e9204f"
+      "source_sha256": "b098902c0ba78dba9845d33c98eeda07b149ad64de6df79838d8b72d4a1fb665",
+      "generated_sha256": "b098902c0ba78dba9845d33c98eeda07b149ad64de6df79838d8b72d4a1fb665"
     },
     {
       "legacy": "wp-content/themes/sitio-cero/assets/js/admin-plan-regulador.js",

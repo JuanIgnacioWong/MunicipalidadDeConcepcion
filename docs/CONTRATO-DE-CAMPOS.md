@@ -35,6 +35,7 @@ Tipo: `participacion_c`. Nonce: `sitio_cero_participacion_ciudadana_meta_nonce`,
 | `sitio_cero_pc_audiencias_link_target` | `list<enum ['', '_self', '_blank']>` | No |
 | `sitio_cero_pc_audiencias_link_url` | `list<url>` | No |
 | `sitio_cero_pc_audiencias_title` | `text` | No |
+| `sitio_cero_pc_hero_action_icon` | `list<enum ['', 'folder', 'document', 'form', 'screen', 'globe', 'link']>` | No |
 | `sitio_cero_pc_hero_action_label` | `list<text>` | No |
 | `sitio_cero_pc_hero_action_target` | `list<enum ['', '_self', '_blank']>` | No |
 | `sitio_cero_pc_hero_action_url` | `list<url>` | No |
@@ -306,7 +307,7 @@ La exposición REST de las entradas siguientes permanece desactivada según el m
 | `sitio_cero_topbar_item_url` | topbar_item | `url` | url | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_pc_audiencias_body` | participacion_c | `html` | html | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_pc_audiencias_kicker` | participacion_c | `text` | text | Sí | Ninguna; requiere editar el objeto |
-| `sitio_cero_pc_audiencias_links` | participacion_c | `list<objeto {label: text, url: url, target: enum ['', '_self', '_blank']}>` | structured | Sí | Ninguna; requiere editar el objeto |
+| `sitio_cero_pc_audiencias_links` | participacion_c | `list<objeto {label: text, url: url, target: enum ['', '_self', '_blank'], icon?: enum ['', 'folder', 'document', 'form', 'screen', 'globe', 'link']}>` | structured | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_pc_audiencias_title` | participacion_c | `text` | text | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_pc_hero_actions` | participacion_c | `list<objeto {label: text, url: url, target: enum ['', '_self', '_blank']}>` | structured | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_pc_hero_eyebrow` | participacion_c | `text` | text | Sí | Ninguna; requiere editar el objeto |

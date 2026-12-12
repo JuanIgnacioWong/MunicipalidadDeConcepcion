@@ -123,6 +123,24 @@
           },
           "required": false
         },
+        "sitio_cero_pc_hero_action_icon": {
+          "schema": {
+            "kind": "list",
+            "items": {
+              "kind": "enum",
+              "choices": [
+                "",
+                "folder",
+                "document",
+                "form",
+                "screen",
+                "globe",
+                "link"
+              ]
+            }
+          },
+          "required": false
+        },
         "sitio_cero_pc_hero_action_label": {
           "schema": {
             "kind": "list",
@@ -1672,6 +1690,18 @@
         "items": {
           "kind": "object",
           "properties": {
+            "icon": {
+              "kind": "enum",
+              "choices": [
+                "",
+                "folder",
+                "document",
+                "form",
+                "screen",
+                "globe",
+                "link"
+              ]
+            },
             "label": {
               "kind": "text"
             },

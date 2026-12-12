@@ -24,7 +24,7 @@ $section_targets = array(
 	'#mecanismos' => false,
 	'#ccosoc'     => false,
 );
-$used_ids        = array( 'content', 'participation-index-title', 'accesos', 'audiencias', 'kit', 'online', 'recursos', 'recursos-titulo' );
+$used_ids        = array( 'content', 'participation-index-title', 'accesos', 'accesos-titulo', 'audiencias', 'kit', 'online', 'recursos', 'recursos-titulo' );
 
 foreach ( $args['recursos']['items'] as $item ) {
 	if ( ! is_array( $item ) ) {
@@ -89,9 +89,20 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 	<section id="accesos" class="municipal-home__section">
 		<div class="container">
 			<header class="municipal-home__heading">
-				<h2><?php esc_html_e( 'Accesos directos', 'sitio-cero' ); ?></h2>
+				<h2 id="accesos-titulo"><?php esc_html_e( 'Accesos directos', 'sitio-cero' ); ?></h2>
 			</header>
-			<?php get_template_part( 'template-parts/participation/links', null, array( 'items' => $actions ) ); ?>
+			<nav class="participation-quicklinks" aria-labelledby="accesos-titulo">
+				<?php
+				get_template_part(
+					'template-parts/participation/links',
+					null,
+					array(
+						'items'      => $actions,
+						'quicklinks' => true,
+					)
+				);
+				?>
+			</nav>
 		</div>
 	</section>
 <?php endif; ?>

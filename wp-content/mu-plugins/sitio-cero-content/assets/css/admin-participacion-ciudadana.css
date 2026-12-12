@@ -27,6 +27,22 @@
 	align-items: start;
 }
 
+.sitio-cero-pc-row--quicklink {
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr) minmax(0, 0.9fr) minmax(0, 0.8fr);
+}
+
+.sitio-cero-pc-row--quicklink .sitio-cero-pc-row-actions {
+	display: flex;
+	grid-column: 1 / -1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.sitio-cero-pc-row--quicklink .sitio-cero-pc-row-actions button {
+	min-height: 32px;
+}
+
 .sitio-cero-pc-row--stack .button-link-delete {
 	justify-self: flex-start;
 	margin-top: 4px;
