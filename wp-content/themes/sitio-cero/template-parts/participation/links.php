@@ -39,7 +39,9 @@ $file_formats = array(
 						<span class="screen-reader-text"><?php esc_html_e( '(se abre en otra pestaña)', 'sitio-cero' ); ?></span>
 					<?php endif; ?>
 				</span>
-				<span class="participation-link__direction" aria-hidden="true">→</span>
+				<?php if ( ! $is_index ) : ?>
+					<span class="participation-link__direction" aria-hidden="true">→</span>
+				<?php endif; ?>
 			</a>
 		</li>
 	<?php endforeach; ?>
