@@ -257,6 +257,10 @@
 	background: var(--home-tint);
 }
 
+.participation-quicklinks .participation-link:hover {
+	border-color: var(--municipal-yellow);
+}
+
 .municipal-redesign .participation-quicklinks .participation-link:focus-visible {
 	outline: 3px solid var(--color-brand);
 	outline-offset: 4px;
