@@ -35,11 +35,8 @@
 	font-weight: 700;
 }
 
-.participation-hero__inner {
-	display: grid;
-	gap: clamp(1.75rem, 5vw, 5rem);
-	align-items: center;
-	padding-block: clamp(2.5rem, 6vw, 5.5rem);
+.participation-hero__intro .participation-index {
+	margin-block-start: 1.75rem;
 }
 
 .participation-hero h1 {
@@ -371,10 +368,6 @@
 }
 
 @media (min-width: 52rem) {
-	.participation-hero__inner--indexed {
-		grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-	}
-
 	.participation-audiences--split {
 		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 	}
