@@ -35,11 +35,16 @@
 	font-weight: 700;
 }
 
-.participation-hero__inner {
-	display: grid;
-	gap: clamp(1.75rem, 5vw, 5rem);
-	align-items: center;
-	padding-block: clamp(2.5rem, 6vw, 5.5rem);
+.participation-hero .municipal-home__city,
+.participation-hero .participation-index {
+	grid-area: 1 / 2;
+}
+
+.participation-hero .participation-index {
+	z-index: 2;
+	align-self: center;
+	margin-block: clamp(2rem, 4vw, 3rem);
+	margin-inline-start: clamp(1rem, 3vw, 2.75rem);
 }
 
 .participation-hero h1 {
@@ -405,6 +410,22 @@
 	background: var(--home-tint);
 }
 
+@media (max-width: 47.5rem) {
+	.participation-hero .municipal-home__city,
+	.participation-hero .participation-index {
+		grid-area: 2 / 1;
+	}
+
+	.participation-hero .participation-index + .municipal-home__city {
+		aspect-ratio: auto;
+	}
+
+	.participation-hero .participation-index {
+		margin-block: 1.5rem 4rem;
+		margin-inline: 1rem;
+	}
+}
+
 @media (min-width: 32rem) {
 	.participation-links--index {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,10 +435,6 @@
 @media (min-width: 52rem) {
 	.participation-resource-directory {
 		grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.65fr);
-	}
-
-	.participation-hero__inner--indexed {
-		grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
 	}
 
 	.participation-audiences--split {

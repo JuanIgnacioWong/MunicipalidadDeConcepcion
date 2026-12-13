@@ -61,8 +61,8 @@ $index           = array_filter( sitio_cero_get_participacion_public_links( $arg
 $actions         = array_filter( sitio_cero_get_participacion_public_links( $hero['actions'] ), $has_destination );
 ?>
 <header class="municipal-home__hero participation-hero">
-	<div class="container participation-hero__inner<?php echo $index ? ' participation-hero__inner--indexed' : ''; ?>">
-		<div class="participation-hero__intro">
+	<div class="container municipal-home__hero-inner">
+		<div class="municipal-home__intro participation-hero__intro">
 			<p class="municipal-home__eyebrow"><?php echo esc_html( $hero['eyebrow'] ); ?></p>
 			<h1><?php echo esc_html( $hero['title'] ); ?></h1>
 			<p class="participation-hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
@@ -82,6 +82,19 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 				?>
 			</nav>
 		<?php endif; ?>
+		<figure class="municipal-home__city">
+			<img
+				src="https://assets.tvu.cl/2022/04/conce-850x500.jpeg"
+				width="850"
+				height="500"
+				alt="<?php esc_attr_e( 'Vista panorámica del centro de Concepción', 'sitio-cero' ); ?>"
+				loading="eager"
+				fetchpriority="high"
+			>
+			<figcaption>
+				<a href="https://assets.tvu.cl/2022/04/conce-850x500.jpeg"><?php esc_html_e( 'Fuente: TVU', 'sitio-cero' ); ?></a>
+			</figcaption>
+		</figure>
 	</div>
 </header>
 
