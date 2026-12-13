@@ -334,6 +334,8 @@
 	color: var(--color-navy);
 	font-size: 1.08rem;
 	line-height: 1.6;
+	text-align: justify;
+	hyphens: auto;
 }
 
 .participation-prose :is(p, ol, ul):not(.pc-list) {
