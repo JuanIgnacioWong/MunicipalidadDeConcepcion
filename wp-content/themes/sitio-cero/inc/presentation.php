@@ -407,6 +407,7 @@ function sitio_cero_get_participacion_public_links( $items ) {
 			'label'   => $label,
 			'url'     => $url,
 			'new_tab' => '_blank' === ( $item['target'] ?? '' ),
+			'icon'    => sitio_cero_get_participacion_link_icon( $item ),
 		);
 	}
 

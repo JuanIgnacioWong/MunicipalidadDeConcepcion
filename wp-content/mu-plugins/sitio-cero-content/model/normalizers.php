@@ -7,7 +7,51 @@
 
 defined( 'ABSPATH' ) || exit;
 
-function sitio_cero_collect_participacion_link_items( $labels, $urls, $targets ) {
+/**
+ * Allowed decorative icons for editable quick links.
+ *
+ * @return array Icon identifiers and editor labels.
+ */
+function sitio_cero_get_participacion_link_icons() {
+	return array(
+		''         => __( 'Automático', 'sitio-cero' ),
+		'folder'   => __( 'Carpeta', 'sitio-cero' ),
+		'document' => __( 'Documento', 'sitio-cero' ),
+		'form'     => __( 'Formulario', 'sitio-cero' ),
+		'screen'   => __( 'Monitor', 'sitio-cero' ),
+		'globe'    => __( 'Globo', 'sitio-cero' ),
+		'link'     => __( 'Enlace', 'sitio-cero' ),
+	);
+}
+
+/**
+ * Resolve legacy links by destination, independently of their editorial order.
+ *
+ * @param array $item Stored link.
+ * @return string Allowed icon identifier.
+ */
+function sitio_cero_get_participacion_link_icon( $item ) {
+	$icon = is_string( $item['icon'] ?? null ) ? $item['icon'] : '';
+	if ( '' !== $icon && isset( sitio_cero_get_participacion_link_icons()[ $icon ] ) ) {
+		return $icon;
+	}
+
+	$url = is_string( $item['url'] ?? null ) ? $item['url'] : '';
+	static $defaults;
+	if ( null === $defaults ) {
+		$defaults = sitio_cero_get_default_participacion_ciudadana_meta()['hero']['actions'];
+	}
+	foreach ( $defaults as $default ) {
+		if ( wp_parse_url( $url, PHP_URL_PATH ) === wp_parse_url( $default['url'], PHP_URL_PATH )
+			&& wp_parse_url( $url, PHP_URL_FRAGMENT ) === wp_parse_url( $default['url'], PHP_URL_FRAGMENT ) ) {
+			return $default['icon'];
+		}
+	}
+
+	return 'link';
+}
+
+function sitio_cero_collect_participacion_link_items( $labels, $urls, $targets, $icons = null ) {
 	$items   = array();
 	$labels  = is_array( $labels ) ? $labels : array();
 	$urls    = is_array( $urls ) ? $urls : array();
@@ -28,6 +72,11 @@ function sitio_cero_collect_participacion_link_items( $labels, $urls, $targets )
 			'url'    => $url,
 			'target' => $target,
 		);
+		if ( is_array( $icons ) ) {
+			$icon = is_string( $icons[ $i ] ?? null ) ? $icons[ $i ] : '';
+
+			$items[ count( $items ) - 1 ]['icon'] = isset( sitio_cero_get_participacion_link_icons()[ $icon ] ) ? $icon : '';
+		}
 	}
 
 	return $items;

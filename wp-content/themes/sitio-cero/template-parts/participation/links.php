@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $is_index     = ! empty( $args['index'] );
+$is_quicklink = ! empty( $args['quicklinks'] );
 $file_formats = array(
 	'pdf'  => 'PDF',
 	'doc'  => 'DOC',
@@ -30,6 +31,9 @@ $file_formats = array(
 					target="_blank" rel="noopener"
 				<?php endif; ?>
 			>
+				<?php if ( $is_quicklink ) : ?>
+					<?php get_template_part( 'template-parts/participation/icon', null, array( 'icon' => $args['icon'] ?? $item['icon'] ?? 'link' ) ); ?>
+				<?php endif; ?>
 				<span class="participation-link__text">
 					<?php echo esc_html( $item['label'] ); ?>
 					<?php if ( $format ) : ?>
@@ -39,7 +43,9 @@ $file_formats = array(
 						<span class="screen-reader-text"><?php esc_html_e( '(se abre en otra pestaña)', 'sitio-cero' ); ?></span>
 					<?php endif; ?>
 				</span>
-				<span class="participation-link__direction" aria-hidden="true">→</span>
+				<?php if ( ! $is_index && ! $is_quicklink ) : ?>
+					<span class="participation-link__direction" aria-hidden="true">→</span>
+				<?php endif; ?>
 			</a>
 		</li>
 	<?php endforeach; ?>

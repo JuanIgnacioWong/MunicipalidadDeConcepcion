@@ -59,7 +59,8 @@ function sitio_cero_save_participacion_ciudadana_meta( $post_id ) {
 	$hero_actions = sitio_cero_collect_participacion_link_items(
 		isset( $_POST['sitio_cero_pc_hero_action_label'] ) ? wp_unslash( $_POST['sitio_cero_pc_hero_action_label'] ) : array(),
 		isset( $_POST['sitio_cero_pc_hero_action_url'] ) ? wp_unslash( $_POST['sitio_cero_pc_hero_action_url'] ) : array(),
-		isset( $_POST['sitio_cero_pc_hero_action_target'] ) ? wp_unslash( $_POST['sitio_cero_pc_hero_action_target'] ) : array()
+		isset( $_POST['sitio_cero_pc_hero_action_target'] ) ? wp_unslash( $_POST['sitio_cero_pc_hero_action_target'] ) : array(),
+		isset( $_POST['sitio_cero_pc_hero_action_icon'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['sitio_cero_pc_hero_action_icon'] ) ) : array()
 	);
 	if ( ! empty( $hero_actions ) ) {
 		sitio_cero_update_submitted_meta( $post_id, 'sitio_cero_pc_hero_actions', $hero_actions );
