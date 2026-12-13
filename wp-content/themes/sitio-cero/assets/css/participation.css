@@ -35,8 +35,16 @@
 	font-weight: 700;
 }
 
-.participation-hero__intro .participation-index {
-	margin-block-start: 1.75rem;
+.participation-hero .municipal-home__city,
+.participation-hero .participation-index {
+	grid-area: 1 / 2;
+}
+
+.participation-hero .participation-index {
+	z-index: 2;
+	align-self: center;
+	margin-block: clamp(2rem, 4vw, 3rem);
+	margin-inline-start: clamp(1rem, 3vw, 2.75rem);
 }
 
 .participation-hero h1 {
@@ -359,6 +367,22 @@
 .participation-resource__body :is(.pc-list > li > a, a.pc-link):is(:hover, :focus-visible) {
 	border-color: var(--color-brand);
 	background: var(--home-tint);
+}
+
+@media (max-width: 47.5rem) {
+	.participation-hero .municipal-home__city,
+	.participation-hero .participation-index {
+		grid-area: 2 / 1;
+	}
+
+	.participation-hero .participation-index + .municipal-home__city {
+		aspect-ratio: auto;
+	}
+
+	.participation-hero .participation-index {
+		margin-block: 1.5rem 4rem;
+		margin-inline: 1rem;
+	}
 }
 
 @media (min-width: 32rem) {

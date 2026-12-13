@@ -66,22 +66,22 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 			<p class="municipal-home__eyebrow"><?php echo esc_html( $hero['eyebrow'] ); ?></p>
 			<h1><?php echo esc_html( $hero['title'] ); ?></h1>
 			<p class="participation-hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
-			<?php if ( $index ) : ?>
-				<nav class="participation-index" aria-labelledby="participation-index-title">
-					<h2 id="participation-index-title"><?php esc_html_e( 'En esta página', 'sitio-cero' ); ?></h2>
-					<?php
-					get_template_part(
-						'template-parts/participation/links',
-						null,
-						array(
-							'items' => $index,
-							'index' => true,
-						)
-					);
-					?>
-				</nav>
-			<?php endif; ?>
 		</div>
+		<?php if ( $index ) : ?>
+			<nav class="participation-index" aria-labelledby="participation-index-title">
+				<h2 id="participation-index-title"><?php esc_html_e( 'En esta página', 'sitio-cero' ); ?></h2>
+				<?php
+				get_template_part(
+					'template-parts/participation/links',
+					null,
+					array(
+						'items' => $index,
+						'index' => true,
+					)
+				);
+				?>
+			</nav>
+		<?php endif; ?>
 		<figure class="municipal-home__city">
 			<img
 				src="https://assets.tvu.cl/2022/04/conce-850x500.jpeg"
