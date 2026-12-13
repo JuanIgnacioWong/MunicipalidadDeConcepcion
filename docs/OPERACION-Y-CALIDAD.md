@@ -10,7 +10,7 @@ Guía reorganizada el 11 de diciembre de 2026. Las auditorías originales están
 | `wp-content/mu-plugins/sitio-cero-content.php` | Cargador del modelo; protege la transición desde el tema anterior. |
 | `sitio-cero-content/model/` | CPT, consultas, normalizadores, seguridad, instalación explícita y registro de metadatos. |
 | `sitio-cero-content/admin/` | Formularios, guardado, ordenación, assets y listados. |
-| `sitio-cero-content/config/fields.json` | Contratos de 17 manejadores y 97 claves de metadatos; lista de 25 módulos permitidos. |
+| `sitio-cero-content/config/fields.json` | Contratos de 17 manejadores y 97 claves de metadatos; lista de 26 módulos permitidos. |
 | `sitio-cero-content/assets/` | Fuente canónica de los assets administrativos. |
 | `sitio-cero-content/languages/` | Catálogos PHP/JS compartidos con el tema, dominio `sitio-cero`. |
 

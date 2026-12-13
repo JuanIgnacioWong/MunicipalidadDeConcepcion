@@ -3253,6 +3253,7 @@
     "model/hero-principal",
     "model/tramites",
     "model/post-types",
+    "model/participation-routing",
     "model/directory",
     "model/directory-legacy",
     "model/initial-content",
