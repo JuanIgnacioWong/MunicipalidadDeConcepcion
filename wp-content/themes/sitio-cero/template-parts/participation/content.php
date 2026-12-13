@@ -133,7 +133,7 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 
 <?php foreach ( array( 'kit', 'online' ) as $key ) : ?>
 	<?php if ( $section_targets[ '#' . $key ] ) : ?>
-		<section id="<?php echo esc_attr( $key ); ?>" class="municipal-home__section<?php echo 'online' === $key ? ' municipal-home__section--tinted' : ' participation-quicklinks'; ?>">
+		<section id="<?php echo esc_attr( $key ); ?>" class="municipal-home__section participation-quicklinks<?php echo 'online' === $key ? ' municipal-home__section--tinted' : ''; ?>">
 			<div class="container">
 				<header class="municipal-home__heading participation-section-heading">
 					<p><?php echo esc_html( $args[ $key ]['kicker'] ); ?></p>
@@ -145,8 +145,8 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 					null,
 					array(
 						'items'      => $sections[ $key ],
-						'quicklinks' => 'kit' === $key,
-						'icon'       => 'document',
+						'quicklinks' => true,
+						'icon'       => 'kit' === $key ? 'document' : null,
 					)
 				);
 				?>
