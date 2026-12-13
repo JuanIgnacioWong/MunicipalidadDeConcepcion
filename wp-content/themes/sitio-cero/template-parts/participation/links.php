@@ -32,7 +32,7 @@ $file_formats = array(
 				<?php endif; ?>
 			>
 				<?php if ( $is_quicklink ) : ?>
-					<?php get_template_part( 'template-parts/participation/icon', null, array( 'icon' => $item['icon'] ?? 'link' ) ); ?>
+					<?php get_template_part( 'template-parts/participation/icon', null, array( 'icon' => $args['icon'] ?? $item['icon'] ?? 'link' ) ); ?>
 				<?php endif; ?>
 				<span class="participation-link__text">
 					<?php echo esc_html( $item['label'] ); ?>
