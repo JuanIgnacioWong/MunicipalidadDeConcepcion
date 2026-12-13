@@ -47,7 +47,7 @@ foreach ( $args['recursos']['items'] as $item ) {
 	}
 
 	$resources[] = array(
-		'title'   => $resource_title,
+		'title'   => '' !== $resource_title ? $resource_title : __( 'Ver recurso', 'sitio-cero' ),
 		'anchor'  => $anchor_id,
 		'content' => $content,
 	);
@@ -154,34 +154,16 @@ $actions         = array_filter( sitio_cero_get_participacion_public_links( $her
 				<p><?php echo esc_html( $args['recursos']['kicker'] ); ?></p>
 				<h2 id="recursos-titulo"><?php echo esc_html( $args['recursos']['title'] ); ?></h2>
 			</header>
-			<div class="participation-resources">
-				<?php foreach ( $resources as $resource ) : ?>
-					<?php
-					$resource_html = new WP_HTML_Tag_Processor( do_shortcode( $resource['content'] ) );
-					while ( $resource_html->next_tag(
-						array(
-							'tag_name'   => 'UL',
-							'class_name' => 'pc-list',
-						)
-					) ) {
-						$resource_html->set_attribute( 'role', 'list' );
-					}
-					?>
-					<details class="participation-resource"
-						<?php if ( '' !== $resource['anchor'] ) : ?>
-							id="<?php echo esc_attr( $resource['anchor'] ); ?>"
-						<?php endif; ?>
-					>
-						<summary>
-							<span><?php echo '' !== $resource['title'] ? esc_html( $resource['title'] ) : esc_html__( 'Ver recurso', 'sitio-cero' ); ?></span>
-							<span class="participation-resource__marker" aria-hidden="true"></span>
-						</summary>
-						<div class="participation-resource__body participation-prose">
-							<?php echo $resource_html->get_updated_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized editorial HTML and registered shortcode output. ?>
-						</div>
-					</details>
-				<?php endforeach; ?>
-			</div>
+			<?php
+			get_template_part(
+				'template-parts/participation/resource-directory',
+				null,
+				array(
+					'resources' => $resources,
+					'used_ids'  => $used_ids,
+				)
+			);
+			?>
 		</div>
 	</section>
 <?php endif; ?>
