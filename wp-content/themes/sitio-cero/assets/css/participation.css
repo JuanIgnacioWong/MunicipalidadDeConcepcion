@@ -288,13 +288,11 @@
 	font-size: 1.06rem;
 	font-weight: 700;
 	line-height: 1.35;
-	text-decoration: underline;
-	text-underline-offset: 0.17em;
+	text-decoration: none;
 }
 
 .participation-resource-directory__index a:hover {
 	border-color: var(--color-brand);
-	text-decoration-thickness: 0.13em;
 }
 
 .participation-resource-directory__index a[aria-current='location'] {
@@ -359,8 +357,12 @@
 	margin: 0 clamp(0.85rem, 2vw, 1.35rem) 0.75rem;
 	color: var(--color-brand);
 	font-weight: 700;
-	text-decoration: underline;
-	text-underline-offset: 0.18em;
+	text-decoration: none;
+}
+
+.participation-resource__body a {
+	font-weight: 700;
+	text-decoration: none;
 }
 
 .participation-resource__body .pc-list {
