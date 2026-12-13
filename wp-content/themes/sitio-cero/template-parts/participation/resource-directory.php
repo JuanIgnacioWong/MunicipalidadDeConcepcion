@@ -10,6 +10,21 @@ defined( 'ABSPATH' ) || exit;
 $resources = $args['resources'];
 $used_ids  = array_fill_keys( $args['used_ids'], true );
 
+// Reserve IDs from every rendered resource before assigning directory anchors.
+foreach ( $resources as $key => $resource ) {
+	$resource_html = new WP_HTML_Tag_Processor( do_shortcode( $resource['content'] ) );
+	while ( $resource_html->next_tag() ) {
+		$content_id = $resource_html->get_attribute( 'id' );
+		if ( is_string( $content_id ) && '' !== $content_id ) {
+			$used_ids[ $content_id ] = true;
+		}
+		if ( 'UL' === $resource_html->get_tag() && $resource_html->has_class( 'pc-list' ) ) {
+			$resource_html->set_attribute( 'role', 'list' );
+		}
+	}
+	$resources[ $key ]['content'] = $resource_html->get_updated_html();
+}
+
 $reserve_id = static function ( $base ) use ( &$used_ids ) {
 	$id = $base;
 	for ( $suffix = 2; isset( $used_ids[ $id ] ); ++$suffix ) {
@@ -19,7 +34,7 @@ $reserve_id = static function ( $base ) use ( &$used_ids ) {
 	return $id;
 };
 
-// Reserve saved anchors first, so an automatically generated ID cannot replace one.
+// Saved anchors and rendered content IDs are already reserved.
 $index_id = $reserve_id( 'recursos-temas' );
 foreach ( $resources as $key => $resource ) {
 	if ( '' === $resource['anchor'] ) {
@@ -43,23 +58,12 @@ foreach ( $resources as $key => $resource ) {
 	</nav>
 	<div class="participation-resource-directory__panels">
 		<?php foreach ( $resources as $resource ) : ?>
-			<?php
-			$resource_html = new WP_HTML_Tag_Processor( do_shortcode( $resource['content'] ) );
-			while ( $resource_html->next_tag(
-				array(
-					'tag_name'   => 'UL',
-					'class_name' => 'pc-list',
-				)
-			) ) {
-				$resource_html->set_attribute( 'role', 'list' );
-			}
-			?>
 			<section id="<?php echo esc_attr( $resource['anchor'] ); ?>" class="participation-resource" aria-label="<?php echo esc_attr( $resource['title'] ); ?>">
 				<header class="participation-resource__heading">
 					<h3 tabindex="-1"><?php echo esc_html( $resource['title'] ); ?></h3>
 				</header>
 				<div class="participation-resource__body participation-prose">
-					<?php echo $resource_html->get_updated_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized editorial HTML and registered shortcode output. ?>
+					<?php echo $resource['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized editorial HTML and registered shortcode output. ?>
 				</div>
 				<a class="participation-resource__back" href="#<?php echo esc_attr( $index_id ); ?>">
 					<?php esc_html_e( 'Volver a los temas', 'sitio-cero' ); ?>
