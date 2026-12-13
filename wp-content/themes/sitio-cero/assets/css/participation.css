@@ -248,9 +248,65 @@
 	max-inline-size: 100%;
 }
 
-.participation-resources {
+.participation-resource-directory {
 	display: grid;
-	gap: 0.6rem;
+	gap: clamp(1rem, 2.75vw, 2rem);
+	align-items: start;
+}
+
+.participation-resource-directory__index {
+	min-inline-size: 0;
+	padding: clamp(0.75rem, 2vw, 1.25rem);
+	border: 1px solid var(--home-line);
+	border-radius: var(--home-radius);
+	background: var(--home-tint);
+}
+
+.participation-resource-directory__index h3 {
+	margin: 0 0 0.65rem;
+	color: var(--color-navy);
+	font-size: 1.22rem;
+}
+
+.participation-resource-directory__index ul {
+	display: grid;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.participation-resource-directory__index a {
+	display: flex;
+	align-items: center;
+	min-block-size: 3rem;
+	padding: 0.5rem 0.8rem;
+	border: 1px solid var(--home-line);
+	border-radius: 0.45rem;
+	background: var(--color-white);
+	color: var(--color-brand);
+	font-size: 1.06rem;
+	font-weight: 700;
+	line-height: 1.35;
+	text-decoration: underline;
+	text-underline-offset: 0.17em;
+}
+
+.participation-resource-directory__index a:hover {
+	border-color: var(--color-brand);
+	text-decoration-thickness: 0.13em;
+}
+
+.participation-resource-directory__index a[aria-current='location'] {
+	border-color: var(--color-brand);
+	background: var(--color-brand);
+	color: var(--color-white);
+}
+
+.participation-resource-directory__panels {
+	display: grid;
+	gap: 1rem;
+	min-inline-size: 0;
 }
 
 .participation-resource {
@@ -260,73 +316,56 @@
 	background: var(--color-white);
 }
 
+.participation-resource[hidden] {
+	display: none;
+}
+
 .participation-resource:target {
 	border-color: var(--color-brand);
 }
 
-.participation-resource summary {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.85rem;
-	min-block-size: 3.75rem;
-	padding: 0.65rem clamp(0.9rem, 2vw, 1.4rem);
-	border-radius: inherit;
-	color: var(--color-brand);
-	font-size: clamp(1.08rem, 0.95rem + 0.45vw, 1.3rem);
-	font-weight: 700;
-	line-height: 1.25;
-	list-style: none;
-	cursor: pointer;
+.participation-resource,
+.participation-resource-directory__index h3 {
+	scroll-margin-block-start: 1rem;
 }
 
-.participation-resource summary::-webkit-details-marker {
-	display: none;
+.participation-resource__heading {
+	padding: clamp(0.85rem, 2vw, 1.35rem);
+	border-block-end: 1px solid var(--home-line);
+	border-start-start-radius: inherit;
+	border-start-end-radius: inherit;
+	background: var(--home-tint);
 }
 
-.participation-resource summary:focus-visible {
+.participation-resource__heading h3 {
+	margin: 0;
+	color: var(--color-navy);
+	font-size: clamp(1.2rem, 1.05rem + 0.65vw, 1.6rem);
+}
+
+.participation-resource-directory h3[tabindex='-1']:focus-visible {
 	outline: 3px solid var(--color-brand);
 	outline-offset: 3px;
 }
 
-.participation-resource[open] > summary,
-.participation-resource summary:hover {
-	background: var(--home-tint);
-}
-
-.participation-resource[open] > summary {
-	border-end-start-radius: 0;
-	border-end-end-radius: 0;
-}
-
-.participation-resource__marker {
-	display: grid;
-	flex: 0 0 1.6rem;
-	place-items: center;
-	min-block-size: 1.6rem;
-}
-
-.participation-resource__marker::before {
-	content: '';
-	inline-size: 0.55rem;
-	block-size: 0.55rem;
-	border: solid currentColor;
-	border-width: 0 2px 2px 0;
-	transform: translateY(-0.14rem) rotate(45deg);
-}
-
-.participation-resource[open] > summary .participation-resource__marker::before {
-	transform: translateY(0.14rem) rotate(225deg);
-}
-
 .participation-resource__body {
-	padding: clamp(1rem, 2.5vw, 1.75rem) clamp(0.9rem, 2vw, 1.4rem);
-	border-block-start: 1px solid var(--home-line);
+	padding: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+.participation-resource__back {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 2.75rem;
+	margin: 0 clamp(0.85rem, 2vw, 1.35rem) 0.75rem;
+	color: var(--color-brand);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
 }
 
 .participation-resource__body .pc-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.5rem;
 	margin: 0 0 1rem;
 	padding: 0;
@@ -371,6 +410,10 @@
 }
 
 @media (min-width: 52rem) {
+	.participation-resource-directory {
+		grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.65fr);
+	}
+
 	.participation-hero__inner--indexed {
 		grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
 	}
