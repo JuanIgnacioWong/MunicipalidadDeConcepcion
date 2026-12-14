@@ -551,22 +551,23 @@ function sitio_cero_render_municipalidad_bio_metabox( $post ) {
 	<p>
 		<label>
 			<input type="checkbox" name="sitio_cero_municipalidad_bio_enabled" value="1" <?php checked( $bio_enabled ); ?>>
-			<?php esc_html_e( 'Activar bloque biografia en dos columnas', 'sitio-cero' ); ?>
+			<?php esc_html_e( 'Activar perfil de Alcaldía', 'sitio-cero' ); ?>
 		</label>
 	</p>
 
 	<p class="description">
-		<?php esc_html_e( 'La imagen de la columna izquierda usa la Imagen destacada y se muestra en formato vertical.', 'sitio-cero' ); ?>
+		<?php esc_html_e( 'El retrato usa la Imagen destacada y se muestra a la derecha en escritorio y antes de la biografía en móvil.', 'sitio-cero' ); ?>
 	</p>
 
 	<p>
-		<label for="sitio_cero_municipalidad_bio_title"><strong><?php esc_html_e( 'Titulo del bloque', 'sitio-cero' ); ?></strong></label>
+		<label for="sitio_cero_municipalidad_bio_title"><strong><?php esc_html_e( 'Título del mensaje', 'sitio-cero' ); ?></strong></label>
 		<input id="sitio_cero_municipalidad_bio_title" type="text" name="sitio_cero_municipalidad_bio_title" class="widefat" value="<?php echo esc_attr( $bio_title ); ?>">
 	</p>
 
 	<p>
-		<label for="sitio_cero_municipalidad_bio_text"><strong><?php esc_html_e( 'Cuerpo del texto', 'sitio-cero' ); ?></strong></label>
-		<textarea id="sitio_cero_municipalidad_bio_text" name="sitio_cero_municipalidad_bio_text" class="widefat" rows="8"><?php echo esc_textarea( $bio_text ); ?></textarea>
+		<label for="sitio_cero_municipalidad_bio_text"><strong><?php esc_html_e( 'Biografía y mensaje', 'sitio-cero' ); ?></strong></label>
+		<textarea id="sitio_cero_municipalidad_bio_text" name="sitio_cero_municipalidad_bio_text" class="widefat" rows="12" aria-describedby="sitio-cero-mayor-content-help"><?php echo esc_textarea( $bio_text ); ?></textarea>
+		<span class="description" id="sitio-cero-mayor-content-help"><?php esc_html_e( 'Escribe primero la biografía. El mensaje comienza en el primer párrafo que abre con comillas o en una cita HTML (blockquote); los párrafos siguientes pertenecen al mensaje. Si no hay una cita, todo el texto se conserva como biografía.', 'sitio-cero' ); ?></span>
 	</p>
 
 	<div class="sitio-cero-bio-signers">
@@ -612,11 +613,12 @@ function sitio_cero_render_municipalidad_concejo_metabox( $post ) {
 	<p>
 		<label>
 			<input type="checkbox" name="sitio_cero_municipalidad_concejo_enabled" value="1" <?php checked( $concejo_enabled ); ?>>
-			<?php esc_html_e( 'Activar grilla de equipo (5 columnas x 2 filas)', 'sitio-cero' ); ?>
+			<?php esc_html_e( 'Activar directorio del Concejo Municipal', 'sitio-cero' ); ?>
 		</label>
 	</p>
 
 	<p class="description"><?php esc_html_e( 'Edita nombre, correo, redes sociales, WhatsApp e imagen vertical de cada integrante. La imagen acepta URL (por ejemplo desde Biblioteca de Medios).', 'sitio-cero' ); ?></p>
+	<p class="description"><?php esc_html_e( 'Conserva la afiliación entre paréntesis al final del nombre; se mostrará por separado. Las filas con nombre vacío no se publican. Selecciona un retrato distinto de la Biblioteca de Medios para cada persona; si falta o se repite, se mostrarán iniciales provisionales. Comprueba que cada red corresponda al perfil de la persona en el servicio indicado.', 'sitio-cero' ); ?></p>
 
 
 	<table class="widefat striped sitio-cero-concejo-table">

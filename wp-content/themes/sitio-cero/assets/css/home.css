@@ -199,15 +199,6 @@
 	object-position: 53% center;
 }
 
-.municipal-home__city::before {
-	content: '';
-	position: absolute;
-	z-index: 1;
-	inset: 0;
-	background: linear-gradient(90deg, var(--color-brand), transparent 35%);
-	pointer-events: none;
-}
-
 .municipal-home__city figcaption {
 	position: relative;
 	z-index: 2;
@@ -1290,9 +1281,6 @@
 		margin-inline-end: 0;
 	}
 
-	.municipal-home__city::before {
-		background: linear-gradient(180deg, var(--color-brand), transparent 35%);
-	}
 }
 
 @media (max-width: 34rem) {

@@ -1,0 +1,68 @@
+/* Same title typography as Participación Ciudadana; photo only on desktop. */
+.municipalidad-page__hero--institutional {
+	position: relative;
+	isolation: isolate;
+	background: var(--color-brand);
+}
+
+.municipalidad-page__hero--institutional .municipalidad-page__hero-inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: min(100% - 2rem, 76rem);
+	min-block-size: 9.7rem;
+	padding-block: 2rem;
+}
+
+.municipalidad-page__hero--institutional .municipalidad-page__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-block-end: 0.75rem;
+	font-size: 0.92rem;
+	letter-spacing: 0.07em;
+	overflow-wrap: anywhere;
+}
+
+.municipalidad-page__hero--institutional .municipalidad-page__eyebrow::before {
+	content: '';
+	flex: 0 0 1.55rem;
+	border-block-start: 2px solid currentColor;
+}
+
+.municipalidad-page__hero--institutional h1 {
+	font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+	font-size: clamp(2.45rem, 1.55rem + 3.4vw, 4.7rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+	.municipalidad-page__hero--institutional .municipalidad-page__hero-inner {
+		min-block-size: 20rem;
+		padding-block: 3rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	/* Defining the image only here also avoids requesting it on smaller screens. */
+	.municipalidad-page__hero--institutional::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline: 44% 0;
+		background-image: url('https://nuevo.vecino.concepcion.cl/Content/global/img/fondos/DSC_8469.jpg');
+		background-size: cover;
+		background-position: center 55%;
+		pointer-events: none;
+	}
+
+	.municipalidad-page__hero--long-title h1 {
+		max-inline-size: 10ch;
+	}
+}

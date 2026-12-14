@@ -51,6 +51,20 @@ function sitio_cero_assets() {
 	);
 
 	$is_participation = is_singular( 'participacion_c' );
+	$municipal_slug   = is_singular( 'municipalidad' ) ? get_post_field( 'post_name', get_queried_object_id() ) : '';
+	if ( in_array( $municipal_slug, array( 'alcalde', 'concejo-municipal' ), true ) ) {
+		$header_style = '/assets/css/municipal-header.css';
+		wp_enqueue_style( 'sitio-cero-municipal-header', get_theme_file_uri( $header_style ), array( 'sitio-cero-main' ), (string) filemtime( get_theme_file_path( $header_style ) ) );
+	}
+	if ( 'alcalde' === $municipal_slug ) {
+		$profile_style = '/assets/css/mayor-profile.css';
+		wp_enqueue_style( 'sitio-cero-mayor-profile', get_theme_file_uri( $profile_style ), array( 'sitio-cero-municipal-header' ), (string) filemtime( get_theme_file_path( $profile_style ) ) );
+	}
+	if ( 'concejo-municipal' === $municipal_slug ) {
+		$council_style = '/assets/css/council-directory.css';
+		wp_enqueue_style( 'sitio-cero-council-directory', get_theme_file_uri( $council_style ), array( 'sitio-cero-municipal-header' ), (string) filemtime( get_theme_file_path( $council_style ) ) );
+	}
+
 	if ( is_front_page() || $is_participation ) {
 		wp_enqueue_style(
 			'sitio-cero-home',
@@ -74,6 +88,15 @@ function sitio_cero_assets() {
 			(string) filemtime( get_theme_file_path( '/assets/js/participation.js' ) ),
 			true
 		);
+	}
+
+	if ( is_front_page() || $is_participation || in_array( $municipal_slug, array( 'alcalde', 'concejo-municipal' ), true ) ) {
+		$fade_style      = '/assets/css/hero-image-fade.css';
+		$fade_dependency = 'sitio-cero-municipal-header';
+		if ( is_front_page() || $is_participation ) {
+			$fade_dependency = $is_participation ? 'sitio-cero-participation' : 'sitio-cero-home';
+		}
+		wp_enqueue_style( 'sitio-cero-hero-image-fade', get_theme_file_uri( $fade_style ), array( $fade_dependency ), (string) filemtime( get_theme_file_path( $fade_style ) ) );
 	}
 
 	if ( is_post_type_archive( 'direccion_municipal' ) && ! is_embed() ) {

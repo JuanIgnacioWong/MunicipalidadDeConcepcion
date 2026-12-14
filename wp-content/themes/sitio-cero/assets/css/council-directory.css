@@ -1,0 +1,280 @@
+.council-directory {
+	--council-blue: var(--municipal-blue);
+	--council-muted: #526178;
+	container: council-directory / inline-size;
+	font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+	overflow-wrap: anywhere;
+}
+
+.council-directory :is(h2,h3) {
+	font-family: inherit;
+	font-weight: 700;
+	text-transform: none;
+}
+
+.council-directory__heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2rem;
+	background: var(--council-blue);
+	color: #fff;
+	padding: 1.65rem 2rem;
+	margin-bottom: 1.5rem;
+}
+
+.council-directory__accent {
+	display: block;
+	width: 2.5rem;
+	height: 4px;
+	background: var(--municipal-yellow);
+	margin-bottom: .85rem;
+}
+
+.council-directory__heading h2 {
+	font-size: 2rem;
+	line-height: 1.15;
+	margin: 0;
+	color: #fff;
+}
+
+.council-directory__count {
+	display: flex;
+	align-items: baseline;
+	gap: .5rem;
+	margin: 0;
+	color: #fff;
+	white-space: nowrap;
+	font-size: 1.125rem;
+}
+
+.council-directory__count strong {
+	font-size: 2.5rem;
+	line-height: 1;
+	font-weight: 700;
+}
+
+.council-directory__list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.council-directory__list>li {
+	min-width: 0;
+	display: flex;
+}
+
+.council-directory__card {
+	display: grid;
+	grid-template-columns: 8.5rem minmax(0,1fr);
+	width: 100%;
+	background: #fff;
+	border: 1px solid #d6e0ed;
+	border-radius: .5rem;
+	overflow: hidden;
+}
+
+.council-directory__portrait {
+	display: flex;
+	align-self: stretch;
+	min-height: 11.25rem;
+	background: #edf3fa;
+	margin: 0;
+	position: relative;
+}
+
+.council-directory__portrait img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	inset: 0;
+	object-fit: cover;
+	object-position: center 24%;
+}
+
+.council-directory__initials {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: .5rem;
+	width: 100%;
+	min-height: 11.25rem;
+	padding: .5rem;
+	text-align: center;
+	color: var(--council-blue);
+	background: #e8eff8;
+}
+
+.council-directory__initials span {
+	font-size: 2.5rem;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.council-directory__initials small {
+	font-size: .78rem;
+	line-height: 1.25;
+	max-width: 12ch;
+	color: var(--council-muted);
+}
+
+.council-directory__body {
+	min-width: 0;
+	align-self: center;
+	padding: 1.25rem 1.5rem;
+}
+
+.council-directory__body h3 {
+	font-size: 1.4rem;
+	line-height: 1.2;
+	letter-spacing: -.012em;
+	color: var(--council-blue);
+	margin: 0 0 .55rem;
+	text-wrap: balance;
+}
+
+.council-directory__party {
+	font-size: 1.0625rem;
+	color: var(--council-muted);
+	line-height: 1.35;
+	margin: 0 0 .85rem;
+}
+
+.council-directory__email {
+	display: flex;
+	align-items: center;
+	gap: .55rem;
+	min-height: 2.75rem;
+	color: var(--council-blue);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+
+.council-directory__email svg {
+	width: 1.15rem;
+	height: 1.15rem;
+	flex-shrink: 0;
+}
+
+.council-directory__email span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.council-directory__email:hover {
+	color: var(--color-navy);
+}
+
+.council-directory__email:focus-visible {
+	outline: 3px solid var(--council-blue);
+	outline-offset: 3px;
+}
+
+@container council-directory (min-width: 50rem) {
+	.council-directory__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.municipalidad-page--concejo .municipalidad-page__content-inner {
+		width: 70vw;
+		max-width: none;
+	}
+
+	.municipalidad-page--concejo .municipalidad-page__article {
+		width: 100%;
+		max-width: 100%;
+		margin-inline: 0;
+	}
+}
+
+@media(max-width:35rem) {
+	.council-directory__heading {
+		padding: 1.5rem 1.25rem;
+		display: block;
+		margin-bottom: 1rem;
+	}
+	.council-directory__heading h2 {
+		font-size: 1.7rem;
+		max-width: 15ch;
+	}
+	.council-directory__count {
+		font-size: 1rem;
+		margin-top: 1rem;
+		gap: .4rem;
+		flex-wrap: wrap;
+		white-space: normal;
+	}
+	.council-directory__count strong {
+		font-size: 1.5rem;
+	}
+	.council-directory__list {
+		gap: 1rem;
+	}
+	.council-directory__card {
+		grid-template-columns: min(5rem, 28%) minmax(0,1fr);
+	}
+	.council-directory__portrait,.council-directory__initials {
+		min-height: 10.25rem;
+	}
+	.council-directory__initials span {
+		font-size: 2rem;
+	}
+	.council-directory__initials small {
+		font-size: .7rem;
+	}
+	.council-directory__body {
+		padding: 1.1rem .85rem;
+	}
+	.council-directory__body h3 {
+		font-size: 1.22rem;
+		line-height: 1.23;
+	}
+	.council-directory__party {
+		font-size: 1rem;
+		margin-bottom: .5rem;
+	}
+	.council-directory__email {
+		font-size: 1rem;
+		gap: .4rem;
+	}
+	.council-directory__email svg {
+		display: none;
+	}
+}
+
+.council-directory__socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin: .5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.council-directory__socials a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: .35rem .65rem;
+	border: 1px solid var(--color-line);
+	border-radius: .25rem;
+	color: var(--council-blue);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+
+.council-directory__socials a:focus-visible {
+	outline: 3px solid var(--council-blue);
+	outline-offset: 3px;
+}
