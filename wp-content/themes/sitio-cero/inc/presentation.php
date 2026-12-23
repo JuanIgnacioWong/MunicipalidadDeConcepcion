@@ -206,7 +206,7 @@ function sitio_cero_render_breadcrumbs( $current_url = '' ) {
 		return;
 	}
 
-	echo '<div class="site-breadcrumbs" aria-label="' . esc_attr__( 'Miga de pan', 'sitio-cero' ) . '">';
+	echo '<div class="site-breadcrumbs">';
 	echo '<div class="container">';
 	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Miga de pan', 'sitio-cero' ) . '">';
 	echo '<ol class="breadcrumbs__list">';

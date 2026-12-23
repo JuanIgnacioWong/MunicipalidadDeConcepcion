@@ -25,7 +25,7 @@ if ( $is_municipal_home ) {
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#content"><?php esc_html_e( 'Saltar al contenido', 'sitio-cero' ); ?></a>
 
-<div class="site-topbar">
+<div class="site-topbar" role="region" aria-label="<?php esc_attr_e( 'Información municipal', 'sitio-cero' ); ?>">
 	<div class="container topbar__inner">
 		<?php
 		$topbar_items       = function_exists( 'sitio_cero_get_topbar_items' ) ? sitio_cero_get_topbar_items() : array();

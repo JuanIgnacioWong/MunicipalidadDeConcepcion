@@ -682,6 +682,12 @@
           },
           "required": false
         },
+        "sitio_cero_direccion_director_label": {
+          "schema": {
+            "kind": "text"
+          },
+          "required": false
+        },
         "sitio_cero_direccion_email": {
           "schema": {
             "kind": "email"
@@ -2257,6 +2263,19 @@
       "output_context": "text"
     },
     "sitio_cero_direccion_director": {
+      "post_types": [
+        "direccion_municipal"
+      ],
+      "schema": {
+        "kind": "text"
+      },
+      "type": "string",
+      "single": true,
+      "show_in_rest": false,
+      "revisions_enabled": true,
+      "output_context": "text"
+    },
+    "sitio_cero_direccion_director_label": {
       "post_types": [
         "direccion_municipal"
       ],
