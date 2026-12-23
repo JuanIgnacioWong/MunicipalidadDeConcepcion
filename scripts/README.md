@@ -16,6 +16,7 @@ Ejecutar comandos desde la raíz. Instalar las herramientas fijadas con `compose
 | `tests/` | `test_stage4_carousels.cjs` | Pruebas JS de rotación, pausa y acordeón. |
 | `tests/` | `test_stage2.py` a `test_stage5.py`, helpers y fixtures PHP | Integración con WordPress restaurado en una copia desechable. |
 | `tests/` | `directory-integration.php` | Fixture del directorio; exige un entorno aislado y su marcador. |
+| `tests/` | `direction-single-readonly.php` | Regresión de fichas de direcciones, cargo editable, permisos, documentos y enlaces; intercepta metadatos y guardados en memoria. |
 
 ## Comandos habituales
 
@@ -25,6 +26,14 @@ python3 -B scripts/quality/sync-legacy-assets.py --check
 python3 -B scripts/tests/test_stage1.py
 node scripts/tests/test_stage4_carousels.cjs
 ```
+
+Para comprobar las fichas en el WordPress local existente sin crear entradas ni guardar cambios editoriales:
+
+```sh
+docker compose exec -T wordpress php /dev/stdin /var/www/html/wp-load.php < scripts/tests/direction-single-readonly.php
+```
+
+La prueba necesita una dirección publicada y un administrador existente. Comprueba el guardado autorizado, el rechazo de solicitudes inválidas, el renderizado y la conservación de los metadatos originales. Las capturas y auditorías de navegador se guardan en `output/playwright/`, fuera de Git.
 
 Para reconstruir recursos después de editar sus fuentes:
 

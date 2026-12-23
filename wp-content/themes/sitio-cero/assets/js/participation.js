@@ -1,5 +1,5 @@
 (() => {
-	const page = document.querySelector('.municipal-participation');
+	const page = document.querySelector('.municipal-participation, .dm-redesign');
 	const directory = page?.querySelector('.participation-resource-directory');
 	if (!directory) return;
 

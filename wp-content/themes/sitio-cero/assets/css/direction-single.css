@@ -1,0 +1,344 @@
+/* Direction pages only; shared header and document-directory markup is reused. */
+.dm-redesign {
+	--color-brand: var(--municipal-blue);
+	--home-accent: var(--municipal-accent);
+	--home-muted: var(--color-muted);
+	--home-line: var(--color-line);
+	--home-tint: var(--municipal-tint);
+	--home-radius: var(--municipal-radius);
+	background: var(--color-white);
+	font-family: 'Raleway', 'Source Sans 3', sans-serif;
+	overflow-wrap: anywhere;
+}
+
+.dm-redesign .dm-page {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	background: var(--color-white);
+}
+
+.dm-redesign :is(h1, h2, h3, h4) {
+	font-family: 'Montserrat', 'Source Sans 3', sans-serif;
+	font-weight: 700;
+	text-wrap: balance;
+}
+
+.dm-redesign .municipal-home__hero-inner {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-block-size: 23rem;
+}
+
+.dm-redesign .municipal-home__intro {
+	align-self: center;
+	padding-block: 3.25rem;
+}
+
+.dm-redesign .participation-hero h1 {
+	font-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+	line-height: 1.12;
+	letter-spacing: -0.035em;
+	max-inline-size: 19ch;
+	margin: 0;
+}
+
+.dm-redesign .municipal-home__eyebrow {
+	color: var(--municipal-accent);
+	font-family: 'Source Sans 3', sans-serif;
+}
+
+.dm-redesign .pc-subnav {
+	padding: 0;
+	background: var(--color-brand);
+	box-shadow: none;
+	border-block: 1px solid #ffffff38;
+}
+
+.dm-redesign .pc-subnav__inner {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	width: min(100% - 2rem, 76rem);
+	margin-inline: auto;
+	gap: 0;
+}
+
+.dm-redesign .pc-subnav__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 3.75rem;
+	padding: 0.75rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--color-white);
+	font-family: 'Montserrat', sans-serif;
+	font-size: 0.95rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.4;
+	overflow-wrap: normal;
+	text-align: center;
+	text-decoration: none;
+	transform: none;
+}
+
+.dm-redesign .pc-subnav__link:is(:hover, :focus-visible) {
+	background: var(--municipal-yellow);
+	color: var(--color-navy);
+	transform: none;
+}
+
+.dm-redesign .pc-subnav__link:focus-visible {
+	outline: 3px solid var(--color-navy);
+	outline-offset: -5px;
+}
+
+.dm-redesign .pc-section {
+	padding: clamp(2.5rem, 5vw, 4.25rem) 1rem;
+	background: var(--color-white);
+	scroll-margin-block-start: calc(var(--site-scroll-offset, 0px) + 1.5rem);
+}
+
+.dm-redesign .pc-section--soft {
+	background: var(--municipal-tint);
+}
+
+.dm-redesign .pc-section__inner {
+	width: 100%;
+	max-width: 76rem;
+	margin-inline: auto;
+}
+
+.dm-redesign .pc-section__header {
+	margin-block-end: 1.75rem;
+}
+
+.dm-redesign .pc-section__header h2 {
+	color: var(--color-brand);
+	font-size: clamp(1.6rem, 1.2rem + 1vw, 2.15rem);
+	line-height: 1.25;
+	margin: 0;
+}
+
+.dm-redesign .pc-kicker {
+	display: none;
+}
+
+.dm-redesign .dm-content,
+.dm-redesign .participation-prose {
+	font-family: 'Raleway', 'Source Sans 3', sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	text-align: start;
+}
+
+.dm-redesign .dm-content :is(p, li) {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.dm-redesign .dm-content :is(img, iframe, video) {
+	max-inline-size: 100%;
+}
+
+.dm-redesign .dm-extra {
+	margin-block-start: 2rem;
+	scroll-margin-block-start: calc(var(--site-scroll-offset, 0px) + 1.5rem);
+}
+
+.dm-redesign .dm-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+	align-items: stretch;
+}
+
+.dm-redesign .dm-org__list {
+	gap: 0;
+}
+
+.dm-redesign .dm-org__item {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.4rem;
+	padding: 1.1rem 0;
+	border-block-end: 1px solid var(--color-line);
+	background: transparent;
+	box-shadow: none;
+}
+
+.dm-redesign .dm-org__label {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.dm-redesign .dm-org__value {
+	font-size: 1.125rem;
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+.dm-redesign .dm-org__phones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.dm-redesign .dm-org__phone {
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
+.dm-redesign :is(a.dm-org__phone, .dm-link, .dm-directions-link) {
+	color: var(--color-brand);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	min-block-size: 2.75rem;
+	display: inline-flex;
+	align-items: center;
+}
+
+.dm-redesign .dm-map {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--municipal-radius);
+	box-shadow: none;
+	align-content: start;
+}
+
+.dm-redesign .dm-map__iframe {
+	width: 100%;
+	height: 20rem;
+	min-height: 0;
+	border: 0;
+	border-radius: 0.5rem;
+}
+
+.dm-redesign :is(a, summary):focus-visible {
+	outline: 3px solid var(--color-brand);
+	outline-offset: 4px;
+}
+
+.dm-redesign .participation-resource-directory__index {
+	background: var(--municipal-tint);
+}
+
+.dm-redesign .participation-resource-directory__index a {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.dm-redesign .participation-resource-directory__index a:hover {
+	background: var(--municipal-yellow);
+	color: var(--color-navy);
+}
+
+.dm-redesign .participation-resource-directory__index a[aria-current='location'] {
+	background: var(--color-brand);
+	color: var(--color-white);
+}
+
+.dm-redesign :is(.participation-resource, .participation-resource-directory__index h3) {
+	scroll-margin-block-start: calc(var(--site-scroll-offset, 0px) + 1.5rem);
+}
+
+.dm-redesign .participation-resource__body :is(p, ul, ol) {
+	max-inline-size: none;
+}
+
+.dm-redesign .dm-subdirectory {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.dm-redesign .dm-subdirectory li {
+	display: flex;
+	min-inline-size: 0;
+}
+
+.dm-redesign .dm-subdirectory :is(a, span) {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-block-size: 8rem;
+	padding: 1.5rem;
+	border: 1px solid var(--color-line);
+	border-inline-start: 4px solid var(--color-brand);
+	border-radius: 0.5rem;
+	background: var(--color-white);
+	color: var(--color-brand);
+	font-family: 'Montserrat', sans-serif;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.dm-redesign .dm-subdirectory a:hover {
+	background: var(--municipal-yellow);
+}
+
+@media (min-width: 48rem) {
+	.dm-redesign .pc-section__inner {
+		width: min(75vw, 76rem);
+	}
+
+	.dm-redesign #recursos .pc-section__inner {
+		width: min(70vw, 76rem);
+	}
+
+	.dm-redesign .pc-subnav__inner {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.dm-redesign .dm-subdirectory {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.dm-redesign .dm-columns {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.dm-redesign .dm-subdirectory {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.dm-redesign .dm-content {
+		font-size: 1.125rem;
+	}
+}
+
+@media (max-width: 47.5rem) {
+	.dm-redesign .pc-subnav__link {
+		text-transform: none;
+	}
+
+	.dm-redesign .municipal-home__hero-inner {
+		grid-template-columns: minmax(0, 1fr);
+		min-block-size: 0;
+	}
+
+	.dm-redesign .municipal-home__intro {
+		padding-block: 2.25rem;
+	}
+
+	.dm-redesign .municipal-home__city {
+		aspect-ratio: 2.6;
+	}
+}

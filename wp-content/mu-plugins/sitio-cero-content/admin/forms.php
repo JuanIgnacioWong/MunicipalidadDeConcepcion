@@ -883,6 +883,11 @@ function sitio_cero_render_direccion_municipal_metabox( $post ) {
 	sitio_cero_form_marker( 'sitio_cero_direccion_resource_blocks_present' );
 	sitio_cero_form_marker( 'sitio_cero_direccion_sections_present' );
 
+	$director_label = get_post_meta( $post->ID, 'sitio_cero_direccion_director_label', true );
+	if ( ! is_string( $director_label ) ) {
+		$director_label = '';
+	}
+
 	$director    = get_post_meta( $post->ID, 'sitio_cero_direccion_director', true );
 	$profesion   = get_post_meta( $post->ID, 'sitio_cero_direccion_profesion', true );
 	$telefonos   = get_post_meta( $post->ID, 'sitio_cero_direccion_telefonos', true );
@@ -1004,7 +1009,12 @@ function sitio_cero_render_direccion_municipal_metabox( $post ) {
 		<h3><?php esc_html_e( 'Columna 1: Organizacion', 'sitio-cero' ); ?></h3>
 		<div class="sitio-cero-dm-grid">
 			<p>
-				<label for="sitio_cero_direccion_director"><strong><?php esc_html_e( 'Director', 'sitio-cero' ); ?></strong></label>
+				<label for="sitio_cero_direccion_director_label"><strong><?php esc_html_e( 'Etiqueta del cargo', 'sitio-cero' ); ?></strong></label>
+				<input id="sitio_cero_direccion_director_label" name="sitio_cero_direccion_director_label" type="text" class="widefat" value="<?php echo esc_attr( $director_label ); ?>" placeholder="<?php esc_attr_e( 'Director o directora', 'sitio-cero' ); ?>" aria-describedby="sitio_cero_direccion_director_label_help">
+				<span id="sitio_cero_direccion_director_label_help" class="description"><?php esc_html_e( 'Texto sobre el nombre, por ejemplo: Director, Directora o Directora (s). Si se deja vacío, se muestra Director o directora.', 'sitio-cero' ); ?></span>
+			</p>
+			<p>
+				<label for="sitio_cero_direccion_director"><strong><?php esc_html_e( 'Nombre de la persona a cargo', 'sitio-cero' ); ?></strong></label>
 				<input id="sitio_cero_direccion_director" name="sitio_cero_direccion_director" type="text" class="widefat" value="<?php echo esc_attr( $director ); ?>" placeholder="<?php esc_attr_e( 'Nombre del director o directora', 'sitio-cero' ); ?>">
 			</p>
 			<p>

@@ -1,6 +1,6 @@
 # Contrato verificable de campos
 
-Actualizado el 11 de diciembre de 2026 desde [fields.json](../wp-content/mu-plugins/sitio-cero-content/config/fields.json): **17 manejadores y 97 claves de metadatos**. El manifiesto es la fuente ejecutable; actualizar este documento cuando cambie.
+Actualizado el 22 de diciembre de 2026 desde [fields.json](../wp-content/mu-plugins/sitio-cero-content/config/fields.json): **17 manejadores y 98 claves de metadatos**. El manifiesto es la fuente ejecutable; actualizar este documento cuando cambie.
 
 No se renombran meta keys ni se reescriben datos. Campo ausente conserva su valor; los marcadores de grupo permiten vaciados intencionales.
 
@@ -139,6 +139,7 @@ Tipo: `direccion_municipal`. Nonce: `sitio_cero_direccion_municipal_meta_nonce`,
 | `sitio_cero_direccion_custom_html` | `html` | No |
 | `sitio_cero_direccion_direccion` | `text` | No |
 | `sitio_cero_direccion_director` | `text` | No |
+| `sitio_cero_direccion_director_label` | `text` | No |
 | `sitio_cero_direccion_email` | `email` | No |
 | `sitio_cero_direccion_mapa_url` | `url` | No |
 | `sitio_cero_direccion_municipal_meta_nonce` | `text` | No |
@@ -344,6 +345,7 @@ La exposición REST de las entradas siguientes permanece desactivada según el m
 | `sitio_cero_direccion_custom_html` | direccion_municipal | `html` | html | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_direccion_direccion` | direccion_municipal | `text` | text | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_direccion_director` | direccion_municipal | `text` | text | Sí | Ninguna; requiere editar el objeto |
+| `sitio_cero_direccion_director_label` | direccion_municipal | `text` | text | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_direccion_documentos` | direccion_municipal | `links` | text | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_direccion_documentos_html` | direccion_municipal | `html` | html | Sí | Ninguna; requiere editar el objeto |
 | `sitio_cero_direccion_documentos_titulo` | direccion_municipal | `text` | text | Sí | Ninguna; requiere editar el objeto |

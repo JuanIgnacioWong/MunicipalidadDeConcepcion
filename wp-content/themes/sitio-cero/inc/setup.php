@@ -51,6 +51,7 @@ function sitio_cero_assets() {
 	);
 
 	$is_participation = is_singular( 'participacion_c' );
+	$is_direction     = is_singular( 'direccion_municipal' );
 	$municipal_slug   = is_singular( 'municipalidad' ) ? get_post_field( 'post_name', get_queried_object_id() ) : '';
 	if ( in_array( $municipal_slug, array( 'alcalde', 'concejo-municipal' ), true ) ) {
 		$header_style = '/assets/css/municipal-header.css';
@@ -65,7 +66,7 @@ function sitio_cero_assets() {
 		wp_enqueue_style( 'sitio-cero-council-directory', get_theme_file_uri( $council_style ), array( 'sitio-cero-municipal-header' ), (string) filemtime( get_theme_file_path( $council_style ) ) );
 	}
 
-	if ( is_front_page() || $is_participation ) {
+	if ( is_front_page() || $is_participation || $is_direction ) {
 		wp_enqueue_style(
 			'sitio-cero-home',
 			get_theme_file_uri( '/assets/css/home.css' ),
@@ -74,7 +75,7 @@ function sitio_cero_assets() {
 		);
 	}
 
-	if ( $is_participation ) {
+	if ( $is_participation || $is_direction ) {
 		wp_enqueue_style(
 			'sitio-cero-participation',
 			get_theme_file_uri( '/assets/css/participation.css' ),
@@ -90,13 +91,18 @@ function sitio_cero_assets() {
 		);
 	}
 
-	if ( is_front_page() || $is_participation || in_array( $municipal_slug, array( 'alcalde', 'concejo-municipal' ), true ) ) {
+	if ( is_front_page() || $is_participation || $is_direction || in_array( $municipal_slug, array( 'alcalde', 'concejo-municipal' ), true ) ) {
 		$fade_style      = '/assets/css/hero-image-fade.css';
 		$fade_dependency = 'sitio-cero-municipal-header';
-		if ( is_front_page() || $is_participation ) {
-			$fade_dependency = $is_participation ? 'sitio-cero-participation' : 'sitio-cero-home';
+		if ( is_front_page() || $is_participation || $is_direction ) {
+			$fade_dependency = $is_participation || $is_direction ? 'sitio-cero-participation' : 'sitio-cero-home';
 		}
 		wp_enqueue_style( 'sitio-cero-hero-image-fade', get_theme_file_uri( $fade_style ), array( $fade_dependency ), (string) filemtime( get_theme_file_path( $fade_style ) ) );
+	}
+
+	if ( $is_direction ) {
+		$direction_style = '/assets/css/direction-single.css';
+		wp_enqueue_style( 'sitio-cero-direction-single', get_theme_file_uri( $direction_style ), array( 'sitio-cero-participation', 'sitio-cero-hero-image-fade' ), (string) filemtime( get_theme_file_path( $direction_style ) ) );
 	}
 
 	if ( is_post_type_archive( 'direccion_municipal' ) && ! is_embed() ) {

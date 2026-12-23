@@ -356,6 +356,13 @@ function sitio_cero_save_direccion_municipal_meta( $post_id ) {
 		return;
 	}
 
+	$director_label = isset( $_POST['sitio_cero_direccion_director_label'] ) ? sanitize_text_field( wp_unslash( $_POST['sitio_cero_direccion_director_label'] ) ) : '';
+	if ( '' !== $director_label ) {
+		sitio_cero_update_submitted_meta( $post_id, 'sitio_cero_direccion_director_label', $director_label );
+	} else {
+		sitio_cero_delete_submitted_meta( $post_id, 'sitio_cero_direccion_director_label' );
+	}
+
 	$director  = isset( $_POST['sitio_cero_direccion_director'] ) ? sanitize_text_field( wp_unslash( $_POST['sitio_cero_direccion_director'] ) ) : '';
 	$profesion = isset( $_POST['sitio_cero_direccion_profesion'] ) ? sanitize_text_field( wp_unslash( $_POST['sitio_cero_direccion_profesion'] ) ) : '';
 	$email     = isset( $_POST['sitio_cero_direccion_email'] ) ? sanitize_email( wp_unslash( $_POST['sitio_cero_direccion_email'] ) ) : '';

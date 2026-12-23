@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 
-<main id="content" class="site-main dm-single">
+<main id="content" class="site-main dm-single municipal-redesign dm-redesign">
 	<?php
 	if ( have_posts() ) :
 		while ( have_posts() ) :
@@ -17,6 +17,12 @@ get_header();
 			?>
 			<?php
 			$post_id = get_the_ID();
+
+			$director_label = get_post_meta( $post_id, 'sitio_cero_direccion_director_label', true );
+			$director_label = is_string( $director_label ) ? trim( $director_label ) : '';
+			if ( '' === $director_label ) {
+				$director_label = __( 'Director o directora', 'sitio-cero' );
+			}
 
 			$director    = get_post_meta( $post_id, 'sitio_cero_direccion_director', true );
 			$profesion   = get_post_meta( $post_id, 'sitio_cero_direccion_profesion', true );
@@ -48,8 +54,12 @@ get_header();
 				$custom_html = '';
 			}
 
+			$telefonos     = array_values( array_filter( $telefonos, static fn( $phone ) => is_string( $phone ) && '' !== trim( $phone ) ) );
 			$map_src       = '';
-			$clean_map_url = esc_url_raw( $mapa_url );
+			$clean_map_url = esc_url_raw( $mapa_url, array( 'http', 'https' ) );
+			if ( ! preg_match( '#^https?://#i', $clean_map_url ) ) {
+				$clean_map_url = '';
+			}
 			if ( '' !== $clean_map_url ) {
 				$map_src = $clean_map_url;
 			} elseif ( '' !== trim( $direccion ) ) {
@@ -60,6 +70,10 @@ get_header();
 				$map_link = $clean_map_url;
 			} elseif ( '' !== trim( $direccion ) ) {
 				$map_link = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $direccion );
+			}
+
+			if ( preg_match( '/!2d(-?[0-9.]+)!3d(-?[0-9.]+)/', $clean_map_url, $coordinates ) && abs( (float) $coordinates[1] ) <= 180 && abs( (float) $coordinates[2] ) <= 90 ) {
+				$map_link = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $coordinates[2] . ',' . $coordinates[1] );
 			}
 
 			$recursos_titulo = get_post_meta( $post_id, 'sitio_cero_direccion_recursos_titulo', true );
@@ -145,7 +159,7 @@ get_header();
 				$block_html_raw = isset( $resource_block['html'] ) ? (string) $resource_block['html'] : '';
 				$block_html     = '';
 				if ( '' !== trim( $block_html_raw ) ) {
-					$block_html = do_shortcode( wp_kses( $block_html_raw, $allowed_html ) );
+					$block_html = wp_kses( $block_html_raw, $allowed_html );
 				}
 
 				$block_links_raw = isset( $resource_block['links'] ) ? (string) $resource_block['links'] : '';
@@ -153,9 +167,6 @@ get_header();
 				? sitio_cero_parse_aviso_links_textarea( $block_links_raw )
 				: array();
 
-				if ( empty( $block_items ) && '' === trim( $block_html ) ) {
-					continue;
-				}
 
 				$resource_blocks_view[] = array(
 					'type'  => $block_type,
@@ -180,10 +191,11 @@ get_header();
 					continue;
 				}
 
-				$section_title       = isset( $section['title'] ) ? sanitize_text_field( (string) $section['title'] ) : '';
-				$section_kicker      = isset( $section['kicker'] ) ? sanitize_text_field( (string) $section['kicker'] ) : '';
-				$section_content_raw = isset( $section['content'] ) ? (string) $section['content'] : '';
-				$section_content     = '';
+				$section_title           = isset( $section['title'] ) ? sanitize_text_field( (string) $section['title'] ) : '';
+				$is_subdirection_section = 'subdirecciones' === sanitize_title( $section_title ) || 'subdirecciones' === sanitize_title( (string) ( $section['anchor'] ?? '' ) );
+				$section_kicker          = isset( $section['kicker'] ) ? sanitize_text_field( (string) $section['kicker'] ) : '';
+				$section_content_raw     = isset( $section['content'] ) ? (string) $section['content'] : '';
+				$section_content         = '';
 				if ( '' !== trim( $section_content_raw ) ) {
 					$section_content = do_shortcode( wp_kses( $section_content_raw, $allowed_html ) );
 				}
@@ -208,7 +220,7 @@ get_header();
 						$button_url    = isset( $button['url'] ) ? esc_url( (string) $button['url'] ) : '';
 						$button_target = isset( $button['target'] ) && '_blank' === $button['target'] ? '_blank' : '';
 
-						if ( '' === $button_label || '' === $button_url ) {
+						if ( '' === $button_label || ( '' === $button_url && ! $is_subdirection_section ) ) {
 							continue;
 						}
 
@@ -300,21 +312,46 @@ get_header();
 				$used_section_ids[] = $section_anchor;
 
 				$sections_view[] = array(
-					'id'            => $section_anchor,
-					'title'         => $section_title,
-					'kicker'        => $section_kicker,
-					'content'       => $section_content,
-					'style'         => $section_style,
-					'buttons_style' => $section_buttons_style,
-					'buttons'       => $section_buttons,
-					'accordions'    => $section_accordions,
-					'subtabs'       => $section_subtabs,
+					'id'              => $section_anchor,
+					'is_subdirection' => $is_subdirection_section,
+					'title'           => $section_title,
+					'kicker'          => $section_kicker,
+					'content'         => $section_content,
+					'style'           => $section_style,
+					'buttons_style'   => $section_buttons_style,
+					'buttons'         => $section_buttons,
+					'accordions'      => $section_accordions,
+					'subtabs'         => $section_subtabs,
 				);
 			}
 
-			$has_sections = ! empty( $sections_view );
+			$has_sections        = ! empty( $sections_view );
+			$subdirection_target = '';
+			foreach ( $sections_view as $section_item ) {
+				if ( $section_item['is_subdirection'] ) {
+					$subdirection_target = $section_item['id'];
+					break;
+				}
+			}
 
-			$has_content   = '' !== trim( (string) get_the_content() );
+
+			$description_html = apply_filters( 'the_content', get_the_content() );
+			$editorial_html   = $description_html . $custom_html_output;
+			foreach ( $sections_view as $section_item ) {
+				$editorial_html .= $section_item['content'];
+				foreach ( array_merge( $section_item['accordions'], $section_item['subtabs'] ) as $item ) {
+					$editorial_html .= $item['content'];
+				}
+			}
+			$editorial_tags = new WP_HTML_Tag_Processor( $editorial_html );
+			while ( $editorial_tags->next_tag() ) {
+				$editorial_id = $editorial_tags->get_attribute( 'id' );
+				if ( is_string( $editorial_id ) && '' !== $editorial_id ) {
+					$used_section_ids[] = $editorial_id;
+				}
+			}
+
+			$has_content   = '' !== trim( (string) get_the_content() ) || '' !== trim( $custom_html_output );
 			$has_org_data  = '' !== trim( $director ) || '' !== trim( $profesion ) || ! empty( $telefonos ) || '' !== trim( $email ) || '' !== trim( $direccion );
 			$has_map       = '' !== $map_src;
 			$has_resources = ! empty( $resource_blocks_view );
@@ -322,86 +359,51 @@ get_header();
 			?>
 
 		<article id="direccion-municipal-<?php the_ID(); ?>" <?php post_class( 'dm-page pc-page' ); ?>>
-			<section class="pc-hero">
-				<div class="pc-hero__inner dm-hero">
-					<p class="pc-hero__eyebrow"><?php esc_html_e( 'Direcciones Municipales', 'sitio-cero' ); ?></p>
-					<h1 class="pc-hero__title"><?php echo esc_html( get_the_title() ); ?></h1>
-					<?php if ( '' !== trim( $director ) || '' !== trim( $email ) || ! empty( $telefonos ) ) : ?>
-						<div class="dm-hero__meta">
-							<?php if ( '' !== trim( $director ) ) : ?>
-								<span class="dm-chip"><?php echo esc_html__( 'Director:', 'sitio-cero' ) . ' ' . esc_html( $director ); ?></span>
-							<?php endif; ?>
-							<?php if ( '' !== trim( $email ) ) : ?>
-								<a class="dm-chip dm-chip--link" href="mailto:<?php echo esc_attr( sanitize_email( $email ) ); ?>"><?php echo esc_html( $email ); ?></a>
-							<?php endif; ?>
-							<?php if ( ! empty( $telefonos ) ) : ?>
-								<?php foreach ( $telefonos as $telefono ) : ?>
-									<?php
-									$phone_text = sanitize_text_field( (string) $telefono );
-									if ( '' === trim( $phone_text ) ) {
-										continue;
-									}
-									$phone_href = preg_replace( '/[^0-9+]/', '', $phone_text );
-									?>
-									<?php if ( '' !== trim( (string) $phone_href ) ) : ?>
-										<a class="dm-chip dm-chip--link" href="tel:<?php echo esc_attr( $phone_href ); ?>"><?php echo esc_html( $phone_text ); ?></a>
-									<?php else : ?>
-										<span class="dm-chip"><?php echo esc_html( $phone_text ); ?></span>
-									<?php endif; ?>
-								<?php endforeach; ?>
-							<?php endif; ?>
-							<?php if ( '' !== trim( $map_link ) ) : ?>
-								<a class="dm-chip dm-chip--icon" href="<?php echo esc_url( $map_link ); ?>" target="_blank" rel="noopener">
-									<span class="material-symbols-rounded" aria-hidden="true">location_on</span>
-									<span><?php esc_html_e( 'Mapa', 'sitio-cero' ); ?></span>
-								</a>
-							<?php endif; ?>
-						</div>
-					<?php endif; ?>
-				</div>
-			</section>
-
-			<section class="pc-subnav" aria-label="<?php esc_attr_e( 'Indice de contenidos', 'sitio-cero' ); ?>">
+			<?php
+			get_template_part(
+				'template-parts/participation/hero',
+				null,
+				array(
+					'hero' => array(
+						'eyebrow' => __( 'Direcciones municipales', 'sitio-cero' ),
+						'title'   => get_the_title(),
+						'lead'    => '',
+					),
+				)
+			);
+			?>
+			<nav class="pc-subnav dm-subnav" aria-label="<?php esc_attr_e( 'Navegación de la dirección', 'sitio-cero' ); ?>">
 				<div class="pc-subnav__inner">
-							<?php if ( $has_content ) : ?>
-						<a class="pc-subnav__link" href="#descripcion"><?php esc_html_e( 'Descripcion', 'sitio-cero' ); ?></a>
+					<?php if ( $has_content ) : ?>
+						<a class="pc-subnav__link" href="#descripcion"><?php esc_html_e( 'Descripción', 'sitio-cero' ); ?></a>
 					<?php endif; ?>
-							<?php if ( $has_org_data || $has_map ) : ?>
-						<a class="pc-subnav__link" href="#organizacion"><?php esc_html_e( 'Organizacion', 'sitio-cero' ); ?></a>
+					<?php if ( $has_org_data || $has_map ) : ?>
+						<a class="pc-subnav__link" href="#organizacion"><?php esc_html_e( 'Organización', 'sitio-cero' ); ?></a>
 					<?php endif; ?>
-							<?php if ( $has_resources ) : ?>
-						<a class="pc-subnav__link" href="#recursos"><?php echo esc_html( '' !== trim( $recursos_titulo ) ? $recursos_titulo : __( 'Recursos', 'sitio-cero' ) ); ?></a>
+					<?php if ( $has_resources ) : ?>
+						<a class="pc-subnav__link" href="#recursos"><?php esc_html_e( 'Documentos y archivos', 'sitio-cero' ); ?></a>
 					<?php endif; ?>
-							<?php if ( $has_custom ) : ?>
-						<a class="pc-subnav__link" href="#extra"><?php esc_html_e( 'Informacion adicional', 'sitio-cero' ); ?></a>
-					<?php endif; ?>
-							<?php if ( $has_sections ) : ?>
-								<?php foreach ( $sections_view as $section_item ) : ?>
-									<?php
-									if ( ! is_array( $section_item ) ) {
-										continue;
-									}
-									$section_link  = isset( $section_item['id'] ) ? (string) $section_item['id'] : '';
-									$section_label = isset( $section_item['title'] ) ? (string) $section_item['title'] : '';
-									if ( '' === $section_link || '' === $section_label ) {
-										continue;
-									}
-									?>
-							<a class="pc-subnav__link" href="#<?php echo esc_attr( $section_link ); ?>"><?php echo esc_html( $section_label ); ?></a>
-						<?php endforeach; ?>
+					<?php if ( '' !== $subdirection_target ) : ?>
+						<a class="pc-subnav__link" href="#<?php echo esc_attr( $subdirection_target ); ?>"><?php esc_html_e( 'Subdirecciones', 'sitio-cero' ); ?></a>
 					<?php endif; ?>
 				</div>
-			</section>
+			</nav>
 
 					<?php if ( $has_content ) : ?>
 				<section id="descripcion" class="pc-section pc-section--paper">
 					<div class="pc-section__inner">
 						<header class="pc-section__header">
 							<p class="pc-kicker"><?php esc_html_e( 'Perfil', 'sitio-cero' ); ?></p>
-							<h2><?php esc_html_e( 'Descripcion general', 'sitio-cero' ); ?></h2>
+							<h2><?php esc_html_e( 'Descripción general', 'sitio-cero' ); ?></h2>
 						</header>
 						<div class="pc-flow content-body dm-content">
-							<?php the_content(); ?>
+							<?php echo $description_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Existing WordPress content rendered with the standard content filters. ?>
+							<?php if ( $has_custom ) : ?>
+								<div id="extra" class="dm-extra">
+									<h3><?php esc_html_e( 'Información adicional', 'sitio-cero' ); ?></h3>
+									<?php echo $custom_html_output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized editorial HTML and registered shortcode output. ?>
+								</div>
+							<?php endif; ?>
 						</div>
 					</div>
 				</section>
@@ -411,30 +413,30 @@ get_header();
 				<section id="organizacion" class="pc-section pc-section--soft">
 					<div class="pc-section__inner">
 						<header class="pc-section__header">
-							<p class="pc-kicker"><?php esc_html_e( 'Organizacion', 'sitio-cero' ); ?></p>
+							<p class="pc-kicker"><?php esc_html_e( 'Organización', 'sitio-cero' ); ?></p>
 							<h2><?php esc_html_e( 'Equipo y contacto', 'sitio-cero' ); ?></h2>
 						</header>
 						<div class="pc-columns dm-columns">
 							<div class="dm-org">
 								<ul class="dm-org__list">
 									<?php if ( '' !== trim( $director ) ) : ?>
-										<li class="dm-org__item">
-											<span class="dm-org__label"><?php esc_html_e( 'Director', 'sitio-cero' ); ?></span>
-											<span class="dm-org__value"><?php echo esc_html( $director ); ?></span>
+										<li class="dm-org__item dm-org__item--director">
+											<span class="dm-org__label dm-org__label--director"><?php echo esc_html( $director_label ); ?></span>
+											<span class="dm-org__value dm-org__director"><?php echo esc_html( $director ); ?></span>
 										</li>
 									<?php endif; ?>
 
 									<?php if ( '' !== trim( $profesion ) ) : ?>
-										<li class="dm-org__item">
-											<span class="dm-org__label"><?php esc_html_e( 'Profesion', 'sitio-cero' ); ?></span>
-											<span class="dm-org__value"><?php echo esc_html( $profesion ); ?></span>
+										<li class="dm-org__item dm-org__item--profession">
+											<span class="dm-org__label"><?php esc_html_e( 'Profesión', 'sitio-cero' ); ?></span>
+											<span class="dm-org__value dm-org__profession"><?php echo esc_html( $profesion ); ?></span>
 										</li>
 									<?php endif; ?>
 
 									<?php if ( ! empty( $telefonos ) ) : ?>
-										<li class="dm-org__item">
-											<span class="dm-org__label"><?php esc_html_e( 'Telefonos', 'sitio-cero' ); ?></span>
-											<span class="dm-org__value dm-org__value--chips">
+										<li class="dm-org__item dm-org__item--phones">
+											<span class="dm-org__label"><?php esc_html_e( 'Teléfonos', 'sitio-cero' ); ?></span>
+											<span class="dm-org__value dm-org__phones">
 												<?php foreach ( $telefonos as $telefono ) : ?>
 													<?php
 													$phone_text = sanitize_text_field( (string) $telefono );
@@ -443,46 +445,48 @@ get_header();
 													}
 													$phone_href = preg_replace( '/[^0-9+]/', '', $phone_text );
 													?>
-													<?php if ( '' !== trim( (string) $phone_href ) ) : ?>
-														<a class="dm-chip dm-chip--light" href="tel:<?php echo esc_attr( $phone_href ); ?>"><?php echo esc_html( $phone_text ); ?></a>
+													<?php if ( preg_match( '/[0-9]/', (string) $phone_href ) ) : ?>
+														<a class="dm-org__phone" href="tel:<?php echo esc_attr( $phone_href ); ?>"><?php echo esc_html( $phone_text ); ?></a>
 													<?php else : ?>
-														<span class="dm-chip dm-chip--light"><?php echo esc_html( $phone_text ); ?></span>
+														<span class="dm-org__phone"><?php echo esc_html( $phone_text ); ?></span>
 													<?php endif; ?>
 												<?php endforeach; ?>
-												<?php if ( '' !== trim( $map_link ) ) : ?>
-													<a class="dm-chip dm-chip--light dm-chip--icon" href="<?php echo esc_url( $map_link ); ?>" target="_blank" rel="noopener">
-														<span class="material-symbols-rounded" aria-hidden="true">location_on</span>
-														<span><?php esc_html_e( 'Mapa', 'sitio-cero' ); ?></span>
-													</a>
-												<?php endif; ?>
+
 											</span>
 										</li>
 									<?php endif; ?>
 
 									<?php if ( '' !== trim( $email ) ) : ?>
-										<li class="dm-org__item">
-											<span class="dm-org__label"><?php esc_html_e( 'Email', 'sitio-cero' ); ?></span>
-											<span class="dm-org__value"><a class="dm-link" href="mailto:<?php echo esc_attr( sanitize_email( $email ) ); ?>"><?php echo esc_html( $email ); ?></a></span>
+										<li class="dm-org__item dm-org__item--email">
+											<span class="dm-org__label"><?php esc_html_e( 'Correo electrónico', 'sitio-cero' ); ?></span>
+											<span class="dm-org__value dm-org__email">
+											<?php if ( is_email( $email ) ) : ?>
+												<a class="dm-link" href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo esc_html( $email ); ?></a>
+											<?php else : ?>
+												<?php echo esc_html( $email ); ?>
+											<?php endif; ?>
+										</span>
 										</li>
 									<?php endif; ?>
 
 									<?php if ( '' !== trim( $direccion ) ) : ?>
-										<li class="dm-org__item">
-											<span class="dm-org__label"><?php esc_html_e( 'Direccion', 'sitio-cero' ); ?></span>
-											<span class="dm-org__value"><?php echo esc_html( $direccion ); ?></span>
+										<li class="dm-org__item dm-org__item--address">
+											<span class="dm-org__label"><?php esc_html_e( 'Dirección', 'sitio-cero' ); ?></span>
+											<span class="dm-org__value dm-org__address"><?php echo esc_html( $direccion ); ?></span>
 										</li>
 									<?php endif; ?>
 								</ul>
 							</div>
 
-							<aside id="mapa" class="dm-map">
+							<div id="mapa" class="dm-map">
 								<h3 class="dm-map__title"><?php esc_html_e( 'Mapa', 'sitio-cero' ); ?></h3>
 								<?php if ( $has_map ) : ?>
-									<iframe class="dm-map__iframe" src="<?php echo esc_url( $map_src ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+									<iframe class="dm-map__iframe" src="<?php echo esc_url( $map_src ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: municipal direction name. */ __( 'Ubicación de %s', 'sitio-cero' ), get_the_title() ) ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+									<a class="dm-directions-link" href="<?php echo esc_url( $map_link ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Cómo llegar', 'sitio-cero' ); ?></a>
 								<?php else : ?>
 									<p class="dm-map__empty"><?php esc_html_e( 'Agrega una direccion o URL de mapa para mostrar la georeferencia.', 'sitio-cero' ); ?></p>
 								<?php endif; ?>
-							</aside>
+							</div>
 						</div>
 					</div>
 				</section>
@@ -495,59 +499,16 @@ get_header();
 							<p class="pc-kicker"><?php esc_html_e( 'Recursos', 'sitio-cero' ); ?></p>
 							<h2><?php echo esc_html( '' !== trim( $recursos_titulo ) ? $recursos_titulo : __( 'Documentos y archivos', 'sitio-cero' ) ); ?></h2>
 						</header>
-						<div class="pc-accordion" aria-label="<?php esc_attr_e( 'Documentos y archivos', 'sitio-cero' ); ?>">
-							<?php foreach ( $resource_blocks_view as $block ) : ?>
-								<?php
-								if ( ! is_array( $block ) ) {
-									continue;
-								}
-								$block_title = isset( $block['title'] ) ? sanitize_text_field( (string) $block['title'] ) : '';
-								$block_html  = isset( $block['html'] ) ? (string) $block['html'] : '';
-								$block_items = isset( $block['items'] ) && is_array( $block['items'] ) ? $block['items'] : array();
-								if ( '' === $block_title && empty( $block_items ) && '' === trim( $block_html ) ) {
-									continue;
-								}
-								?>
-								<details>
-									<summary><?php echo esc_html( $block_title ); ?></summary>
-									<div class="pc-accordion__body pc-flow">
-										<?php if ( '' !== trim( $block_html ) ) : ?>
-											<div class="pc-flow"><?php echo $block_html; ?></div>
-										<?php endif; ?>
-										<?php if ( ! empty( $block_items ) ) : ?>
-											<ul class="pc-list">
-												<?php foreach ( $block_items as $item ) : ?>
-													<?php
-													if ( ! is_array( $item ) || empty( $item['url'] ) ) {
-														continue;
-													}
-													?>
-													<li>
-														<a class="pc-link" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-															<?php echo esc_html( isset( $item['label'] ) ? (string) $item['label'] : __( 'Documento', 'sitio-cero' ) ); ?>
-														</a>
-													</li>
-												<?php endforeach; ?>
-											</ul>
-										<?php endif; ?>
-									</div>
-								</details>
-							<?php endforeach; ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-					<?php if ( $has_custom ) : ?>
-				<section id="extra" class="pc-section">
-					<div class="pc-section__inner">
-						<header class="pc-section__header">
-							<p class="pc-kicker"><?php esc_html_e( 'Complemento', 'sitio-cero' ); ?></p>
-							<h2><?php esc_html_e( 'Informacion adicional', 'sitio-cero' ); ?></h2>
-						</header>
-						<div class="pc-flow content-body dm-content">
-							<?php echo $custom_html_output; ?>
-						</div>
+						<?php
+						get_template_part(
+							'template-parts/direccion/resources',
+							null,
+							array(
+								'blocks'   => $resource_blocks_view,
+								'used_ids' => array_merge( $used_section_ids, array( 'content', 'mapa' ) ),
+							)
+						);
+						?>
 					</div>
 				</section>
 			<?php endif; ?>
@@ -573,7 +534,8 @@ get_header();
 								continue;
 							}
 
-							$section_class = 'pc-section';
+							$section_is_subdirection = ! empty( $section_item['is_subdirection'] );
+							$section_class           = 'pc-section' . ( $section_is_subdirection ? ' dm-subdirections' : '' );
 							if ( '' !== $section_style ) {
 								$section_class .= ' pc-section--' . $section_style;
 							}
@@ -597,7 +559,20 @@ get_header();
 								</div>
 							<?php endif; ?>
 
-							<?php if ( ! empty( $section_buttons ) ) : ?>
+							<?php if ( $section_is_subdirection && $section_buttons ) : ?>
+								<ul class="dm-subdirectory" role="list">
+									<?php foreach ( $section_buttons as $button ) : ?>
+										<li>
+											<?php if ( '' !== $button['url'] && '#' !== $button['url'] ) : ?>
+												<a href="<?php echo esc_url( $button['url'] ); ?>"<?php echo '_blank' === $button['target'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $button['label'] ); ?></a>
+											<?php else : ?>
+												<span><?php echo esc_html( $button['label'] ); ?></span>
+											<?php endif; ?>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+							<?php if ( ! $section_is_subdirection && ! empty( $section_buttons ) ) : ?>
 								<?php
 								$valid_button_styles = array( 'pill', 'card', 'card-dark' );
 								if ( ! in_array( $section_buttons_style, $valid_button_styles, true ) ) {
